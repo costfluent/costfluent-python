@@ -19,6 +19,7 @@ class MeResponse:
         token_name (str):
         capabilities (list[str]):
         agent_writes_allowed (bool):
+        console_url (str):
         workspace_id (None | str | Unset):
         default_workspace_id (None | str | Unset):
         cluster_id (None | str | Unset):
@@ -29,6 +30,7 @@ class MeResponse:
     token_name: str
     capabilities: list[str]
     agent_writes_allowed: bool
+    console_url: str
     workspace_id: None | str | Unset = UNSET
     default_workspace_id: None | str | Unset = UNSET
     cluster_id: None | str | Unset = UNSET
@@ -43,6 +45,8 @@ class MeResponse:
         capabilities = self.capabilities
 
         agent_writes_allowed = self.agent_writes_allowed
+
+        console_url = self.console_url
 
         workspace_id: None | str | Unset
         if isinstance(self.workspace_id, Unset):
@@ -71,6 +75,7 @@ class MeResponse:
                 "tokenName": token_name,
                 "capabilities": capabilities,
                 "agentWritesAllowed": agent_writes_allowed,
+                "consoleUrl": console_url,
             }
         )
         if workspace_id is not UNSET:
@@ -94,6 +99,8 @@ class MeResponse:
         capabilities = cast(list[str], d.pop("capabilities"))
 
         agent_writes_allowed = d.pop("agentWritesAllowed")
+
+        console_url = d.pop("consoleUrl")
 
         def _parse_workspace_id(data: object) -> None | str | Unset:
             if data is None:
@@ -130,6 +137,7 @@ class MeResponse:
             token_name=token_name,
             capabilities=capabilities,
             agent_writes_allowed=agent_writes_allowed,
+            console_url=console_url,
             workspace_id=workspace_id,
             default_workspace_id=default_workspace_id,
             cluster_id=cluster_id,

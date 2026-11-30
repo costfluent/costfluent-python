@@ -25,6 +25,7 @@ class CostDataPoint:
         amortized_cost (str):
         currency (str):
         dimensions (CostDataPointDimensions):
+        hour (datetime.datetime | None | Unset):
         quantity (float | None | Unset):
         unit (None | str | Unset):
     """
@@ -35,6 +36,7 @@ class CostDataPoint:
     amortized_cost: str
     currency: str
     dimensions: CostDataPointDimensions
+    hour: datetime.datetime | None | Unset = UNSET
     quantity: float | None | Unset = UNSET
     unit: None | str | Unset = UNSET
 
@@ -50,6 +52,14 @@ class CostDataPoint:
         currency = self.currency
 
         dimensions = self.dimensions.to_dict()
+
+        hour: None | str | Unset
+        if isinstance(self.hour, Unset):
+            hour = UNSET
+        elif isinstance(self.hour, datetime.datetime):
+            hour = self.hour.isoformat()
+        else:
+            hour = self.hour
 
         quantity: float | None | Unset
         if isinstance(self.quantity, Unset):
@@ -75,6 +85,8 @@ class CostDataPoint:
                 "dimensions": dimensions,
             }
         )
+        if hour is not UNSET:
+            field_dict["hour"] = hour
         if quantity is not UNSET:
             field_dict["quantity"] = quantity
         if unit is not UNSET:
@@ -98,6 +110,23 @@ class CostDataPoint:
         currency = d.pop("currency")
 
         dimensions = CostDataPointDimensions.from_dict(d.pop("dimensions"))
+
+        def _parse_hour(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                hour_type_0 = datetime.datetime.fromisoformat(data)
+
+                return hour_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        hour = _parse_hour(d.pop("hour", UNSET))
 
         def _parse_quantity(data: object) -> float | None | Unset:
             if data is None:
@@ -124,6 +153,7 @@ class CostDataPoint:
             amortized_cost=amortized_cost,
             currency=currency,
             dimensions=dimensions,
+            hour=hour,
             quantity=quantity,
             unit=unit,
         )

@@ -22,6 +22,8 @@ class ProviderResponse:
         status (str):
         sync_frequency_minutes (int):
         enable_automatic_syncing (bool):
+        hourly_cost (bool):
+        is_sample (bool):
         created_at (datetime.datetime):
         description (None | str | Unset):
         parent_provider_id (None | str | Unset):
@@ -40,6 +42,8 @@ class ProviderResponse:
     status: str
     sync_frequency_minutes: int
     enable_automatic_syncing: bool
+    hourly_cost: bool
+    is_sample: bool
     created_at: datetime.datetime
     description: None | str | Unset = UNSET
     parent_provider_id: None | str | Unset = UNSET
@@ -64,6 +68,10 @@ class ProviderResponse:
         sync_frequency_minutes = self.sync_frequency_minutes
 
         enable_automatic_syncing = self.enable_automatic_syncing
+
+        hourly_cost = self.hourly_cost
+
+        is_sample = self.is_sample
 
         created_at = self.created_at.isoformat()
 
@@ -132,6 +140,8 @@ class ProviderResponse:
                 "status": status,
                 "syncFrequencyMinutes": sync_frequency_minutes,
                 "enableAutomaticSyncing": enable_automatic_syncing,
+                "hourlyCost": hourly_cost,
+                "isSample": is_sample,
                 "createdAt": created_at,
             }
         )
@@ -170,6 +180,10 @@ class ProviderResponse:
         sync_frequency_minutes = d.pop("syncFrequencyMinutes")
 
         enable_automatic_syncing = d.pop("enableAutomaticSyncing")
+
+        hourly_cost = d.pop("hourlyCost")
+
+        is_sample = d.pop("isSample")
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
@@ -277,6 +291,8 @@ class ProviderResponse:
             status=status,
             sync_frequency_minutes=sync_frequency_minutes,
             enable_automatic_syncing=enable_automatic_syncing,
+            hourly_cost=hourly_cost,
+            is_sample=is_sample,
             created_at=created_at,
             description=description,
             parent_provider_id=parent_provider_id,

@@ -65,6 +65,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = ApiError.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 412:
         response_412 = ApiError.from_dict(response.json())
 
@@ -111,7 +116,8 @@ def sync_detailed(
 ) -> Response[Any | ApiError]:
     """Delete saved filter
 
-     Deletes a saved filter.
+     Deletes a saved filter. Refused with 409 in_use, naming them, while cost reports, cost alerts,
+    dashboards or folders are read through it.
 
     Needs a token with `deleteSavedFilter` on the workspace.
 
@@ -150,7 +156,8 @@ def sync(
 ) -> Any | ApiError | None:
     """Delete saved filter
 
-     Deletes a saved filter.
+     Deletes a saved filter. Refused with 409 in_use, naming them, while cost reports, cost alerts,
+    dashboards or folders are read through it.
 
     Needs a token with `deleteSavedFilter` on the workspace.
 
@@ -184,7 +191,8 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError]:
     """Delete saved filter
 
-     Deletes a saved filter.
+     Deletes a saved filter. Refused with 409 in_use, naming them, while cost reports, cost alerts,
+    dashboards or folders are read through it.
 
     Needs a token with `deleteSavedFilter` on the workspace.
 
@@ -221,7 +229,8 @@ async def asyncio(
 ) -> Any | ApiError | None:
     """Delete saved filter
 
-     Deletes a saved filter.
+     Deletes a saved filter. Refused with 409 in_use, naming them, while cost reports, cost alerts,
+    dashboards or folders are read through it.
 
     Needs a token with `deleteSavedFilter` on the workspace.
 

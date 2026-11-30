@@ -121,7 +121,8 @@ def sync_detailed(
 ) -> Response[ApiError | TeamResponse]:
     """Create team
 
-     Creates a team with no members and no workspace access. Team names are unique in the organization.
+     Creates a team with no members and no workspace access, and optionally a description and a
+    visibility. Team names are unique in the organization.
 
     Needs an organization token with `createTeam`.
 
@@ -157,7 +158,8 @@ def sync(
 ) -> ApiError | TeamResponse | None:
     """Create team
 
-     Creates a team with no members and no workspace access. Team names are unique in the organization.
+     Creates a team with no members and no workspace access, and optionally a description and a
+    visibility. Team names are unique in the organization.
 
     Needs an organization token with `createTeam`.
 
@@ -188,7 +190,8 @@ async def asyncio_detailed(
 ) -> Response[ApiError | TeamResponse]:
     """Create team
 
-     Creates a team with no members and no workspace access. Team names are unique in the organization.
+     Creates a team with no members and no workspace access, and optionally a description and a
+    visibility. Team names are unique in the organization.
 
     Needs an organization token with `createTeam`.
 
@@ -222,7 +225,8 @@ async def asyncio(
 ) -> ApiError | TeamResponse | None:
     """Create team
 
-     Creates a team with no members and no workspace access. Team names are unique in the organization.
+     Creates a team with no members and no workspace access, and optionally a description and a
+    visibility. Team names are unique in the organization.
 
     Needs an organization token with `createTeam`.
 

@@ -21,10 +21,16 @@ T = TypeVar("T", bound="CostSummaryResponse")
 class CostSummaryResponse:
     """
     Attributes:
+        start_date (datetime.date):
+        end_date (datetime.date):
+        time_zone (str):
         presentation (CurrencyPresentation):
         commitment_discounts (str):
+        idle_capacity_spread (str):
         top_services (list[ServiceCostBreakdown]):
         by_provider (list[ProviderCostBreakdown]):
+        includes_sample_data (bool):
+        date_interval (None | str | Unset):
         total_cost (None | str | Unset):
         total_list_cost (None | str | Unset):
         total_amortized_cost (None | str | Unset):
@@ -36,10 +42,16 @@ class CostSummaryResponse:
         compared_through (datetime.date | None | Unset):
     """
 
+    start_date: datetime.date
+    end_date: datetime.date
+    time_zone: str
     presentation: CurrencyPresentation
     commitment_discounts: str
+    idle_capacity_spread: str
     top_services: list[ServiceCostBreakdown]
     by_provider: list[ProviderCostBreakdown]
+    includes_sample_data: bool
+    date_interval: None | str | Unset = UNSET
     total_cost: None | str | Unset = UNSET
     total_list_cost: None | str | Unset = UNSET
     total_amortized_cost: None | str | Unset = UNSET
@@ -51,9 +63,17 @@ class CostSummaryResponse:
     compared_through: datetime.date | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        start_date = self.start_date.isoformat()
+
+        end_date = self.end_date.isoformat()
+
+        time_zone = self.time_zone
+
         presentation = self.presentation.to_dict()
 
         commitment_discounts = self.commitment_discounts
+
+        idle_capacity_spread = self.idle_capacity_spread
 
         top_services = []
         for top_services_item_data in self.top_services:
@@ -64,6 +84,14 @@ class CostSummaryResponse:
         for by_provider_item_data in self.by_provider:
             by_provider_item = by_provider_item_data.to_dict()
             by_provider.append(by_provider_item)
+
+        includes_sample_data = self.includes_sample_data
+
+        date_interval: None | str | Unset
+        if isinstance(self.date_interval, Unset):
+            date_interval = UNSET
+        else:
+            date_interval = self.date_interval
 
         total_cost: None | str | Unset
         if isinstance(self.total_cost, Unset):
@@ -129,12 +157,19 @@ class CostSummaryResponse:
 
         field_dict.update(
             {
+                "startDate": start_date,
+                "endDate": end_date,
+                "timeZone": time_zone,
                 "presentation": presentation,
                 "commitmentDiscounts": commitment_discounts,
+                "idleCapacitySpread": idle_capacity_spread,
                 "topServices": top_services,
                 "byProvider": by_provider,
+                "includesSampleData": includes_sample_data,
             }
         )
+        if date_interval is not UNSET:
+            field_dict["dateInterval"] = date_interval
         if total_cost is not UNSET:
             field_dict["totalCost"] = total_cost
         if total_list_cost is not UNSET:
@@ -163,9 +198,17 @@ class CostSummaryResponse:
         from ..models.service_cost_breakdown import ServiceCostBreakdown
 
         d = dict(src_dict)
+        start_date = datetime.date.fromisoformat(d.pop("startDate"))
+
+        end_date = datetime.date.fromisoformat(d.pop("endDate"))
+
+        time_zone = d.pop("timeZone")
+
         presentation = CurrencyPresentation.from_dict(d.pop("presentation"))
 
         commitment_discounts = d.pop("commitmentDiscounts")
+
+        idle_capacity_spread = d.pop("idleCapacitySpread")
 
         top_services = []
         _top_services = d.pop("topServices")
@@ -180,6 +223,17 @@ class CostSummaryResponse:
             by_provider_item = ProviderCostBreakdown.from_dict(by_provider_item_data)
 
             by_provider.append(by_provider_item)
+
+        includes_sample_data = d.pop("includesSampleData")
+
+        def _parse_date_interval(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        date_interval = _parse_date_interval(d.pop("dateInterval", UNSET))
 
         def _parse_total_cost(data: object) -> None | str | Unset:
             if data is None:
@@ -291,10 +345,16 @@ class CostSummaryResponse:
         compared_through = _parse_compared_through(d.pop("comparedThrough", UNSET))
 
         cost_summary_response = cls(
+            start_date=start_date,
+            end_date=end_date,
+            time_zone=time_zone,
             presentation=presentation,
             commitment_discounts=commitment_discounts,
+            idle_capacity_spread=idle_capacity_spread,
             top_services=top_services,
             by_provider=by_provider,
+            includes_sample_data=includes_sample_data,
+            date_interval=date_interval,
             total_cost=total_cost,
             total_list_cost=total_list_cost,
             total_amortized_cost=total_amortized_cost,

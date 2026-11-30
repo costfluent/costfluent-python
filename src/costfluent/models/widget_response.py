@@ -8,6 +8,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.widget_options_model import WidgetOptionsModel
     from ..models.widget_position_response import WidgetPositionResponse
     from ..models.widget_response_config_type_0 import WidgetResponseConfigType0
 
@@ -23,6 +24,7 @@ class WidgetResponse:
         type_ (str):
         title (str):
         position (WidgetPositionResponse):
+        options (WidgetOptionsModel):
         cost_report_id (None | str | Unset):
         display (None | str | Unset):
         content (None | str | Unset):
@@ -33,6 +35,7 @@ class WidgetResponse:
     type_: str
     title: str
     position: WidgetPositionResponse
+    options: WidgetOptionsModel
     cost_report_id: None | str | Unset = UNSET
     display: None | str | Unset = UNSET
     content: None | str | Unset = UNSET
@@ -48,6 +51,8 @@ class WidgetResponse:
         title = self.title
 
         position = self.position.to_dict()
+
+        options = self.options.to_dict()
 
         cost_report_id: None | str | Unset
         if isinstance(self.cost_report_id, Unset):
@@ -83,6 +88,7 @@ class WidgetResponse:
                 "type": type_,
                 "title": title,
                 "position": position,
+                "options": options,
             }
         )
         if cost_report_id is not UNSET:
@@ -98,6 +104,7 @@ class WidgetResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.widget_options_model import WidgetOptionsModel
         from ..models.widget_position_response import WidgetPositionResponse
         from ..models.widget_response_config_type_0 import WidgetResponseConfigType0
 
@@ -109,6 +116,8 @@ class WidgetResponse:
         title = d.pop("title")
 
         position = WidgetPositionResponse.from_dict(d.pop("position"))
+
+        options = WidgetOptionsModel.from_dict(d.pop("options"))
 
         def _parse_cost_report_id(data: object) -> None | str | Unset:
             if data is None:
@@ -159,6 +168,7 @@ class WidgetResponse:
             type_=type_,
             title=title,
             position=position,
+            options=options,
             cost_report_id=cost_report_id,
             display=display,
             content=content,

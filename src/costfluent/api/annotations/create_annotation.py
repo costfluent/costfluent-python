@@ -121,8 +121,10 @@ def sync_detailed(
 ) -> Response[AnnotationResponse | ApiError]:
     """Create annotation
 
-     Pins a dated note to one to ten of the workspace's cost reports. A cost report that is not one of
-    the workspace's answers 404 naming it.
+     Pins a dated note to one to ten of the workspace's cost reports, or with wholeWorkspace to every
+    report of the workspace, as a deploy pipeline or an incident tool does. occurredAt dates the note in
+    the workspace's time zone and may stand in for date. A cost report that is not one of the
+    workspace's answers 404 naming it.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -158,8 +160,10 @@ def sync(
 ) -> AnnotationResponse | ApiError | None:
     """Create annotation
 
-     Pins a dated note to one to ten of the workspace's cost reports. A cost report that is not one of
-    the workspace's answers 404 naming it.
+     Pins a dated note to one to ten of the workspace's cost reports, or with wholeWorkspace to every
+    report of the workspace, as a deploy pipeline or an incident tool does. occurredAt dates the note in
+    the workspace's time zone and may stand in for date. A cost report that is not one of the
+    workspace's answers 404 naming it.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -190,8 +194,10 @@ async def asyncio_detailed(
 ) -> Response[AnnotationResponse | ApiError]:
     """Create annotation
 
-     Pins a dated note to one to ten of the workspace's cost reports. A cost report that is not one of
-    the workspace's answers 404 naming it.
+     Pins a dated note to one to ten of the workspace's cost reports, or with wholeWorkspace to every
+    report of the workspace, as a deploy pipeline or an incident tool does. occurredAt dates the note in
+    the workspace's time zone and may stand in for date. A cost report that is not one of the
+    workspace's answers 404 naming it.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -225,8 +231,10 @@ async def asyncio(
 ) -> AnnotationResponse | ApiError | None:
     """Create annotation
 
-     Pins a dated note to one to ten of the workspace's cost reports. A cost report that is not one of
-    the workspace's answers 404 naming it.
+     Pins a dated note to one to ten of the workspace's cost reports, or with wholeWorkspace to every
+    report of the workspace, as a deploy pipeline or an incident tool does. occurredAt dates the note in
+    the workspace's time zone and may stand in for date. A cost report that is not one of the
+    workspace's answers 404 naming it.
 
     Needs a token with `updateCostReport` on the workspace.
 

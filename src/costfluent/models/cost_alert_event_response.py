@@ -25,6 +25,7 @@ class CostAlertEventResponse:
         acknowledged_by_user_id (None | str | Unset):
         acknowledged_at (datetime.datetime | None | Unset):
         resolved_at (datetime.datetime | None | Unset):
+        group_value (None | str | Unset):
     """
 
     id: str
@@ -37,6 +38,7 @@ class CostAlertEventResponse:
     acknowledged_by_user_id: None | str | Unset = UNSET
     acknowledged_at: datetime.datetime | None | Unset = UNSET
     resolved_at: datetime.datetime | None | Unset = UNSET
+    group_value: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -86,6 +88,12 @@ class CostAlertEventResponse:
         else:
             resolved_at = self.resolved_at
 
+        group_value: None | str | Unset
+        if isinstance(self.group_value, Unset):
+            group_value = UNSET
+        else:
+            group_value = self.group_value
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -107,6 +115,8 @@ class CostAlertEventResponse:
             field_dict["acknowledgedAt"] = acknowledged_at
         if resolved_at is not UNSET:
             field_dict["resolvedAt"] = resolved_at
+        if group_value is not UNSET:
+            field_dict["groupValue"] = group_value
 
         return field_dict
 
@@ -196,6 +206,15 @@ class CostAlertEventResponse:
 
         resolved_at = _parse_resolved_at(d.pop("resolvedAt", UNSET))
 
+        def _parse_group_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        group_value = _parse_group_value(d.pop("groupValue", UNSET))
+
         cost_alert_event_response = cls(
             id=id,
             triggered_at=triggered_at,
@@ -207,6 +226,7 @@ class CostAlertEventResponse:
             acknowledged_by_user_id=acknowledged_by_user_id,
             acknowledged_at=acknowledged_at,
             resolved_at=resolved_at,
+            group_value=group_value,
         )
 
         return cost_alert_event_response

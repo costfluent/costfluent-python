@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Self, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
+    from ..models.allocation_dry_run_claim_response import AllocationDryRunClaimResponse
     from ..models.allocation_dry_run_segment_change_response import (
         AllocationDryRunSegmentChangeResponse,
     )
@@ -24,6 +25,8 @@ class AllocationDryRunResponse:
         coverage_before (float):
         coverage_after (float):
         segment_changes (list[AllocationDryRunSegmentChangeResponse]):
+        matched_cost (str):
+        claimed_earlier (list[AllocationDryRunClaimResponse]):
     """
 
     billing_currency: str
@@ -32,6 +35,8 @@ class AllocationDryRunResponse:
     coverage_before: float
     coverage_after: float
     segment_changes: list[AllocationDryRunSegmentChangeResponse]
+    matched_cost: str
+    claimed_earlier: list[AllocationDryRunClaimResponse]
 
     def to_dict(self) -> dict[str, Any]:
         billing_currency = self.billing_currency
@@ -49,6 +54,13 @@ class AllocationDryRunResponse:
             segment_changes_item = segment_changes_item_data.to_dict()
             segment_changes.append(segment_changes_item)
 
+        matched_cost = self.matched_cost
+
+        claimed_earlier = []
+        for claimed_earlier_item_data in self.claimed_earlier:
+            claimed_earlier_item = claimed_earlier_item_data.to_dict()
+            claimed_earlier.append(claimed_earlier_item)
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -59,6 +71,8 @@ class AllocationDryRunResponse:
                 "coverageBefore": coverage_before,
                 "coverageAfter": coverage_after,
                 "segmentChanges": segment_changes,
+                "matchedCost": matched_cost,
+                "claimedEarlier": claimed_earlier,
             }
         )
 
@@ -66,6 +80,9 @@ class AllocationDryRunResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.allocation_dry_run_claim_response import (
+            AllocationDryRunClaimResponse,
+        )
         from ..models.allocation_dry_run_segment_change_response import (
             AllocationDryRunSegmentChangeResponse,
         )
@@ -90,6 +107,17 @@ class AllocationDryRunResponse:
 
             segment_changes.append(segment_changes_item)
 
+        matched_cost = d.pop("matchedCost")
+
+        claimed_earlier = []
+        _claimed_earlier = d.pop("claimedEarlier")
+        for claimed_earlier_item_data in _claimed_earlier:
+            claimed_earlier_item = AllocationDryRunClaimResponse.from_dict(
+                claimed_earlier_item_data
+            )
+
+            claimed_earlier.append(claimed_earlier_item)
+
         allocation_dry_run_response = cls(
             billing_currency=billing_currency,
             moved_cost=moved_cost,
@@ -97,6 +125,8 @@ class AllocationDryRunResponse:
             coverage_before=coverage_before,
             coverage_after=coverage_after,
             segment_changes=segment_changes,
+            matched_cost=matched_cost,
+            claimed_earlier=claimed_earlier,
         )
 
         return allocation_dry_run_response

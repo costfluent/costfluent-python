@@ -10,6 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.virtual_tag_rule_response import VirtualTagRuleResponse
+    from ..models.virtual_tag_value_mapping_response import (
+        VirtualTagValueMappingResponse,
+    )
 
 
 T = TypeVar("T", bound="VirtualTagResponse")
@@ -23,6 +26,7 @@ class VirtualTagResponse:
         key (str):
         collapsed_tag_keys (list[str]):
         rules (list[VirtualTagRuleResponse]):
+        value_map (list[VirtualTagValueMappingResponse]):
         created_at (datetime.datetime):
         description (None | str | Unset):
         default_value (None | str | Unset):
@@ -33,6 +37,7 @@ class VirtualTagResponse:
     key: str
     collapsed_tag_keys: list[str]
     rules: list[VirtualTagRuleResponse]
+    value_map: list[VirtualTagValueMappingResponse]
     created_at: datetime.datetime
     description: None | str | Unset = UNSET
     default_value: None | str | Unset = UNSET
@@ -49,6 +54,11 @@ class VirtualTagResponse:
         for rules_item_data in self.rules:
             rules_item = rules_item_data.to_dict()
             rules.append(rules_item)
+
+        value_map = []
+        for value_map_item_data in self.value_map:
+            value_map_item = value_map_item_data.to_dict()
+            value_map.append(value_map_item)
 
         created_at = self.created_at.isoformat()
 
@@ -80,6 +90,7 @@ class VirtualTagResponse:
                 "key": key,
                 "collapsedTagKeys": collapsed_tag_keys,
                 "rules": rules,
+                "valueMap": value_map,
                 "createdAt": created_at,
             }
         )
@@ -95,6 +106,9 @@ class VirtualTagResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.virtual_tag_rule_response import VirtualTagRuleResponse
+        from ..models.virtual_tag_value_mapping_response import (
+            VirtualTagValueMappingResponse,
+        )
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -109,6 +123,15 @@ class VirtualTagResponse:
             rules_item = VirtualTagRuleResponse.from_dict(rules_item_data)
 
             rules.append(rules_item)
+
+        value_map = []
+        _value_map = d.pop("valueMap")
+        for value_map_item_data in _value_map:
+            value_map_item = VirtualTagValueMappingResponse.from_dict(
+                value_map_item_data
+            )
+
+            value_map.append(value_map_item)
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
@@ -152,6 +175,7 @@ class VirtualTagResponse:
             key=key,
             collapsed_tag_keys=collapsed_tag_keys,
             rules=rules,
+            value_map=value_map,
             created_at=created_at,
             description=description,
             default_value=default_value,

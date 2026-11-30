@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CreateTeamRequest")
 
@@ -13,12 +15,28 @@ class CreateTeamRequest:
     """
     Attributes:
         name (str):
+        description (None | str | Unset):
+        visibility (None | str | Unset):
     """
 
     name: str
+    description: None | str | Unset = UNSET
+    visibility: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
+
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
+        visibility: None | str | Unset
+        if isinstance(self.visibility, Unset):
+            visibility = UNSET
+        else:
+            visibility = self.visibility
 
         field_dict: dict[str, Any] = {}
 
@@ -27,6 +45,10 @@ class CreateTeamRequest:
                 "name": name,
             }
         )
+        if description is not UNSET:
+            field_dict["description"] = description
+        if visibility is not UNSET:
+            field_dict["visibility"] = visibility
 
         return field_dict
 
@@ -35,8 +57,28 @@ class CreateTeamRequest:
         d = dict(src_dict)
         name = d.pop("name")
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_visibility(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        visibility = _parse_visibility(d.pop("visibility", UNSET))
+
         create_team_request = cls(
             name=name,
+            description=description,
+            visibility=visibility,
         )
 
         return create_team_request

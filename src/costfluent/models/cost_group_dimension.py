@@ -2,24 +2,31 @@ from enum import StrEnum
 
 
 class CostGroupDimension(StrEnum):
+    AVAILABILITYZONE = "availabilityZone"
     BILLINGACCOUNT = "billingAccount"
     BILLINGPERIOD = "billingPeriod"
     CHARGECATEGORY = "chargeCategory"
     CHARGECLASS = "chargeClass"
     CHARGEDESCRIPTION = "chargeDescription"
+    CHARGEFREQUENCY = "chargeFrequency"
     CLUSTER = "cluster"
     COMMITMENTID = "commitmentId"
     COMMITMENTSTATUS = "commitmentStatus"
     COMMITMENTTYPE = "commitmentType"
     INVOICEID = "invoiceId"
     INVOICEISSUER = "invoiceIssuer"
+    MACHINEFAMILY = "machineFamily"
+    MACHINETYPE = "machineType"
+    MARKETPLACE = "marketplace"
     NAMESPACE = "namespace"
+    NODEPOOL = "nodePool"
     OPERATION = "operation"
     PRICINGCATEGORY = "pricingCategory"
     PRODUCTFAMILY = "productFamily"
     PROVIDER = "provider"
     PROVIDERNAME = "providerName"
     REGION = "region"
+    REGIONCOUNTRY = "regionCountry"
     RESOURCEGROUP = "resourceGroup"
     RESOURCEID = "resourceId"
     RESOURCENAME = "resourceName"
@@ -35,6 +42,7 @@ class CostGroupDimension(StrEnum):
     TAGGED = "tagged"
     USAGEUNIT = "usageUnit"
     VIRTUALTAG = "virtualTag"
+    WORKLOAD = "workload"
 
     def __str__(self) -> str:
         return str(self.value)

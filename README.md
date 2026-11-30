@@ -78,6 +78,29 @@ Every create sends a fresh `Idempotency-Key` and resends it on each retry, so a 
 answered with the first response instead of creating twice. Pass `idempotency_key=` to choose the
 key yourself, for example to make a scheduled job's create safe to run again.
 
+## Verify a webhook
+
+`costfluent.webhooks.verify_webhook` checks that a delivery to a webhook channel came from
+Costfluent and returns its body. Pass the body exactly as received, the request's headers and the
+channel's signing secret as Costfluent showed it, in either form a channel's secret has had. It
+checks every signature in `webhook-signature`, so a delivery signed during a secret rotation
+verifies with either secret, refuses a `webhook-timestamp` more than five minutes from now, and
+falls back to the legacy `X-Costfluent-Signature` when a delivery carries no `webhook-signature`.
+A refused delivery raises `WebhookVerificationError`, whose `code` says why.
+
+```python
+from costfluent.webhooks import WebhookVerificationError, verify_webhook
+
+
+def receive(body: bytes, headers: dict[str, str], secret: str) -> int:
+    try:
+        event = verify_webhook(body, headers, secret)
+    except WebhookVerificationError:
+        return 401
+    print(event["event_type"], event["subject"])
+    return 200
+```
+
 ## Versions
 
 Releases are `1.MINOR.PATCH`, numbered with the Costfluent Go and TypeScript clients. The major is

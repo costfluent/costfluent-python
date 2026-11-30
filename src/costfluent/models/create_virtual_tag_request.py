@@ -9,6 +9,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.virtual_tag_rule_request import VirtualTagRuleRequest
+    from ..models.virtual_tag_value_mapping_request import VirtualTagValueMappingRequest
 
 
 T = TypeVar("T", bound="CreateVirtualTagRequest")
@@ -24,6 +25,7 @@ class CreateVirtualTagRequest:
         default_value (None | str | Unset):
         collapsed_tag_keys (list[str] | Unset):
         rules (list[VirtualTagRuleRequest] | Unset):
+        value_map (list[VirtualTagValueMappingRequest] | Unset):
     """
 
     workspace_id: str
@@ -32,6 +34,7 @@ class CreateVirtualTagRequest:
     default_value: None | str | Unset = UNSET
     collapsed_tag_keys: list[str] | Unset = UNSET
     rules: list[VirtualTagRuleRequest] | Unset = UNSET
+    value_map: list[VirtualTagValueMappingRequest] | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         workspace_id = self.workspace_id
@@ -61,6 +64,13 @@ class CreateVirtualTagRequest:
                 rules_item = rules_item_data.to_dict()
                 rules.append(rules_item)
 
+        value_map: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.value_map, Unset):
+            value_map = []
+            for value_map_item_data in self.value_map:
+                value_map_item = value_map_item_data.to_dict()
+                value_map.append(value_map_item)
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -77,12 +87,17 @@ class CreateVirtualTagRequest:
             field_dict["collapsedTagKeys"] = collapsed_tag_keys
         if rules is not UNSET:
             field_dict["rules"] = rules
+        if value_map is not UNSET:
+            field_dict["valueMap"] = value_map
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.virtual_tag_rule_request import VirtualTagRuleRequest
+        from ..models.virtual_tag_value_mapping_request import (
+            VirtualTagValueMappingRequest,
+        )
 
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
@@ -118,6 +133,17 @@ class CreateVirtualTagRequest:
 
                 rules.append(rules_item)
 
+        _value_map = d.pop("valueMap", UNSET)
+        value_map: list[VirtualTagValueMappingRequest] | Unset = UNSET
+        if _value_map is not UNSET:
+            value_map = []
+            for value_map_item_data in _value_map:
+                value_map_item = VirtualTagValueMappingRequest.from_dict(
+                    value_map_item_data
+                )
+
+                value_map.append(value_map_item)
+
         create_virtual_tag_request = cls(
             workspace_id=workspace_id,
             key=key,
@@ -125,6 +151,7 @@ class CreateVirtualTagRequest:
             default_value=default_value,
             collapsed_tag_keys=collapsed_tag_keys,
             rules=rules,
+            value_map=value_map,
         )
 
         return create_virtual_tag_request

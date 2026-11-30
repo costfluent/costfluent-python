@@ -10,11 +10,13 @@ from .allocation_coverage_pool import AllocationCoveragePool
 from .allocation_coverage_response import AllocationCoverageResponse
 from .allocation_coverage_segment import AllocationCoverageSegment
 from .allocation_coverage_share import AllocationCoverageShare
+from .allocation_dry_run_claim_response import AllocationDryRunClaimResponse
 from .allocation_dry_run_response import AllocationDryRunResponse
 from .allocation_dry_run_segment_change_response import (
     AllocationDryRunSegmentChangeResponse,
 )
 from .allocation_rule_response import AllocationRuleResponse
+from .annotation_context_entry import AnnotationContextEntry
 from .annotation_id_request import AnnotationIdRequest
 from .annotation_response import AnnotationResponse
 from .anomaly_contributor_response import AnomalyContributorResponse
@@ -33,11 +35,23 @@ from .aws_connector_response import AwsConnectorResponse
 from .budget_alert_basis_value import BudgetAlertBasisValue
 from .budget_alert_request import BudgetAlertRequest
 from .budget_alert_response import BudgetAlertResponse
+from .budget_grid_cell_response import BudgetGridCellResponse
+from .budget_grid_period_response import BudgetGridPeriodResponse
+from .budget_grid_response import BudgetGridResponse
+from .budget_grid_row_response import BudgetGridRowResponse
 from .budget_interval_unit_value import BudgetIntervalUnitValue
+from .budget_line_amount_request import BudgetLineAmountRequest
+from .budget_line_amount_response import BudgetLineAmountResponse
+from .budget_line_request import BudgetLineRequest
+from .budget_line_response import BudgetLineResponse
 from .budget_measure_value import BudgetMeasureValue
 from .budget_period_request import BudgetPeriodRequest
 from .budget_period_response import BudgetPeriodResponse
 from .budget_response import BudgetResponse
+from .budget_split_request import BudgetSplitRequest
+from .budget_split_response import BudgetSplitResponse
+from .budget_version_request import BudgetVersionRequest
+from .budget_version_response import BudgetVersionResponse
 from .business_metric_import_response import BusinessMetricImportResponse
 from .business_metric_request import BusinessMetricRequest
 from .business_metric_response import BusinessMetricResponse
@@ -47,6 +61,8 @@ from .business_metric_value_request_labels_type_0 import (
 )
 from .business_metric_value_response import BusinessMetricValueResponse
 from .business_metric_value_response_labels import BusinessMetricValueResponseLabels
+from .change_event_response import ChangeEventResponse
+from .change_layout import ChangeLayout
 from .chart_axis import ChartAxis
 from .chart_type import ChartType
 from .collection_month_response import CollectionMonthResponse
@@ -65,13 +81,27 @@ from .connection_test_response import ConnectionTestResponse
 from .connection_test_response_metadata_type_0 import (
     ConnectionTestResponseMetadataType0,
 )
+from .cost_alert_condition_response import CostAlertConditionResponse
 from .cost_alert_created_response import CostAlertCreatedResponse
+from .cost_alert_event_marked_expected_response import (
+    CostAlertEventMarkedExpectedResponse,
+)
 from .cost_alert_event_response import CostAlertEventResponse
+from .cost_alert_preview_day_response import CostAlertPreviewDayResponse
+from .cost_alert_preview_response import CostAlertPreviewResponse
 from .cost_alert_response import CostAlertResponse
+from .cost_change_component import CostChangeComponent
+from .cost_change_currency import CostChangeCurrency
+from .cost_change_response import CostChangeResponse
+from .cost_change_tree_node import CostChangeTreeNode
+from .cost_change_tree_response import CostChangeTreeResponse
+from .cost_change_tree_step import CostChangeTreeStep
 from .cost_data_meta import CostDataMeta
 from .cost_data_point import CostDataPoint
 from .cost_data_point_dimensions import CostDataPointDimensions
 from .cost_data_response import CostDataResponse
+from .cost_dimension_value import CostDimensionValue
+from .cost_dimension_values_response import CostDimensionValuesResponse
 from .cost_entry import CostEntry
 from .cost_entry_tags_type_0 import CostEntryTagsType0
 from .cost_estimate_actual_response import CostEstimateActualResponse
@@ -85,6 +115,8 @@ from .cost_estimate_tag_response import CostEstimateTagResponse
 from .cost_filter_translation_response import CostFilterTranslationResponse
 from .cost_forecast_response import CostForecastResponse
 from .cost_group_dimension import CostGroupDimension
+from .cost_mover import CostMover
+from .cost_movers_response import CostMoversResponse
 from .cost_report_created_response import CostReportCreatedResponse
 from .cost_report_data_response import CostReportDataResponse
 from .cost_report_data_response_account_names_type_0 import (
@@ -96,13 +128,20 @@ from .cost_report_data_response_cluster_names_type_0 import (
 from .cost_report_data_response_resource_names_type_0 import (
     CostReportDataResponseResourceNamesType0,
 )
+from .cost_report_month_snapshot_response import CostReportMonthSnapshotResponse
+from .cost_report_month_snapshot_summary_response import (
+    CostReportMonthSnapshotSummaryResponse,
+)
 from .cost_report_response import CostReportResponse
 from .cost_report_settings_request import CostReportSettingsRequest
 from .cost_report_settings_response import CostReportSettingsResponse
+from .cost_report_sql_response import CostReportSqlResponse
+from .cost_report_sql_unsupported_response import CostReportSqlUnsupportedResponse
 from .cost_report_subscription_created_response import (
     CostReportSubscriptionCreatedResponse,
 )
 from .cost_report_subscription_response import CostReportSubscriptionResponse
+from .cost_run_rate import CostRunRate
 from .cost_summary_response import CostSummaryResponse
 from .cost_validation_error import CostValidationError
 from .create_allocation_rule_request import CreateAllocationRuleRequest
@@ -136,8 +175,12 @@ from .custom_cost_upload_response_billed_totals_type_0 import (
     CustomCostUploadResponseBilledTotalsType0,
 )
 from .custom_cost_upload_vat_breakdown import CustomCostUploadVatBreakdown
+from .dashboard_context_model import DashboardContextModel
+from .dashboard_context_response_model import DashboardContextResponseModel
 from .dashboard_created_response import DashboardCreatedResponse
 from .dashboard_response import DashboardResponse
+from .dashboard_restored_response import DashboardRestoredResponse
+from .dashboard_version_response import DashboardVersionResponse
 from .dashboard_widget_created_response import DashboardWidgetCreatedResponse
 from .deactivate_cost_report_subscription_request import (
     DeactivateCostReportSubscriptionRequest,
@@ -163,6 +206,7 @@ from .delete_workspace_request import DeleteWorkspaceRequest
 from .dpa_execution_response import DpaExecutionResponse
 from .dpa_status_response import DpaStatusResponse
 from .entitlement_response import EntitlementResponse
+from .event_response import EventResponse
 from .exchange_rate_response import ExchangeRateResponse
 from .folder_created_response import FolderCreatedResponse
 from .folder_response import FolderResponse
@@ -172,19 +216,27 @@ from .fx_policy_status_response import FxPolicyStatusResponse
 from .gcp_service_account_response import GcpServiceAccountResponse
 from .get_allocation_coverage_request import GetAllocationCoverageRequest
 from .get_app_request import GetAppRequest
+from .get_budget_grid_request import GetBudgetGridRequest
 from .get_budget_request import GetBudgetRequest
 from .get_commitment_coverage_request import GetCommitmentCoverageRequest
 from .get_cost_alert_events_request import GetCostAlertEventsRequest
 from .get_cost_alert_request import GetCostAlertRequest
+from .get_cost_change_request import GetCostChangeRequest
+from .get_cost_change_tree_request import GetCostChangeTreeRequest
 from .get_cost_data_request import GetCostDataRequest
+from .get_cost_dimension_values_request import GetCostDimensionValuesRequest
 from .get_cost_estimate_request import GetCostEstimateRequest
 from .get_cost_forecast_request import GetCostForecastRequest
+from .get_cost_movers_request import GetCostMoversRequest
 from .get_cost_report_data_request import GetCostReportDataRequest
+from .get_cost_report_month_snapshot_request import GetCostReportMonthSnapshotRequest
 from .get_cost_report_request import GetCostReportRequest
+from .get_cost_report_sql_request import GetCostReportSqlRequest
 from .get_cost_report_subscription_request import GetCostReportSubscriptionRequest
 from .get_cost_summary_request import GetCostSummaryRequest
 from .get_dashboard_request import GetDashboardRequest
 from .get_dashboard_widget_request import GetDashboardWidgetRequest
+from .get_event_request import GetEventRequest
 from .get_exchange_rate_request import GetExchangeRateRequest
 from .get_folder_request import GetFolderRequest
 from .get_fx_policy_request import GetFxPolicyRequest
@@ -248,14 +300,20 @@ from .list_audit_logs_request import ListAuditLogsRequest
 from .list_budgets_request import ListBudgetsRequest
 from .list_business_metric_values_request import ListBusinessMetricValuesRequest
 from .list_business_metrics_request import ListBusinessMetricsRequest
+from .list_change_events_request import ListChangeEventsRequest
 from .list_collection_status_request import ListCollectionStatusRequest
 from .list_commitments_request import ListCommitmentsRequest
 from .list_cost_alerts_request import ListCostAlertsRequest
 from .list_cost_estimates_request import ListCostEstimatesRequest
+from .list_cost_report_month_snapshots_request import (
+    ListCostReportMonthSnapshotsRequest,
+)
 from .list_cost_report_subscriptions_request import ListCostReportSubscriptionsRequest
 from .list_cost_reports_request import ListCostReportsRequest
 from .list_custom_cost_uploads_request import ListCustomCostUploadsRequest
+from .list_dashboard_versions_request import ListDashboardVersionsRequest
 from .list_dashboards_request import ListDashboardsRequest
+from .list_events_request import ListEventsRequest
 from .list_exchange_rates_request import ListExchangeRatesRequest
 from .list_folders_request import ListFoldersRequest
 from .list_providers_request import ListProvidersRequest
@@ -269,10 +327,17 @@ from .list_teams_request import ListTeamsRequest
 from .list_users_request import ListUsersRequest
 from .list_virtual_tags_request import ListVirtualTagsRequest
 from .list_workspace_providers_request import ListWorkspaceProvidersRequest
+from .mark_cost_alert_event_expected_request import MarkCostAlertEventExpectedRequest
 from .me_response import MeResponse
 from .missing_range_response import MissingRangeResponse
 from .month_amount_response import MonthAmountResponse
+from .month_snapshot_moved_by_response import MonthSnapshotMovedByResponse
+from .month_snapshot_restated_response import MonthSnapshotRestatedResponse
+from .month_snapshot_row_response import MonthSnapshotRowResponse
+from .month_snapshot_rule_change_response import MonthSnapshotRuleChangeResponse
+from .month_snapshot_still_reread_response import MonthSnapshotStillRereadResponse
 from .next_delivery_response import NextDeliveryResponse
+from .noted_report_response import NotedReportResponse
 from .paginated_request import PaginatedRequest
 from .paginated_response_of_allocation_rule_response import (
     PaginatedResponseOfAllocationRuleResponse,
@@ -292,6 +357,9 @@ from .paginated_response_of_business_metric_response import (
 from .paginated_response_of_business_metric_value_response import (
     PaginatedResponseOfBusinessMetricValueResponse,
 )
+from .paginated_response_of_change_event_response import (
+    PaginatedResponseOfChangeEventResponse,
+)
 from .paginated_response_of_collection_status_summary_response import (
     PaginatedResponseOfCollectionStatusSummaryResponse,
 )
@@ -307,6 +375,9 @@ from .paginated_response_of_cost_alert_response import (
 from .paginated_response_of_cost_estimate_response import (
     PaginatedResponseOfCostEstimateResponse,
 )
+from .paginated_response_of_cost_report_month_snapshot_summary_response import (
+    PaginatedResponseOfCostReportMonthSnapshotSummaryResponse,
+)
 from .paginated_response_of_cost_report_response import (
     PaginatedResponseOfCostReportResponse,
 )
@@ -319,6 +390,10 @@ from .paginated_response_of_custom_cost_upload_response import (
 from .paginated_response_of_dashboard_response import (
     PaginatedResponseOfDashboardResponse,
 )
+from .paginated_response_of_dashboard_version_response import (
+    PaginatedResponseOfDashboardVersionResponse,
+)
+from .paginated_response_of_event_response import PaginatedResponseOfEventResponse
 from .paginated_response_of_exchange_rate_response import (
     PaginatedResponseOfExchangeRateResponse,
 )
@@ -361,6 +436,9 @@ from .pause_cost_alert_request import PauseCostAlertRequest
 from .ping_response import PingResponse
 from .plan_ladder_entry_response import PlanLadderEntryResponse
 from .preview_allocation_rule_request import PreviewAllocationRuleRequest
+from .preview_cost_alert_request import PreviewCostAlertRequest
+from .preview_cost_report_request import PreviewCostReportRequest
+from .preview_virtual_tag_request import PreviewVirtualTagRequest
 from .provider_cost_breakdown import ProviderCostBreakdown
 from .provider_created_response import ProviderCreatedResponse
 from .provider_definition_response import ProviderDefinitionResponse
@@ -384,7 +462,9 @@ from .report_unit_cost_point_response import ReportUnitCostPointResponse
 from .report_unit_cost_response import ReportUnitCostResponse
 from .resource_efficiency_response import ResourceEfficiencyResponse
 from .restatement_response import RestatementResponse
+from .restore_dashboard_version_request import RestoreDashboardVersionRequest
 from .resume_cost_alert_request import ResumeCostAlertRequest
+from .save_budget_version_request import SaveBudgetVersionRequest
 from .saved_filter_created_response import SavedFilterCreatedResponse
 from .saved_filter_response import SavedFilterResponse
 from .savings_item_action_request import SavingsItemActionRequest
@@ -456,13 +536,22 @@ from .usage_response import UsageResponse
 from .user_invited_response import UserInvitedResponse
 from .user_response import UserResponse
 from .virtual_tag_created_response import VirtualTagCreatedResponse
+from .virtual_tag_preview_response import VirtualTagPreviewResponse
+from .virtual_tag_preview_value import VirtualTagPreviewValue
 from .virtual_tag_response import VirtualTagResponse
+from .virtual_tag_rule_claim_response import VirtualTagRuleClaimResponse
+from .virtual_tag_rule_overlap_response import VirtualTagRuleOverlapResponse
 from .virtual_tag_rule_request import VirtualTagRuleRequest
 from .virtual_tag_rule_response import VirtualTagRuleResponse
+from .virtual_tag_value_mapping_request import VirtualTagValueMappingRequest
+from .virtual_tag_value_mapping_response import VirtualTagValueMappingResponse
+from .widget_options_model import WidgetOptionsModel
 from .widget_position_request import WidgetPositionRequest
 from .widget_position_response import WidgetPositionResponse
+from .widget_range_model import WidgetRangeModel
 from .widget_response import WidgetResponse
 from .widget_response_config_type_0 import WidgetResponseConfigType0
+from .widget_table_options_model import WidgetTableOptionsModel
 from .workspace_created_response import WorkspaceCreatedResponse
 from .workspace_provider_response import WorkspaceProviderResponse
 from .workspace_report_defaults_request import WorkspaceReportDefaultsRequest
@@ -478,9 +567,11 @@ __all__ = (
     "AllocationCoverageResponse",
     "AllocationCoverageSegment",
     "AllocationCoverageShare",
+    "AllocationDryRunClaimResponse",
     "AllocationDryRunResponse",
     "AllocationDryRunSegmentChangeResponse",
     "AllocationRuleResponse",
+    "AnnotationContextEntry",
     "AnnotationIdRequest",
     "AnnotationResponse",
     "AnomalyContributorResponse",
@@ -499,11 +590,23 @@ __all__ = (
     "BudgetAlertBasisValue",
     "BudgetAlertRequest",
     "BudgetAlertResponse",
+    "BudgetGridCellResponse",
+    "BudgetGridPeriodResponse",
+    "BudgetGridResponse",
+    "BudgetGridRowResponse",
     "BudgetIntervalUnitValue",
+    "BudgetLineAmountRequest",
+    "BudgetLineAmountResponse",
+    "BudgetLineRequest",
+    "BudgetLineResponse",
     "BudgetMeasureValue",
     "BudgetPeriodRequest",
     "BudgetPeriodResponse",
     "BudgetResponse",
+    "BudgetSplitRequest",
+    "BudgetSplitResponse",
+    "BudgetVersionRequest",
+    "BudgetVersionResponse",
     "BusinessMetricImportResponse",
     "BusinessMetricRequest",
     "BusinessMetricResponse",
@@ -511,6 +614,8 @@ __all__ = (
     "BusinessMetricValueRequestLabelsType0",
     "BusinessMetricValueResponse",
     "BusinessMetricValueResponseLabels",
+    "ChangeEventResponse",
+    "ChangeLayout",
     "ChartAxis",
     "ChartType",
     "CollectionMonthResponse",
@@ -525,13 +630,25 @@ __all__ = (
     "ConnectProviderRequestSettingsType0",
     "ConnectionTestResponse",
     "ConnectionTestResponseMetadataType0",
+    "CostAlertConditionResponse",
     "CostAlertCreatedResponse",
+    "CostAlertEventMarkedExpectedResponse",
     "CostAlertEventResponse",
+    "CostAlertPreviewDayResponse",
+    "CostAlertPreviewResponse",
     "CostAlertResponse",
+    "CostChangeComponent",
+    "CostChangeCurrency",
+    "CostChangeResponse",
+    "CostChangeTreeNode",
+    "CostChangeTreeResponse",
+    "CostChangeTreeStep",
     "CostDataMeta",
     "CostDataPoint",
     "CostDataPointDimensions",
     "CostDataResponse",
+    "CostDimensionValue",
+    "CostDimensionValuesResponse",
     "CostEntry",
     "CostEntryTagsType0",
     "CostEstimateActualResponse",
@@ -545,16 +662,23 @@ __all__ = (
     "CostFilterTranslationResponse",
     "CostForecastResponse",
     "CostGroupDimension",
+    "CostMover",
+    "CostMoversResponse",
     "CostReportCreatedResponse",
     "CostReportDataResponse",
     "CostReportDataResponseAccountNamesType0",
     "CostReportDataResponseClusterNamesType0",
     "CostReportDataResponseResourceNamesType0",
+    "CostReportMonthSnapshotResponse",
+    "CostReportMonthSnapshotSummaryResponse",
     "CostReportResponse",
     "CostReportSettingsRequest",
     "CostReportSettingsResponse",
+    "CostReportSqlResponse",
+    "CostReportSqlUnsupportedResponse",
     "CostReportSubscriptionCreatedResponse",
     "CostReportSubscriptionResponse",
+    "CostRunRate",
     "CostSummaryResponse",
     "CostValidationError",
     "CreateAllocationRuleRequest",
@@ -586,8 +710,12 @@ __all__ = (
     "CustomCostUploadResponse",
     "CustomCostUploadResponseBilledTotalsType0",
     "CustomCostUploadVatBreakdown",
+    "DashboardContextModel",
+    "DashboardContextResponseModel",
     "DashboardCreatedResponse",
     "DashboardResponse",
+    "DashboardRestoredResponse",
+    "DashboardVersionResponse",
     "DashboardWidgetCreatedResponse",
     "DeactivateCostReportSubscriptionRequest",
     "DeleteAllocationRuleRequest",
@@ -611,6 +739,7 @@ __all__ = (
     "DpaExecutionResponse",
     "DpaStatusResponse",
     "EntitlementResponse",
+    "EventResponse",
     "ExchangeRateResponse",
     "FolderCreatedResponse",
     "FolderResponse",
@@ -620,19 +749,27 @@ __all__ = (
     "GcpServiceAccountResponse",
     "GetAllocationCoverageRequest",
     "GetAppRequest",
+    "GetBudgetGridRequest",
     "GetBudgetRequest",
     "GetCommitmentCoverageRequest",
     "GetCostAlertEventsRequest",
     "GetCostAlertRequest",
+    "GetCostChangeRequest",
+    "GetCostChangeTreeRequest",
     "GetCostDataRequest",
+    "GetCostDimensionValuesRequest",
     "GetCostEstimateRequest",
     "GetCostForecastRequest",
+    "GetCostMoversRequest",
     "GetCostReportDataRequest",
+    "GetCostReportMonthSnapshotRequest",
     "GetCostReportRequest",
+    "GetCostReportSqlRequest",
     "GetCostReportSubscriptionRequest",
     "GetCostSummaryRequest",
     "GetDashboardRequest",
     "GetDashboardWidgetRequest",
+    "GetEventRequest",
     "GetExchangeRateRequest",
     "GetFolderRequest",
     "GetFxPolicyRequest",
@@ -680,14 +817,18 @@ __all__ = (
     "ListBudgetsRequest",
     "ListBusinessMetricValuesRequest",
     "ListBusinessMetricsRequest",
+    "ListChangeEventsRequest",
     "ListCollectionStatusRequest",
     "ListCommitmentsRequest",
     "ListCostAlertsRequest",
     "ListCostEstimatesRequest",
+    "ListCostReportMonthSnapshotsRequest",
     "ListCostReportSubscriptionsRequest",
     "ListCostReportsRequest",
     "ListCustomCostUploadsRequest",
+    "ListDashboardVersionsRequest",
     "ListDashboardsRequest",
+    "ListEventsRequest",
     "ListExchangeRatesRequest",
     "ListFoldersRequest",
     "ListProvidersRequest",
@@ -701,10 +842,17 @@ __all__ = (
     "ListUsersRequest",
     "ListVirtualTagsRequest",
     "ListWorkspaceProvidersRequest",
+    "MarkCostAlertEventExpectedRequest",
     "MeResponse",
     "MissingRangeResponse",
     "MonthAmountResponse",
+    "MonthSnapshotMovedByResponse",
+    "MonthSnapshotRestatedResponse",
+    "MonthSnapshotRowResponse",
+    "MonthSnapshotRuleChangeResponse",
+    "MonthSnapshotStillRereadResponse",
     "NextDeliveryResponse",
+    "NotedReportResponse",
     "PaginatedRequest",
     "PaginatedResponseOfAllocationRuleResponse",
     "PaginatedResponseOfAnnotationResponse",
@@ -714,15 +862,19 @@ __all__ = (
     "PaginatedResponseOfBudgetResponse",
     "PaginatedResponseOfBusinessMetricResponse",
     "PaginatedResponseOfBusinessMetricValueResponse",
+    "PaginatedResponseOfChangeEventResponse",
     "PaginatedResponseOfCollectionStatusSummaryResponse",
     "PaginatedResponseOfCommitmentResponse",
     "PaginatedResponseOfCostAlertEventResponse",
     "PaginatedResponseOfCostAlertResponse",
     "PaginatedResponseOfCostEstimateResponse",
+    "PaginatedResponseOfCostReportMonthSnapshotSummaryResponse",
     "PaginatedResponseOfCostReportResponse",
     "PaginatedResponseOfCostReportSubscriptionResponse",
     "PaginatedResponseOfCustomCostUploadResponse",
     "PaginatedResponseOfDashboardResponse",
+    "PaginatedResponseOfDashboardVersionResponse",
+    "PaginatedResponseOfEventResponse",
     "PaginatedResponseOfExchangeRateResponse",
     "PaginatedResponseOfFolderResponse",
     "PaginatedResponseOfProviderDefinitionResponse",
@@ -745,6 +897,9 @@ __all__ = (
     "PingResponse",
     "PlanLadderEntryResponse",
     "PreviewAllocationRuleRequest",
+    "PreviewCostAlertRequest",
+    "PreviewCostReportRequest",
+    "PreviewVirtualTagRequest",
     "ProviderCostBreakdown",
     "ProviderCreatedResponse",
     "ProviderDefinitionResponse",
@@ -768,7 +923,9 @@ __all__ = (
     "ReportUnitCostResponse",
     "ResourceEfficiencyResponse",
     "RestatementResponse",
+    "RestoreDashboardVersionRequest",
     "ResumeCostAlertRequest",
+    "SaveBudgetVersionRequest",
     "SavedFilterCreatedResponse",
     "SavedFilterResponse",
     "SavingsItemActionRequest",
@@ -836,13 +993,22 @@ __all__ = (
     "UserInvitedResponse",
     "UserResponse",
     "VirtualTagCreatedResponse",
+    "VirtualTagPreviewResponse",
+    "VirtualTagPreviewValue",
     "VirtualTagResponse",
+    "VirtualTagRuleClaimResponse",
+    "VirtualTagRuleOverlapResponse",
     "VirtualTagRuleRequest",
     "VirtualTagRuleResponse",
+    "VirtualTagValueMappingRequest",
+    "VirtualTagValueMappingResponse",
+    "WidgetOptionsModel",
     "WidgetPositionRequest",
     "WidgetPositionResponse",
+    "WidgetRangeModel",
     "WidgetResponse",
     "WidgetResponseConfigType0",
+    "WidgetTableOptionsModel",
     "WorkspaceCreatedResponse",
     "WorkspaceProviderResponse",
     "WorkspaceReportDefaultsRequest",

@@ -135,8 +135,9 @@ def sync_detailed(
 ) -> Response[AnnotationResponse | ApiError]:
     """Update annotation
 
-     Replaces a note whole: its date, its text and its cost reports, a report left out no longer being
-    annotated. A budget's or cost alert's annotation records what fired and is not edited.
+     Replaces a note's date, text and cost reports, a report left out no longer being annotated; each
+    other field left out keeps the note's, so a client that sends only those keeps the rest. A budget's
+    or cost alert's annotation records what fired and is not edited.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -178,8 +179,9 @@ def sync(
 ) -> AnnotationResponse | ApiError | None:
     """Update annotation
 
-     Replaces a note whole: its date, its text and its cost reports, a report left out no longer being
-    annotated. A budget's or cost alert's annotation records what fired and is not edited.
+     Replaces a note's date, text and cost reports, a report left out no longer being annotated; each
+    other field left out keeps the note's, so a client that sends only those keeps the rest. A budget's
+    or cost alert's annotation records what fired and is not edited.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -216,8 +218,9 @@ async def asyncio_detailed(
 ) -> Response[AnnotationResponse | ApiError]:
     """Update annotation
 
-     Replaces a note whole: its date, its text and its cost reports, a report left out no longer being
-    annotated. A budget's or cost alert's annotation records what fired and is not edited.
+     Replaces a note's date, text and cost reports, a report left out no longer being annotated; each
+    other field left out keeps the note's, so a client that sends only those keeps the rest. A budget's
+    or cost alert's annotation records what fired and is not edited.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -257,8 +260,9 @@ async def asyncio(
 ) -> AnnotationResponse | ApiError | None:
     """Update annotation
 
-     Replaces a note whole: its date, its text and its cost reports, a report left out no longer being
-    annotated. A budget's or cost alert's annotation records what fired and is not edited.
+     Replaces a note's date, text and cost reports, a report left out no longer being annotated; each
+    other field left out keeps the note's, so a client that sends only those keeps the rest. A budget's
+    or cost alert's annotation records what fired and is not edited.
 
     Needs a token with `updateCostReport` on the workspace.
 
