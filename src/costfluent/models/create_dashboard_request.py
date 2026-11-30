@@ -2,11 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.dashboard_context_model import DashboardContextModel
+
 
 T = TypeVar("T", bound="CreateDashboardRequest")
 
@@ -22,6 +26,10 @@ class CreateDashboardRequest:
         date_bin (str | Unset):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
+        description (None | str | Unset):
+        tags (list[str] | None | Unset):
+        owner_id (None | str | Unset):
+        context (DashboardContextModel | None | Unset):
     """
 
     workspace_id: str
@@ -31,8 +39,14 @@ class CreateDashboardRequest:
     date_bin: str | Unset = UNSET
     start_date: datetime.date | None | Unset = UNSET
     end_date: datetime.date | None | Unset = UNSET
+    description: None | str | Unset = UNSET
+    tags: list[str] | None | Unset = UNSET
+    owner_id: None | str | Unset = UNSET
+    context: DashboardContextModel | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dashboard_context_model import DashboardContextModel
+
         workspace_id = self.workspace_id
 
         title = self.title
@@ -59,6 +73,35 @@ class CreateDashboardRequest:
         else:
             end_date = self.end_date
 
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
+        tags: list[str] | None | Unset
+        if isinstance(self.tags, Unset):
+            tags = UNSET
+        elif isinstance(self.tags, list):
+            tags = self.tags
+
+        else:
+            tags = self.tags
+
+        owner_id: None | str | Unset
+        if isinstance(self.owner_id, Unset):
+            owner_id = UNSET
+        else:
+            owner_id = self.owner_id
+
+        context: dict[str, Any] | None | Unset
+        if isinstance(self.context, Unset):
+            context = UNSET
+        elif isinstance(self.context, DashboardContextModel):
+            context = self.context.to_dict()
+        else:
+            context = self.context
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -77,11 +120,21 @@ class CreateDashboardRequest:
             field_dict["startDate"] = start_date
         if end_date is not UNSET:
             field_dict["endDate"] = end_date
+        if description is not UNSET:
+            field_dict["description"] = description
+        if tags is not UNSET:
+            field_dict["tags"] = tags
+        if owner_id is not UNSET:
+            field_dict["ownerId"] = owner_id
+        if context is not UNSET:
+            field_dict["context"] = context
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.dashboard_context_model import DashboardContextModel
+
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
 
@@ -127,6 +180,58 @@ class CreateDashboardRequest:
 
         end_date = _parse_end_date(d.pop("endDate", UNSET))
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_tags(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                tags_type_0 = cast(list[str], data)
+
+                return tags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        tags = _parse_tags(d.pop("tags", UNSET))
+
+        def _parse_owner_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner_id = _parse_owner_id(d.pop("ownerId", UNSET))
+
+        def _parse_context(data: object) -> DashboardContextModel | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                context_type_0 = DashboardContextModel.from_dict(data)
+
+                return context_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DashboardContextModel | None | Unset, data)
+
+        context = _parse_context(d.pop("context", UNSET))
+
         create_dashboard_request = cls(
             workspace_id=workspace_id,
             title=title,
@@ -135,6 +240,10 @@ class CreateDashboardRequest:
             date_bin=date_bin,
             start_date=start_date,
             end_date=end_date,
+            description=description,
+            tags=tags,
+            owner_id=owner_id,
+            context=context,
         )
 
         return create_dashboard_request

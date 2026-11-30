@@ -20,6 +20,8 @@ class BusinessMetricResponse:
         unit (str):
         label_columns (list[str]):
         created_at (datetime.datetime):
+        roll_up (str):
+        gap_fill (str):
         updated_at (datetime.datetime | None | Unset):
     """
 
@@ -28,6 +30,8 @@ class BusinessMetricResponse:
     unit: str
     label_columns: list[str]
     created_at: datetime.datetime
+    roll_up: str
+    gap_fill: str
     updated_at: datetime.datetime | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +44,10 @@ class BusinessMetricResponse:
         label_columns = self.label_columns
 
         created_at = self.created_at.isoformat()
+
+        roll_up = self.roll_up
+
+        gap_fill = self.gap_fill
 
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
@@ -58,6 +66,8 @@ class BusinessMetricResponse:
                 "unit": unit,
                 "labelColumns": label_columns,
                 "createdAt": created_at,
+                "rollUp": roll_up,
+                "gapFill": gap_fill,
             }
         )
         if updated_at is not UNSET:
@@ -77,6 +87,10 @@ class BusinessMetricResponse:
         label_columns = cast(list[str], d.pop("labelColumns"))
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+        roll_up = d.pop("rollUp")
+
+        gap_fill = d.pop("gapFill")
 
         def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -101,6 +115,8 @@ class BusinessMetricResponse:
             unit=unit,
             label_columns=label_columns,
             created_at=created_at,
+            roll_up=roll_up,
+            gap_fill=gap_fill,
             updated_at=updated_at,
         )
 

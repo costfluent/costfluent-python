@@ -10,7 +10,10 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.budget_alert_response import BudgetAlertResponse
+    from ..models.budget_line_response import BudgetLineResponse
     from ..models.budget_period_response import BudgetPeriodResponse
+    from ..models.budget_split_response import BudgetSplitResponse
+    from ..models.budget_version_response import BudgetVersionResponse
     from ..models.currency_amount import CurrencyAmount
 
 
@@ -35,6 +38,9 @@ class BudgetResponse:
         unconverted (list[CurrencyAmount]):
         alerts (list[BudgetAlertResponse]):
         created_at (datetime.datetime):
+        carry_on (bool):
+        lines (list[BudgetLineResponse]):
+        versions (list[BudgetVersionResponse]):
         amount (None | str | Unset):
         usage_unit (None | str | Unset):
         current_period (BudgetPeriodResponse | None | Unset):
@@ -46,6 +52,7 @@ class BudgetResponse:
         percent_used (float | None | Unset):
         history_floor (datetime.date | None | Unset):
         updated_at (datetime.datetime | None | Unset):
+        split (BudgetSplitResponse | None | Unset):
     """
 
     id: str
@@ -62,6 +69,9 @@ class BudgetResponse:
     unconverted: list[CurrencyAmount]
     alerts: list[BudgetAlertResponse]
     created_at: datetime.datetime
+    carry_on: bool
+    lines: list[BudgetLineResponse]
+    versions: list[BudgetVersionResponse]
     amount: None | str | Unset = UNSET
     usage_unit: None | str | Unset = UNSET
     current_period: BudgetPeriodResponse | None | Unset = UNSET
@@ -73,9 +83,11 @@ class BudgetResponse:
     percent_used: float | None | Unset = UNSET
     history_floor: datetime.date | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    split: BudgetSplitResponse | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.budget_period_response import BudgetPeriodResponse
+        from ..models.budget_split_response import BudgetSplitResponse
 
         id = self.id
 
@@ -113,6 +125,18 @@ class BudgetResponse:
             alerts.append(alerts_item)
 
         created_at = self.created_at.isoformat()
+
+        carry_on = self.carry_on
+
+        lines = []
+        for lines_item_data in self.lines:
+            lines_item = lines_item_data.to_dict()
+            lines.append(lines_item)
+
+        versions = []
+        for versions_item_data in self.versions:
+            versions_item = versions_item_data.to_dict()
+            versions.append(versions_item)
 
         amount: None | str | Unset
         if isinstance(self.amount, Unset):
@@ -186,6 +210,14 @@ class BudgetResponse:
         else:
             updated_at = self.updated_at
 
+        split: dict[str, Any] | None | Unset
+        if isinstance(self.split, Unset):
+            split = UNSET
+        elif isinstance(self.split, BudgetSplitResponse):
+            split = self.split.to_dict()
+        else:
+            split = self.split
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -204,6 +236,9 @@ class BudgetResponse:
                 "unconverted": unconverted,
                 "alerts": alerts,
                 "createdAt": created_at,
+                "carryOn": carry_on,
+                "lines": lines,
+                "versions": versions,
             }
         )
         if amount is not UNSET:
@@ -228,13 +263,18 @@ class BudgetResponse:
             field_dict["historyFloor"] = history_floor
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if split is not UNSET:
+            field_dict["split"] = split
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.budget_alert_response import BudgetAlertResponse
+        from ..models.budget_line_response import BudgetLineResponse
         from ..models.budget_period_response import BudgetPeriodResponse
+        from ..models.budget_split_response import BudgetSplitResponse
+        from ..models.budget_version_response import BudgetVersionResponse
         from ..models.currency_amount import CurrencyAmount
 
         d = dict(src_dict)
@@ -280,6 +320,22 @@ class BudgetResponse:
             alerts.append(alerts_item)
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+        carry_on = d.pop("carryOn")
+
+        lines = []
+        _lines = d.pop("lines")
+        for lines_item_data in _lines:
+            lines_item = BudgetLineResponse.from_dict(lines_item_data)
+
+            lines.append(lines_item)
+
+        versions = []
+        _versions = d.pop("versions")
+        for versions_item_data in _versions:
+            versions_item = BudgetVersionResponse.from_dict(versions_item_data)
+
+            versions.append(versions_item)
 
         def _parse_amount(data: object) -> None | str | Unset:
             if data is None:
@@ -404,6 +460,23 @@ class BudgetResponse:
 
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
+        def _parse_split(data: object) -> BudgetSplitResponse | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                split_type_0 = BudgetSplitResponse.from_dict(data)
+
+                return split_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BudgetSplitResponse | None | Unset, data)
+
+        split = _parse_split(d.pop("split", UNSET))
+
         budget_response = cls(
             id=id,
             name=name,
@@ -419,6 +492,9 @@ class BudgetResponse:
             unconverted=unconverted,
             alerts=alerts,
             created_at=created_at,
+            carry_on=carry_on,
+            lines=lines,
+            versions=versions,
             amount=amount,
             usage_unit=usage_unit,
             current_period=current_period,
@@ -430,6 +506,7 @@ class BudgetResponse:
             percent_used=percent_used,
             history_floor=history_floor,
             updated_at=updated_at,
+            split=split,
         )
 
         return budget_response

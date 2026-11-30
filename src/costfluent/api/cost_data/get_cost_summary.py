@@ -13,8 +13,9 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    start_date: datetime.date,
-    end_date: datetime.date,
+    date_interval: None | str | Unset = UNSET,
+    start_date: datetime.date | None | Unset = UNSET,
+    end_date: datetime.date | None | Unset = UNSET,
     workspace_id: None | str | Unset = UNSET,
     cloud_account_ids: list[str] | None | Unset = UNSET,
     filter_: None | str | Unset = UNSET,
@@ -26,10 +27,29 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_start_date = start_date.isoformat()
+    json_date_interval: None | str | Unset
+    if isinstance(date_interval, Unset):
+        json_date_interval = UNSET
+    else:
+        json_date_interval = date_interval
+    params["dateInterval"] = json_date_interval
+
+    json_start_date: None | str | Unset
+    if isinstance(start_date, Unset):
+        json_start_date = UNSET
+    elif isinstance(start_date, datetime.date):
+        json_start_date = start_date.isoformat()
+    else:
+        json_start_date = start_date
     params["startDate"] = json_start_date
 
-    json_end_date = end_date.isoformat()
+    json_end_date: None | str | Unset
+    if isinstance(end_date, Unset):
+        json_end_date = UNSET
+    elif isinstance(end_date, datetime.date):
+        json_end_date = end_date.isoformat()
+    else:
+        json_end_date = end_date
     params["endDate"] = json_end_date
 
     json_workspace_id: None | str | Unset
@@ -143,8 +163,9 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    start_date: datetime.date,
-    end_date: datetime.date,
+    date_interval: None | str | Unset = UNSET,
+    start_date: datetime.date | None | Unset = UNSET,
+    end_date: datetime.date | None | Unset = UNSET,
     workspace_id: None | str | Unset = UNSET,
     cloud_account_ids: list[str] | None | Unset = UNSET,
     filter_: None | str | Unset = UNSET,
@@ -157,12 +178,17 @@ def sync_detailed(
 
      Returns aggregated cost summary with comparisons. A service's `percentage` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
+    day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
+    `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
+    past `dataThrough` and still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
     Args:
-        start_date (datetime.date):
-        end_date (datetime.date):
+        date_interval (None | str | Unset):
+        start_date (datetime.date | None | Unset):
+        end_date (datetime.date | None | Unset):
         workspace_id (None | str | Unset):
         cloud_account_ids (list[str] | None | Unset):
         filter_ (None | str | Unset):
@@ -180,6 +206,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        date_interval=date_interval,
         start_date=start_date,
         end_date=end_date,
         workspace_id=workspace_id,
@@ -201,8 +228,9 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    start_date: datetime.date,
-    end_date: datetime.date,
+    date_interval: None | str | Unset = UNSET,
+    start_date: datetime.date | None | Unset = UNSET,
+    end_date: datetime.date | None | Unset = UNSET,
     workspace_id: None | str | Unset = UNSET,
     cloud_account_ids: list[str] | None | Unset = UNSET,
     filter_: None | str | Unset = UNSET,
@@ -215,12 +243,17 @@ def sync(
 
      Returns aggregated cost summary with comparisons. A service's `percentage` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
+    day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
+    `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
+    past `dataThrough` and still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
     Args:
-        start_date (datetime.date):
-        end_date (datetime.date):
+        date_interval (None | str | Unset):
+        start_date (datetime.date | None | Unset):
+        end_date (datetime.date | None | Unset):
         workspace_id (None | str | Unset):
         cloud_account_ids (list[str] | None | Unset):
         filter_ (None | str | Unset):
@@ -239,6 +272,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        date_interval=date_interval,
         start_date=start_date,
         end_date=end_date,
         workspace_id=workspace_id,
@@ -254,8 +288,9 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    start_date: datetime.date,
-    end_date: datetime.date,
+    date_interval: None | str | Unset = UNSET,
+    start_date: datetime.date | None | Unset = UNSET,
+    end_date: datetime.date | None | Unset = UNSET,
     workspace_id: None | str | Unset = UNSET,
     cloud_account_ids: list[str] | None | Unset = UNSET,
     filter_: None | str | Unset = UNSET,
@@ -268,12 +303,17 @@ async def asyncio_detailed(
 
      Returns aggregated cost summary with comparisons. A service's `percentage` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
+    day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
+    `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
+    past `dataThrough` and still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
     Args:
-        start_date (datetime.date):
-        end_date (datetime.date):
+        date_interval (None | str | Unset):
+        start_date (datetime.date | None | Unset):
+        end_date (datetime.date | None | Unset):
         workspace_id (None | str | Unset):
         cloud_account_ids (list[str] | None | Unset):
         filter_ (None | str | Unset):
@@ -291,6 +331,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        date_interval=date_interval,
         start_date=start_date,
         end_date=end_date,
         workspace_id=workspace_id,
@@ -310,8 +351,9 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    start_date: datetime.date,
-    end_date: datetime.date,
+    date_interval: None | str | Unset = UNSET,
+    start_date: datetime.date | None | Unset = UNSET,
+    end_date: datetime.date | None | Unset = UNSET,
     workspace_id: None | str | Unset = UNSET,
     cloud_account_ids: list[str] | None | Unset = UNSET,
     filter_: None | str | Unset = UNSET,
@@ -324,12 +366,17 @@ async def asyncio(
 
      Returns aggregated cost summary with comparisons. A service's `percentage` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
+    day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
+    `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
+    past `dataThrough` and still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
     Args:
-        start_date (datetime.date):
-        end_date (datetime.date):
+        date_interval (None | str | Unset):
+        start_date (datetime.date | None | Unset):
+        end_date (datetime.date | None | Unset):
         workspace_id (None | str | Unset):
         cloud_account_ids (list[str] | None | Unset):
         filter_ (None | str | Unset):
@@ -349,6 +396,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            date_interval=date_interval,
             start_date=start_date,
             end_date=end_date,
             workspace_id=workspace_id,

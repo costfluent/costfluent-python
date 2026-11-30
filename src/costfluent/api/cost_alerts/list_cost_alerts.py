@@ -15,6 +15,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     workspace_id: str,
+    archived: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> dict[str, Any]:
@@ -22,6 +23,8 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["workspaceId"] = workspace_id
+
+    params["archived"] = archived
 
     params["page"] = page
 
@@ -102,6 +105,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    archived: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfCostAlertResponse]:
@@ -113,6 +117,7 @@ def sync_detailed(
 
     Args:
         workspace_id (str):
+        archived (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -126,6 +131,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         workspace_id=workspace_id,
+        archived=archived,
         page=page,
         limit=limit,
     )
@@ -141,6 +147,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    archived: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfCostAlertResponse | None:
@@ -152,6 +159,7 @@ def sync(
 
     Args:
         workspace_id (str):
+        archived (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -166,6 +174,7 @@ def sync(
     return sync_detailed(
         client=client,
         workspace_id=workspace_id,
+        archived=archived,
         page=page,
         limit=limit,
     ).parsed
@@ -175,6 +184,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    archived: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfCostAlertResponse]:
@@ -186,6 +196,7 @@ async def asyncio_detailed(
 
     Args:
         workspace_id (str):
+        archived (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -199,6 +210,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         workspace_id=workspace_id,
+        archived=archived,
         page=page,
         limit=limit,
     )
@@ -212,6 +224,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    archived: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfCostAlertResponse | None:
@@ -223,6 +236,7 @@ async def asyncio(
 
     Args:
         workspace_id (str):
+        archived (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -238,6 +252,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             workspace_id=workspace_id,
+            archived=archived,
             page=page,
             limit=limit,
         )

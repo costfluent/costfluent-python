@@ -125,7 +125,10 @@ def sync_detailed(
     days, weeks, months or years, and one amount for every period or an amount per period, with optional
     alert thresholds on the spend so far or on the forecast for the period's end, and notification
     channels. A usage budget (measure usage) counts one usage unit on a saved cost report's rows instead
-    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget.
+    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
+    cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
+    amounts, owning team and channels; everything else is each period's amount minus its lines. With
+    carryOn false the budget ends after its last stored period.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -165,7 +168,10 @@ def sync(
     days, weeks, months or years, and one amount for every period or an amount per period, with optional
     alert thresholds on the spend so far or on the forecast for the period's end, and notification
     channels. A usage budget (measure usage) counts one usage unit on a saved cost report's rows instead
-    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget.
+    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
+    cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
+    amounts, owning team and channels; everything else is each period's amount minus its lines. With
+    carryOn false the budget ends after its last stored period.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -200,7 +206,10 @@ async def asyncio_detailed(
     days, weeks, months or years, and one amount for every period or an amount per period, with optional
     alert thresholds on the spend so far or on the forecast for the period's end, and notification
     channels. A usage budget (measure usage) counts one usage unit on a saved cost report's rows instead
-    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget.
+    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
+    cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
+    amounts, owning team and channels; everything else is each period's amount minus its lines. With
+    carryOn false the budget ends after its last stored period.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -238,7 +247,10 @@ async def asyncio(
     days, weeks, months or years, and one amount for every period or an amount per period, with optional
     alert thresholds on the spend so far or on the forecast for the period's end, and notification
     channels. A usage budget (measure usage) counts one usage unit on a saved cost report's rows instead
-    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget.
+    of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
+    cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
+    amounts, owning team and channels; everything else is each period's amount minus its lines. With
+    carryOn false the budget ends after its last stored period.
 
     Needs a token with `createBudget` on the workspace.
 

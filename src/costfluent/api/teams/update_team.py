@@ -121,7 +121,8 @@ def sync_detailed(
 ) -> Response[ApiError | TeamResponse]:
     """Update team
 
-     Renames a team. The Everyone team cannot be renamed.
+     Renames a team and sets its description and visibility; an omitted description or visibility keeps
+    the team's. The Everyone team cannot be changed.
 
     Needs an organization token with `manageTeam`.
 
@@ -160,7 +161,8 @@ def sync(
 ) -> ApiError | TeamResponse | None:
     """Update team
 
-     Renames a team. The Everyone team cannot be renamed.
+     Renames a team and sets its description and visibility; an omitted description or visibility keeps
+    the team's. The Everyone team cannot be changed.
 
     Needs an organization token with `manageTeam`.
 
@@ -194,7 +196,8 @@ async def asyncio_detailed(
 ) -> Response[ApiError | TeamResponse]:
     """Update team
 
-     Renames a team. The Everyone team cannot be renamed.
+     Renames a team and sets its description and visibility; an omitted description or visibility keeps
+    the team's. The Everyone team cannot be changed.
 
     Needs an organization token with `manageTeam`.
 
@@ -231,7 +234,8 @@ async def asyncio(
 ) -> ApiError | TeamResponse | None:
     """Update team
 
-     Renames a team. The Everyone team cannot be renamed.
+     Renames a team and sets its description and visibility; an omitted description or visibility keeps
+    the team's. The Everyone team cannot be changed.
 
     Needs an organization token with `manageTeam`.
 

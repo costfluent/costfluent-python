@@ -27,11 +27,13 @@ class UpdateWorkspaceRequest:
         conversion_method (None | str | Unset):
         enable_automatic_syncing (bool | None | Unset):
         blend_commitment_discounts (bool | None | Unset):
+        idle_capacity_spread (None | str | Unset):
         time_zone (None | str | Unset):
         report_defaults (None | Unset | WorkspaceReportDefaultsRequest):
         anomalies_exclude_marketplace (bool | None | Unset):
         anomalies_exclude_commitment_fees (bool | None | Unset):
         anomaly_notification_threshold (None | str | Unset):
+        record_day (int | None | Unset):
     """
 
     name: None | str | Unset = UNSET
@@ -41,11 +43,13 @@ class UpdateWorkspaceRequest:
     conversion_method: None | str | Unset = UNSET
     enable_automatic_syncing: bool | None | Unset = UNSET
     blend_commitment_discounts: bool | None | Unset = UNSET
+    idle_capacity_spread: None | str | Unset = UNSET
     time_zone: None | str | Unset = UNSET
     report_defaults: None | Unset | WorkspaceReportDefaultsRequest = UNSET
     anomalies_exclude_marketplace: bool | None | Unset = UNSET
     anomalies_exclude_commitment_fees: bool | None | Unset = UNSET
     anomaly_notification_threshold: None | str | Unset = UNSET
+    record_day: int | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.workspace_report_defaults_request import (
@@ -94,6 +98,12 @@ class UpdateWorkspaceRequest:
         else:
             blend_commitment_discounts = self.blend_commitment_discounts
 
+        idle_capacity_spread: None | str | Unset
+        if isinstance(self.idle_capacity_spread, Unset):
+            idle_capacity_spread = UNSET
+        else:
+            idle_capacity_spread = self.idle_capacity_spread
+
         time_zone: None | str | Unset
         if isinstance(self.time_zone, Unset):
             time_zone = UNSET
@@ -126,6 +136,12 @@ class UpdateWorkspaceRequest:
         else:
             anomaly_notification_threshold = self.anomaly_notification_threshold
 
+        record_day: int | None | Unset
+        if isinstance(self.record_day, Unset):
+            record_day = UNSET
+        else:
+            record_day = self.record_day
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -143,6 +159,8 @@ class UpdateWorkspaceRequest:
             field_dict["enableAutomaticSyncing"] = enable_automatic_syncing
         if blend_commitment_discounts is not UNSET:
             field_dict["blendCommitmentDiscounts"] = blend_commitment_discounts
+        if idle_capacity_spread is not UNSET:
+            field_dict["idleCapacitySpread"] = idle_capacity_spread
         if time_zone is not UNSET:
             field_dict["timeZone"] = time_zone
         if report_defaults is not UNSET:
@@ -155,6 +173,8 @@ class UpdateWorkspaceRequest:
             )
         if anomaly_notification_threshold is not UNSET:
             field_dict["anomalyNotificationThreshold"] = anomaly_notification_threshold
+        if record_day is not UNSET:
+            field_dict["recordDay"] = record_day
 
         return field_dict
 
@@ -237,6 +257,17 @@ class UpdateWorkspaceRequest:
             d.pop("blendCommitmentDiscounts", UNSET)
         )
 
+        def _parse_idle_capacity_spread(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        idle_capacity_spread = _parse_idle_capacity_spread(
+            d.pop("idleCapacitySpread", UNSET)
+        )
+
         def _parse_time_zone(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -300,6 +331,15 @@ class UpdateWorkspaceRequest:
             d.pop("anomalyNotificationThreshold", UNSET)
         )
 
+        def _parse_record_day(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        record_day = _parse_record_day(d.pop("recordDay", UNSET))
+
         update_workspace_request = cls(
             name=name,
             currency=currency,
@@ -308,11 +348,13 @@ class UpdateWorkspaceRequest:
             conversion_method=conversion_method,
             enable_automatic_syncing=enable_automatic_syncing,
             blend_commitment_discounts=blend_commitment_discounts,
+            idle_capacity_spread=idle_capacity_spread,
             time_zone=time_zone,
             report_defaults=report_defaults,
             anomalies_exclude_marketplace=anomalies_exclude_marketplace,
             anomalies_exclude_commitment_fees=anomalies_exclude_commitment_fees,
             anomaly_notification_threshold=anomaly_notification_threshold,
+            record_day=record_day,
         )
 
         return update_workspace_request

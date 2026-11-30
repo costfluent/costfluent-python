@@ -32,6 +32,7 @@ class CostReportResponse:
         is_default (bool):
         folder_id (None | str | Unset):
         filter_ (None | str | Unset):
+        saved_filter_id (None | str | Unset):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
         updated_at (datetime.datetime | None | Unset):
@@ -49,6 +50,7 @@ class CostReportResponse:
     is_default: bool
     folder_id: None | str | Unset = UNSET
     filter_: None | str | Unset = UNSET
+    saved_filter_id: None | str | Unset = UNSET
     start_date: datetime.date | None | Unset = UNSET
     end_date: datetime.date | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
@@ -88,6 +90,12 @@ class CostReportResponse:
             filter_ = UNSET
         else:
             filter_ = self.filter_
+
+        saved_filter_id: None | str | Unset
+        if isinstance(self.saved_filter_id, Unset):
+            saved_filter_id = UNSET
+        else:
+            saved_filter_id = self.saved_filter_id
 
         start_date: None | str | Unset
         if isinstance(self.start_date, Unset):
@@ -133,6 +141,8 @@ class CostReportResponse:
             field_dict["folderId"] = folder_id
         if filter_ is not UNSET:
             field_dict["filter"] = filter_
+        if saved_filter_id is not UNSET:
+            field_dict["savedFilterId"] = saved_filter_id
         if start_date is not UNSET:
             field_dict["startDate"] = start_date
         if end_date is not UNSET:
@@ -190,6 +200,15 @@ class CostReportResponse:
             return cast(None | str | Unset, data)
 
         filter_ = _parse_filter_(d.pop("filter", UNSET))
+
+        def _parse_saved_filter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
 
         def _parse_start_date(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -255,6 +274,7 @@ class CostReportResponse:
             is_default=is_default,
             folder_id=folder_id,
             filter_=filter_,
+            saved_filter_id=saved_filter_id,
             start_date=start_date,
             end_date=end_date,
             updated_at=updated_at,

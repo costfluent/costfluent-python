@@ -26,6 +26,7 @@ class ReportUnitCostResponse:
         series (list[ReportUnitCostPointResponse]):
         currency (None | str | Unset):
         average (None | str | Unset):
+        metric_change_percent (float | None | Unset):
     """
 
     metric_id: str
@@ -36,6 +37,7 @@ class ReportUnitCostResponse:
     series: list[ReportUnitCostPointResponse]
     currency: None | str | Unset = UNSET
     average: None | str | Unset = UNSET
+    metric_change_percent: float | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         metric_id = self.metric_id
@@ -65,6 +67,12 @@ class ReportUnitCostResponse:
         else:
             average = self.average
 
+        metric_change_percent: float | None | Unset
+        if isinstance(self.metric_change_percent, Unset):
+            metric_change_percent = UNSET
+        else:
+            metric_change_percent = self.metric_change_percent
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -81,6 +89,8 @@ class ReportUnitCostResponse:
             field_dict["currency"] = currency
         if average is not UNSET:
             field_dict["average"] = average
+        if metric_change_percent is not UNSET:
+            field_dict["metricChangePercent"] = metric_change_percent
 
         return field_dict
 
@@ -124,6 +134,17 @@ class ReportUnitCostResponse:
 
         average = _parse_average(d.pop("average", UNSET))
 
+        def _parse_metric_change_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        metric_change_percent = _parse_metric_change_percent(
+            d.pop("metricChangePercent", UNSET)
+        )
+
         report_unit_cost_response = cls(
             metric_id=metric_id,
             name=name,
@@ -133,6 +154,7 @@ class ReportUnitCostResponse:
             series=series,
             currency=currency,
             average=average,
+            metric_change_percent=metric_change_percent,
         )
 
         return report_unit_cost_response

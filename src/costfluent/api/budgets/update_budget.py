@@ -122,11 +122,13 @@ def sync_detailed(
     """Update budget
 
      Updates the name, the amounts, the scope (a segment, a cost report or the whole workspace), a usage
-    budget's unit, the alert thresholds or the notification channels of a budget in place; the start
-    date, cadence and measure are fixed once created, and a usage budget keeps a cost report. A field
-    left out keeps its value; clearSegment and clearCostReport return the budget to the whole workspace.
-    Alerts replace the thresholds: one kept at the same percent and basis keeps whether it fired this
-    period.
+    budget's unit, the alert thresholds, the notification channels, the split and lines or whether it
+    carries on of a budget in place; the start date, cadence and measure are fixed once created, and a
+    usage budget keeps a cost report. A field left out keeps its value; clearSegment and clearCostReport
+    return the budget to the whole workspace. Alerts replace the thresholds: one kept at the same
+    percent and basis keeps whether it fired this period. Lines replace the lines by value: a kept value
+    keeps whether it fired this period and its amounts in saved versions; clearSplit removes the split
+    and every line.
 
     Needs a token with `updateBudget` on the workspace.
 
@@ -166,11 +168,13 @@ def sync(
     """Update budget
 
      Updates the name, the amounts, the scope (a segment, a cost report or the whole workspace), a usage
-    budget's unit, the alert thresholds or the notification channels of a budget in place; the start
-    date, cadence and measure are fixed once created, and a usage budget keeps a cost report. A field
-    left out keeps its value; clearSegment and clearCostReport return the budget to the whole workspace.
-    Alerts replace the thresholds: one kept at the same percent and basis keeps whether it fired this
-    period.
+    budget's unit, the alert thresholds, the notification channels, the split and lines or whether it
+    carries on of a budget in place; the start date, cadence and measure are fixed once created, and a
+    usage budget keeps a cost report. A field left out keeps its value; clearSegment and clearCostReport
+    return the budget to the whole workspace. Alerts replace the thresholds: one kept at the same
+    percent and basis keeps whether it fired this period. Lines replace the lines by value: a kept value
+    keeps whether it fired this period and its amounts in saved versions; clearSplit removes the split
+    and every line.
 
     Needs a token with `updateBudget` on the workspace.
 
@@ -205,11 +209,13 @@ async def asyncio_detailed(
     """Update budget
 
      Updates the name, the amounts, the scope (a segment, a cost report or the whole workspace), a usage
-    budget's unit, the alert thresholds or the notification channels of a budget in place; the start
-    date, cadence and measure are fixed once created, and a usage budget keeps a cost report. A field
-    left out keeps its value; clearSegment and clearCostReport return the budget to the whole workspace.
-    Alerts replace the thresholds: one kept at the same percent and basis keeps whether it fired this
-    period.
+    budget's unit, the alert thresholds, the notification channels, the split and lines or whether it
+    carries on of a budget in place; the start date, cadence and measure are fixed once created, and a
+    usage budget keeps a cost report. A field left out keeps its value; clearSegment and clearCostReport
+    return the budget to the whole workspace. Alerts replace the thresholds: one kept at the same
+    percent and basis keeps whether it fired this period. Lines replace the lines by value: a kept value
+    keeps whether it fired this period and its amounts in saved versions; clearSplit removes the split
+    and every line.
 
     Needs a token with `updateBudget` on the workspace.
 
@@ -247,11 +253,13 @@ async def asyncio(
     """Update budget
 
      Updates the name, the amounts, the scope (a segment, a cost report or the whole workspace), a usage
-    budget's unit, the alert thresholds or the notification channels of a budget in place; the start
-    date, cadence and measure are fixed once created, and a usage budget keeps a cost report. A field
-    left out keeps its value; clearSegment and clearCostReport return the budget to the whole workspace.
-    Alerts replace the thresholds: one kept at the same percent and basis keeps whether it fired this
-    period.
+    budget's unit, the alert thresholds, the notification channels, the split and lines or whether it
+    carries on of a budget in place; the start date, cadence and measure are fixed once created, and a
+    usage budget keeps a cost report. A field left out keeps its value; clearSegment and clearCostReport
+    return the budget to the whole workspace. Alerts replace the thresholds: one kept at the same
+    percent and basis keeps whether it fired this period. Lines replace the lines by value: a kept value
+    keeps whether it fired this period and its amounts in saved versions; clearSplit removes the split
+    and every line.
 
     Needs a token with `updateBudget` on the workspace.
 

@@ -9,7 +9,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.budget_alert_request import BudgetAlertRequest
+    from ..models.budget_line_request import BudgetLineRequest
     from ..models.budget_period_request import BudgetPeriodRequest
+    from ..models.budget_split_request import BudgetSplitRequest
 
 
 T = TypeVar("T", bound="UpdateBudgetRequest")
@@ -29,6 +31,10 @@ class UpdateBudgetRequest:
         app_ids (list[str] | None | Unset):
         usage_unit (None | str | Unset):
         alerts (list[BudgetAlertRequest] | None | Unset):
+        split (BudgetSplitRequest | None | Unset):
+        lines (list[BudgetLineRequest] | None | Unset):
+        clear_split (bool | None | Unset):
+        carry_on (bool | None | Unset):
     """
 
     name: None | str | Unset = UNSET
@@ -41,8 +47,14 @@ class UpdateBudgetRequest:
     app_ids: list[str] | None | Unset = UNSET
     usage_unit: None | str | Unset = UNSET
     alerts: list[BudgetAlertRequest] | None | Unset = UNSET
+    split: BudgetSplitRequest | None | Unset = UNSET
+    lines: list[BudgetLineRequest] | None | Unset = UNSET
+    clear_split: bool | None | Unset = UNSET
+    carry_on: bool | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.budget_split_request import BudgetSplitRequest
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
@@ -110,6 +122,38 @@ class UpdateBudgetRequest:
         else:
             alerts = self.alerts
 
+        split: dict[str, Any] | None | Unset
+        if isinstance(self.split, Unset):
+            split = UNSET
+        elif isinstance(self.split, BudgetSplitRequest):
+            split = self.split.to_dict()
+        else:
+            split = self.split
+
+        lines: list[dict[str, Any]] | None | Unset
+        if isinstance(self.lines, Unset):
+            lines = UNSET
+        elif isinstance(self.lines, list):
+            lines = []
+            for lines_type_0_item_data in self.lines:
+                lines_type_0_item = lines_type_0_item_data.to_dict()
+                lines.append(lines_type_0_item)
+
+        else:
+            lines = self.lines
+
+        clear_split: bool | None | Unset
+        if isinstance(self.clear_split, Unset):
+            clear_split = UNSET
+        else:
+            clear_split = self.clear_split
+
+        carry_on: bool | None | Unset
+        if isinstance(self.carry_on, Unset):
+            carry_on = UNSET
+        else:
+            carry_on = self.carry_on
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -133,13 +177,23 @@ class UpdateBudgetRequest:
             field_dict["usageUnit"] = usage_unit
         if alerts is not UNSET:
             field_dict["alerts"] = alerts
+        if split is not UNSET:
+            field_dict["split"] = split
+        if lines is not UNSET:
+            field_dict["lines"] = lines
+        if clear_split is not UNSET:
+            field_dict["clearSplit"] = clear_split
+        if carry_on is not UNSET:
+            field_dict["carryOn"] = carry_on
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.budget_alert_request import BudgetAlertRequest
+        from ..models.budget_line_request import BudgetLineRequest
         from ..models.budget_period_request import BudgetPeriodRequest
+        from ..models.budget_split_request import BudgetSplitRequest
 
         d = dict(src_dict)
 
@@ -257,6 +311,65 @@ class UpdateBudgetRequest:
 
         alerts = _parse_alerts(d.pop("alerts", UNSET))
 
+        def _parse_split(data: object) -> BudgetSplitRequest | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                split_type_0 = BudgetSplitRequest.from_dict(data)
+
+                return split_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BudgetSplitRequest | None | Unset, data)
+
+        split = _parse_split(d.pop("split", UNSET))
+
+        def _parse_lines(data: object) -> list[BudgetLineRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                lines_type_0 = []
+                _lines_type_0 = data
+                for lines_type_0_item_data in _lines_type_0:
+                    lines_type_0_item = BudgetLineRequest.from_dict(
+                        lines_type_0_item_data
+                    )
+
+                    lines_type_0.append(lines_type_0_item)
+
+                return lines_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[BudgetLineRequest] | None | Unset, data)
+
+        lines = _parse_lines(d.pop("lines", UNSET))
+
+        def _parse_clear_split(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        clear_split = _parse_clear_split(d.pop("clearSplit", UNSET))
+
+        def _parse_carry_on(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        carry_on = _parse_carry_on(d.pop("carryOn", UNSET))
+
         update_budget_request = cls(
             name=name,
             amount=amount,
@@ -268,6 +381,10 @@ class UpdateBudgetRequest:
             app_ids=app_ids,
             usage_unit=usage_unit,
             alerts=alerts,
+            split=split,
+            lines=lines,
+            clear_split=clear_split,
+            carry_on=carry_on,
         )
 
         return update_budget_request

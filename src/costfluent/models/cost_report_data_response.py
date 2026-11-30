@@ -38,6 +38,8 @@ class CostReportDataResponse:
         breakdown (list[ReportBreakdownResponse]):
         start_date (datetime.date):
         end_date (datetime.date):
+        connections_without_hours (list[str]):
+        includes_sample_data (bool):
         history_floor (datetime.date | None | Unset):
         comparison (None | ReportComparisonResponse | Unset):
         comparison_history_floor (datetime.date | None | Unset):
@@ -54,6 +56,8 @@ class CostReportDataResponse:
     breakdown: list[ReportBreakdownResponse]
     start_date: datetime.date
     end_date: datetime.date
+    connections_without_hours: list[str]
+    includes_sample_data: bool
     history_floor: datetime.date | None | Unset = UNSET
     comparison: None | ReportComparisonResponse | Unset = UNSET
     comparison_history_floor: datetime.date | None | Unset = UNSET
@@ -93,6 +97,10 @@ class CostReportDataResponse:
         start_date = self.start_date.isoformat()
 
         end_date = self.end_date.isoformat()
+
+        connections_without_hours = self.connections_without_hours
+
+        includes_sample_data = self.includes_sample_data
 
         history_floor: None | str | Unset
         if isinstance(self.history_floor, Unset):
@@ -175,6 +183,8 @@ class CostReportDataResponse:
                 "breakdown": breakdown,
                 "startDate": start_date,
                 "endDate": end_date,
+                "connectionsWithoutHours": connections_without_hours,
+                "includesSampleData": includes_sample_data,
             }
         )
         if history_floor is not UNSET:
@@ -236,6 +246,10 @@ class CostReportDataResponse:
         start_date = datetime.date.fromisoformat(d.pop("startDate"))
 
         end_date = datetime.date.fromisoformat(d.pop("endDate"))
+
+        connections_without_hours = cast(list[str], d.pop("connectionsWithoutHours"))
+
+        includes_sample_data = d.pop("includesSampleData")
 
         def _parse_history_floor(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -412,6 +426,8 @@ class CostReportDataResponse:
             breakdown=breakdown,
             start_date=start_date,
             end_date=end_date,
+            connections_without_hours=connections_without_hours,
+            includes_sample_data=includes_sample_data,
             history_floor=history_floor,
             comparison=comparison,
             comparison_history_floor=comparison_history_floor,

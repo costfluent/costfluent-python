@@ -28,11 +28,13 @@ class WorkspaceResponse:
         conversion_method (str):
         enable_automatic_syncing (bool):
         blend_commitment_discounts (bool):
+        idle_capacity_spread (str):
         time_zone (str):
         report_defaults (WorkspaceReportDefaultsResponse):
         anomalies_exclude_marketplace (bool):
         anomalies_exclude_commitment_fees (bool):
         anomaly_notification_threshold (str):
+        record_day (int):
         provider_count (int):
         created_at (datetime.datetime):
         conversion_currency (None | str | Unset):
@@ -46,11 +48,13 @@ class WorkspaceResponse:
     conversion_method: str
     enable_automatic_syncing: bool
     blend_commitment_discounts: bool
+    idle_capacity_spread: str
     time_zone: str
     report_defaults: WorkspaceReportDefaultsResponse
     anomalies_exclude_marketplace: bool
     anomalies_exclude_commitment_fees: bool
     anomaly_notification_threshold: str
+    record_day: int
     provider_count: int
     created_at: datetime.datetime
     conversion_currency: None | str | Unset = UNSET
@@ -71,6 +75,8 @@ class WorkspaceResponse:
 
         blend_commitment_discounts = self.blend_commitment_discounts
 
+        idle_capacity_spread = self.idle_capacity_spread
+
         time_zone = self.time_zone
 
         report_defaults = self.report_defaults.to_dict()
@@ -80,6 +86,8 @@ class WorkspaceResponse:
         anomalies_exclude_commitment_fees = self.anomalies_exclude_commitment_fees
 
         anomaly_notification_threshold = self.anomaly_notification_threshold
+
+        record_day = self.record_day
 
         provider_count = self.provider_count
 
@@ -110,11 +118,13 @@ class WorkspaceResponse:
                 "conversionMethod": conversion_method,
                 "enableAutomaticSyncing": enable_automatic_syncing,
                 "blendCommitmentDiscounts": blend_commitment_discounts,
+                "idleCapacitySpread": idle_capacity_spread,
                 "timeZone": time_zone,
                 "reportDefaults": report_defaults,
                 "anomaliesExcludeMarketplace": anomalies_exclude_marketplace,
                 "anomaliesExcludeCommitmentFees": anomalies_exclude_commitment_fees,
                 "anomalyNotificationThreshold": anomaly_notification_threshold,
+                "recordDay": record_day,
                 "providerCount": provider_count,
                 "createdAt": created_at,
             }
@@ -147,6 +157,8 @@ class WorkspaceResponse:
 
         blend_commitment_discounts = d.pop("blendCommitmentDiscounts")
 
+        idle_capacity_spread = d.pop("idleCapacitySpread")
+
         time_zone = d.pop("timeZone")
 
         report_defaults = WorkspaceReportDefaultsResponse.from_dict(
@@ -158,6 +170,8 @@ class WorkspaceResponse:
         anomalies_exclude_commitment_fees = d.pop("anomaliesExcludeCommitmentFees")
 
         anomaly_notification_threshold = d.pop("anomalyNotificationThreshold")
+
+        record_day = d.pop("recordDay")
 
         provider_count = d.pop("providerCount")
 
@@ -199,11 +213,13 @@ class WorkspaceResponse:
             conversion_method=conversion_method,
             enable_automatic_syncing=enable_automatic_syncing,
             blend_commitment_discounts=blend_commitment_discounts,
+            idle_capacity_spread=idle_capacity_spread,
             time_zone=time_zone,
             report_defaults=report_defaults,
             anomalies_exclude_marketplace=anomalies_exclude_marketplace,
             anomalies_exclude_commitment_fees=anomalies_exclude_commitment_fees,
             anomaly_notification_threshold=anomaly_notification_threshold,
+            record_day=record_day,
             provider_count=provider_count,
             created_at=created_at,
             conversion_currency=conversion_currency,

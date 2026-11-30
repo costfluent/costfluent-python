@@ -8,6 +8,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.widget_options_model import WidgetOptionsModel
     from ..models.widget_position_request import WidgetPositionRequest
 
 
@@ -24,6 +25,7 @@ class CreateDashboardWidgetRequest:
         cost_report_id (None | str | Unset):
         display (None | str | Unset):
         content (None | str | Unset):
+        options (None | Unset | WidgetOptionsModel):
     """
 
     title: str
@@ -32,8 +34,11 @@ class CreateDashboardWidgetRequest:
     cost_report_id: None | str | Unset = UNSET
     display: None | str | Unset = UNSET
     content: None | str | Unset = UNSET
+    options: None | Unset | WidgetOptionsModel = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.widget_options_model import WidgetOptionsModel
+
         title = self.title
 
         position = self.position.to_dict()
@@ -58,6 +63,14 @@ class CreateDashboardWidgetRequest:
         else:
             content = self.content
 
+        options: dict[str, Any] | None | Unset
+        if isinstance(self.options, Unset):
+            options = UNSET
+        elif isinstance(self.options, WidgetOptionsModel):
+            options = self.options.to_dict()
+        else:
+            options = self.options
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -74,11 +87,14 @@ class CreateDashboardWidgetRequest:
             field_dict["display"] = display
         if content is not UNSET:
             field_dict["content"] = content
+        if options is not UNSET:
+            field_dict["options"] = options
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.widget_options_model import WidgetOptionsModel
         from ..models.widget_position_request import WidgetPositionRequest
 
         d = dict(src_dict)
@@ -115,6 +131,23 @@ class CreateDashboardWidgetRequest:
 
         content = _parse_content(d.pop("content", UNSET))
 
+        def _parse_options(data: object) -> None | Unset | WidgetOptionsModel:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                options_type_0 = WidgetOptionsModel.from_dict(data)
+
+                return options_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WidgetOptionsModel, data)
+
+        options = _parse_options(d.pop("options", UNSET))
+
         create_dashboard_widget_request = cls(
             title=title,
             position=position,
@@ -122,6 +155,7 @@ class CreateDashboardWidgetRequest:
             cost_report_id=cost_report_id,
             display=display,
             content=content,
+            options=options,
         )
 
         return create_dashboard_widget_request

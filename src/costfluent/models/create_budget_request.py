@@ -12,7 +12,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.budget_alert_request import BudgetAlertRequest
+    from ..models.budget_line_request import BudgetLineRequest
     from ..models.budget_period_request import BudgetPeriodRequest
+    from ..models.budget_split_request import BudgetSplitRequest
 
 
 T = TypeVar("T", bound="CreateBudgetRequest")
@@ -36,6 +38,9 @@ class CreateBudgetRequest:
         segment_id (None | str | Unset):
         cost_report_id (None | str | Unset):
         app_ids (list[str] | None | Unset):
+        split (BudgetSplitRequest | None | Unset):
+        lines (list[BudgetLineRequest] | None | Unset):
+        carry_on (bool | Unset):
     """
 
     workspace_id: str
@@ -52,8 +57,13 @@ class CreateBudgetRequest:
     segment_id: None | str | Unset = UNSET
     cost_report_id: None | str | Unset = UNSET
     app_ids: list[str] | None | Unset = UNSET
+    split: BudgetSplitRequest | None | Unset = UNSET
+    lines: list[BudgetLineRequest] | None | Unset = UNSET
+    carry_on: bool | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.budget_split_request import BudgetSplitRequest
+
         workspace_id = self.workspace_id
 
         name = self.name
@@ -135,6 +145,28 @@ class CreateBudgetRequest:
         else:
             app_ids = self.app_ids
 
+        split: dict[str, Any] | None | Unset
+        if isinstance(self.split, Unset):
+            split = UNSET
+        elif isinstance(self.split, BudgetSplitRequest):
+            split = self.split.to_dict()
+        else:
+            split = self.split
+
+        lines: list[dict[str, Any]] | None | Unset
+        if isinstance(self.lines, Unset):
+            lines = UNSET
+        elif isinstance(self.lines, list):
+            lines = []
+            for lines_type_0_item_data in self.lines:
+                lines_type_0_item = lines_type_0_item_data.to_dict()
+                lines.append(lines_type_0_item)
+
+        else:
+            lines = self.lines
+
+        carry_on = self.carry_on
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -166,13 +198,21 @@ class CreateBudgetRequest:
             field_dict["costReportId"] = cost_report_id
         if app_ids is not UNSET:
             field_dict["appIds"] = app_ids
+        if split is not UNSET:
+            field_dict["split"] = split
+        if lines is not UNSET:
+            field_dict["lines"] = lines
+        if carry_on is not UNSET:
+            field_dict["carryOn"] = carry_on
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.budget_alert_request import BudgetAlertRequest
+        from ..models.budget_line_request import BudgetLineRequest
         from ..models.budget_period_request import BudgetPeriodRequest
+        from ..models.budget_split_request import BudgetSplitRequest
 
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
@@ -315,6 +355,49 @@ class CreateBudgetRequest:
 
         app_ids = _parse_app_ids(d.pop("appIds", UNSET))
 
+        def _parse_split(data: object) -> BudgetSplitRequest | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                split_type_0 = BudgetSplitRequest.from_dict(data)
+
+                return split_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BudgetSplitRequest | None | Unset, data)
+
+        split = _parse_split(d.pop("split", UNSET))
+
+        def _parse_lines(data: object) -> list[BudgetLineRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                lines_type_0 = []
+                _lines_type_0 = data
+                for lines_type_0_item_data in _lines_type_0:
+                    lines_type_0_item = BudgetLineRequest.from_dict(
+                        lines_type_0_item_data
+                    )
+
+                    lines_type_0.append(lines_type_0_item)
+
+                return lines_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[BudgetLineRequest] | None | Unset, data)
+
+        lines = _parse_lines(d.pop("lines", UNSET))
+
+        carry_on = d.pop("carryOn", UNSET)
+
         create_budget_request = cls(
             workspace_id=workspace_id,
             name=name,
@@ -330,6 +413,9 @@ class CreateBudgetRequest:
             segment_id=segment_id,
             cost_report_id=cost_report_id,
             app_ids=app_ids,
+            split=split,
+            lines=lines,
+            carry_on=carry_on,
         )
 
         return create_budget_request

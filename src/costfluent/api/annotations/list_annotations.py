@@ -20,6 +20,10 @@ def _get_kwargs(
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
     include_resolved: bool | Unset = False,
+    text: None | str | Unset = UNSET,
+    sources: list[str] | None | Unset = UNSET,
+    categories: list[str] | None | Unset = UNSET,
+    tags: list[str] | None | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> dict[str, Any]:
@@ -54,6 +58,43 @@ def _get_kwargs(
     params["endDate"] = json_end_date
 
     params["includeResolved"] = include_resolved
+
+    json_text: None | str | Unset
+    if isinstance(text, Unset):
+        json_text = UNSET
+    else:
+        json_text = text
+    params["text"] = json_text
+
+    json_sources: list[str] | None | Unset
+    if isinstance(sources, Unset):
+        json_sources = UNSET
+    elif isinstance(sources, list):
+        json_sources = sources
+
+    else:
+        json_sources = sources
+    params["sources"] = json_sources
+
+    json_categories: list[str] | None | Unset
+    if isinstance(categories, Unset):
+        json_categories = UNSET
+    elif isinstance(categories, list):
+        json_categories = categories
+
+    else:
+        json_categories = categories
+    params["categories"] = json_categories
+
+    json_tags: list[str] | None | Unset
+    if isinstance(tags, Unset):
+        json_tags = UNSET
+    elif isinstance(tags, list):
+        json_tags = tags
+
+    else:
+        json_tags = tags
+    params["tags"] = json_tags
 
     params["page"] = page
 
@@ -138,13 +179,19 @@ def sync_detailed(
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
     include_resolved: bool | Unset = False,
+    text: None | str | Unset = UNSET,
+    sources: list[str] | None | Unset = UNSET,
+    categories: list[str] | None | Unset = UNSET,
+    tags: list[str] | None | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfAnnotationResponse]:
     """List annotations
 
-     Returns the workspace's annotations by date, open ones unless includeResolved is set. An unknown
-    costReportId answers 404.
+     Returns the workspace's annotations by date, open ones unless includeResolved is set. With
+    costReportId, those on that report and the whole workspace's. text, sources, categories and tags
+    narrow the list; each list keeps an annotation holding any of its values. An unknown costReportId
+    answers 404.
 
     Needs a token with `viewCostReports` on the workspace.
 
@@ -154,6 +201,10 @@ def sync_detailed(
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
         include_resolved (bool | Unset):  Default: False.
+        text (None | str | Unset):
+        sources (list[str] | None | Unset):
+        categories (list[str] | None | Unset):
+        tags (list[str] | None | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -171,6 +222,10 @@ def sync_detailed(
         start_date=start_date,
         end_date=end_date,
         include_resolved=include_resolved,
+        text=text,
+        sources=sources,
+        categories=categories,
+        tags=tags,
         page=page,
         limit=limit,
     )
@@ -190,13 +245,19 @@ def sync(
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
     include_resolved: bool | Unset = False,
+    text: None | str | Unset = UNSET,
+    sources: list[str] | None | Unset = UNSET,
+    categories: list[str] | None | Unset = UNSET,
+    tags: list[str] | None | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfAnnotationResponse | None:
     """List annotations
 
-     Returns the workspace's annotations by date, open ones unless includeResolved is set. An unknown
-    costReportId answers 404.
+     Returns the workspace's annotations by date, open ones unless includeResolved is set. With
+    costReportId, those on that report and the whole workspace's. text, sources, categories and tags
+    narrow the list; each list keeps an annotation holding any of its values. An unknown costReportId
+    answers 404.
 
     Needs a token with `viewCostReports` on the workspace.
 
@@ -206,6 +267,10 @@ def sync(
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
         include_resolved (bool | Unset):  Default: False.
+        text (None | str | Unset):
+        sources (list[str] | None | Unset):
+        categories (list[str] | None | Unset):
+        tags (list[str] | None | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -224,6 +289,10 @@ def sync(
         start_date=start_date,
         end_date=end_date,
         include_resolved=include_resolved,
+        text=text,
+        sources=sources,
+        categories=categories,
+        tags=tags,
         page=page,
         limit=limit,
     ).parsed
@@ -237,13 +306,19 @@ async def asyncio_detailed(
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
     include_resolved: bool | Unset = False,
+    text: None | str | Unset = UNSET,
+    sources: list[str] | None | Unset = UNSET,
+    categories: list[str] | None | Unset = UNSET,
+    tags: list[str] | None | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfAnnotationResponse]:
     """List annotations
 
-     Returns the workspace's annotations by date, open ones unless includeResolved is set. An unknown
-    costReportId answers 404.
+     Returns the workspace's annotations by date, open ones unless includeResolved is set. With
+    costReportId, those on that report and the whole workspace's. text, sources, categories and tags
+    narrow the list; each list keeps an annotation holding any of its values. An unknown costReportId
+    answers 404.
 
     Needs a token with `viewCostReports` on the workspace.
 
@@ -253,6 +328,10 @@ async def asyncio_detailed(
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
         include_resolved (bool | Unset):  Default: False.
+        text (None | str | Unset):
+        sources (list[str] | None | Unset):
+        categories (list[str] | None | Unset):
+        tags (list[str] | None | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -270,6 +349,10 @@ async def asyncio_detailed(
         start_date=start_date,
         end_date=end_date,
         include_resolved=include_resolved,
+        text=text,
+        sources=sources,
+        categories=categories,
+        tags=tags,
         page=page,
         limit=limit,
     )
@@ -287,13 +370,19 @@ async def asyncio(
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
     include_resolved: bool | Unset = False,
+    text: None | str | Unset = UNSET,
+    sources: list[str] | None | Unset = UNSET,
+    categories: list[str] | None | Unset = UNSET,
+    tags: list[str] | None | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfAnnotationResponse | None:
     """List annotations
 
-     Returns the workspace's annotations by date, open ones unless includeResolved is set. An unknown
-    costReportId answers 404.
+     Returns the workspace's annotations by date, open ones unless includeResolved is set. With
+    costReportId, those on that report and the whole workspace's. text, sources, categories and tags
+    narrow the list; each list keeps an annotation holding any of its values. An unknown costReportId
+    answers 404.
 
     Needs a token with `viewCostReports` on the workspace.
 
@@ -303,6 +392,10 @@ async def asyncio(
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
         include_resolved (bool | Unset):  Default: False.
+        text (None | str | Unset):
+        sources (list[str] | None | Unset):
+        categories (list[str] | None | Unset):
+        tags (list[str] | None | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -322,6 +415,10 @@ async def asyncio(
             start_date=start_date,
             end_date=end_date,
             include_resolved=include_resolved,
+            text=text,
+            sources=sources,
+            categories=categories,
+            tags=tags,
             page=page,
             limit=limit,
         )

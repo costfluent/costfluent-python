@@ -1,6 +1,6 @@
 """Generated from the Public API document. Do not edit."""
 
-CONTRACT_SHA256 = "30defe4d1bc3684dca0c0db1f8dfbfc534be9090819882104a4013de68c82a33"
+CONTRACT_SHA256 = "5f910907f5252a57ca695937a2bc546d3acf2717c1d2ae29d3a515d16921b2e1"
 """SHA-256 of the Public API document this package was generated from."""
 
 IDEMPOTENT_CREATES: tuple[str, ...] = (

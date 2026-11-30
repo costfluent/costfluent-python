@@ -21,12 +21,17 @@ class CostDataMeta:
     Attributes:
         start_date (datetime.date):
         end_date (datetime.date):
+        time_zone (str):
         granularity (str):
         measure (str):
         total_records (int):
         presentation (CurrencyPresentation):
         commitment_discounts (str):
+        idle_capacity_spread (str):
+        connections_without_hours (list[str]):
+        includes_sample_data (bool):
         data_version (str):
+        date_interval (None | str | Unset):
         total_cost (None | str | Unset):
         currency (None | str | Unset):
         history_floor (datetime.date | None | Unset):
@@ -35,12 +40,17 @@ class CostDataMeta:
 
     start_date: datetime.date
     end_date: datetime.date
+    time_zone: str
     granularity: str
     measure: str
     total_records: int
     presentation: CurrencyPresentation
     commitment_discounts: str
+    idle_capacity_spread: str
+    connections_without_hours: list[str]
+    includes_sample_data: bool
     data_version: str
+    date_interval: None | str | Unset = UNSET
     total_cost: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     history_floor: datetime.date | None | Unset = UNSET
@@ -50,6 +60,8 @@ class CostDataMeta:
         start_date = self.start_date.isoformat()
 
         end_date = self.end_date.isoformat()
+
+        time_zone = self.time_zone
 
         granularity = self.granularity
 
@@ -61,7 +73,19 @@ class CostDataMeta:
 
         commitment_discounts = self.commitment_discounts
 
+        idle_capacity_spread = self.idle_capacity_spread
+
+        connections_without_hours = self.connections_without_hours
+
+        includes_sample_data = self.includes_sample_data
+
         data_version = self.data_version
+
+        date_interval: None | str | Unset
+        if isinstance(self.date_interval, Unset):
+            date_interval = UNSET
+        else:
+            date_interval = self.date_interval
 
         total_cost: None | str | Unset
         if isinstance(self.total_cost, Unset):
@@ -97,14 +121,20 @@ class CostDataMeta:
             {
                 "startDate": start_date,
                 "endDate": end_date,
+                "timeZone": time_zone,
                 "granularity": granularity,
                 "measure": measure,
                 "totalRecords": total_records,
                 "presentation": presentation,
                 "commitmentDiscounts": commitment_discounts,
+                "idleCapacitySpread": idle_capacity_spread,
+                "connectionsWithoutHours": connections_without_hours,
+                "includesSampleData": includes_sample_data,
                 "dataVersion": data_version,
             }
         )
+        if date_interval is not UNSET:
+            field_dict["dateInterval"] = date_interval
         if total_cost is not UNSET:
             field_dict["totalCost"] = total_cost
         if currency is not UNSET:
@@ -125,6 +155,8 @@ class CostDataMeta:
 
         end_date = datetime.date.fromisoformat(d.pop("endDate"))
 
+        time_zone = d.pop("timeZone")
+
         granularity = d.pop("granularity")
 
         measure = d.pop("measure")
@@ -135,7 +167,22 @@ class CostDataMeta:
 
         commitment_discounts = d.pop("commitmentDiscounts")
 
+        idle_capacity_spread = d.pop("idleCapacitySpread")
+
+        connections_without_hours = cast(list[str], d.pop("connectionsWithoutHours"))
+
+        includes_sample_data = d.pop("includesSampleData")
+
         data_version = d.pop("dataVersion")
+
+        def _parse_date_interval(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        date_interval = _parse_date_interval(d.pop("dateInterval", UNSET))
 
         def _parse_total_cost(data: object) -> None | str | Unset:
             if data is None:
@@ -192,12 +239,17 @@ class CostDataMeta:
         cost_data_meta = cls(
             start_date=start_date,
             end_date=end_date,
+            time_zone=time_zone,
             granularity=granularity,
             measure=measure,
             total_records=total_records,
             presentation=presentation,
             commitment_discounts=commitment_discounts,
+            idle_capacity_spread=idle_capacity_spread,
+            connections_without_hours=connections_without_hours,
+            includes_sample_data=includes_sample_data,
             data_version=data_version,
+            date_interval=date_interval,
             total_cost=total_cost,
             currency=currency,
             history_floor=history_floor,
