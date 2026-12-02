@@ -45,6 +45,7 @@ class CostReportDataResponse:
         comparison_history_floor (datetime.date | None | Unset):
         forecast (None | ReportForecastResponse | Unset):
         data_through (datetime.date | None | Unset):
+        settled_through (datetime.date | None | Unset):
         unit_cost (None | ReportUnitCostResponse | Unset):
         resource_names (CostReportDataResponseResourceNamesType0 | None | Unset):
         account_names (CostReportDataResponseAccountNamesType0 | None | Unset):
@@ -63,6 +64,7 @@ class CostReportDataResponse:
     comparison_history_floor: datetime.date | None | Unset = UNSET
     forecast: None | ReportForecastResponse | Unset = UNSET
     data_through: datetime.date | None | Unset = UNSET
+    settled_through: datetime.date | None | Unset = UNSET
     unit_cost: None | ReportUnitCostResponse | Unset = UNSET
     resource_names: CostReportDataResponseResourceNamesType0 | None | Unset = UNSET
     account_names: CostReportDataResponseAccountNamesType0 | None | Unset = UNSET
@@ -142,6 +144,14 @@ class CostReportDataResponse:
         else:
             data_through = self.data_through
 
+        settled_through: None | str | Unset
+        if isinstance(self.settled_through, Unset):
+            settled_through = UNSET
+        elif isinstance(self.settled_through, datetime.date):
+            settled_through = self.settled_through.isoformat()
+        else:
+            settled_through = self.settled_through
+
         unit_cost: dict[str, Any] | None | Unset
         if isinstance(self.unit_cost, Unset):
             unit_cost = UNSET
@@ -197,6 +207,8 @@ class CostReportDataResponse:
             field_dict["forecast"] = forecast
         if data_through is not UNSET:
             field_dict["dataThrough"] = data_through
+        if settled_through is not UNSET:
+            field_dict["settledThrough"] = settled_through
         if unit_cost is not UNSET:
             field_dict["unitCost"] = unit_cost
         if resource_names is not UNSET:
@@ -340,6 +352,23 @@ class CostReportDataResponse:
 
         data_through = _parse_data_through(d.pop("dataThrough", UNSET))
 
+        def _parse_settled_through(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                settled_through_type_0 = datetime.date.fromisoformat(data)
+
+                return settled_through_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        settled_through = _parse_settled_through(d.pop("settledThrough", UNSET))
+
         def _parse_unit_cost(data: object) -> None | ReportUnitCostResponse | Unset:
             if data is None:
                 return data
@@ -433,6 +462,7 @@ class CostReportDataResponse:
             comparison_history_floor=comparison_history_floor,
             forecast=forecast,
             data_through=data_through,
+            settled_through=settled_through,
             unit_cost=unit_cost,
             resource_names=resource_names,
             account_names=account_names,

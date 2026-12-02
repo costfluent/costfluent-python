@@ -108,9 +108,9 @@ def sync_detailed(
 
      Returns the SQL behind a report over the bucket export's FOCUS columns in one warehouse's syntax,
     reading `FROM focus_costs`, the table to replace with your own, for the window the report's data
-    read resolves today. Amounts are summed per billing currency. A report using a setting the export
-    cannot express, such as a segment or virtual tag, gets no SQL and names each such setting in
-    `unsupported`.
+    read resolves today. Amounts are summed per billing currency, and a virtual tag is read from the
+    export's `x_VirtualTags` column. A report using a setting the export cannot express, such as a
+    segment, gets no SQL and names each such setting in `unsupported`.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -152,9 +152,9 @@ def sync(
 
      Returns the SQL behind a report over the bucket export's FOCUS columns in one warehouse's syntax,
     reading `FROM focus_costs`, the table to replace with your own, for the window the report's data
-    read resolves today. Amounts are summed per billing currency. A report using a setting the export
-    cannot express, such as a segment or virtual tag, gets no SQL and names each such setting in
-    `unsupported`.
+    read resolves today. Amounts are summed per billing currency, and a virtual tag is read from the
+    export's `x_VirtualTags` column. A report using a setting the export cannot express, such as a
+    segment, gets no SQL and names each such setting in `unsupported`.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -191,9 +191,9 @@ async def asyncio_detailed(
 
      Returns the SQL behind a report over the bucket export's FOCUS columns in one warehouse's syntax,
     reading `FROM focus_costs`, the table to replace with your own, for the window the report's data
-    read resolves today. Amounts are summed per billing currency. A report using a setting the export
-    cannot express, such as a segment or virtual tag, gets no SQL and names each such setting in
-    `unsupported`.
+    read resolves today. Amounts are summed per billing currency, and a virtual tag is read from the
+    export's `x_VirtualTags` column. A report using a setting the export cannot express, such as a
+    segment, gets no SQL and names each such setting in `unsupported`.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -233,9 +233,9 @@ async def asyncio(
 
      Returns the SQL behind a report over the bucket export's FOCUS columns in one warehouse's syntax,
     reading `FROM focus_costs`, the table to replace with your own, for the window the report's data
-    read resolves today. Amounts are summed per billing currency. A report using a setting the export
-    cannot express, such as a segment or virtual tag, gets no SQL and names each such setting in
-    `unsupported`.
+    read resolves today. Amounts are summed per billing currency, and a virtual tag is read from the
+    export's `x_VirtualTags` column. A report using a setting the export cannot express, such as a
+    segment, gets no SQL and names each such setting in `unsupported`.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.

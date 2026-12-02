@@ -15,7 +15,9 @@ from costfluent import CONTRACT_SHA256, CostfluentError, __version__, _sdk, crea
 from costfluent._contract import IDEMPOTENT_CREATES
 from costfluent.api.cost_data import get_cost_data
 from costfluent.api.cost_reports import get_cost_report_data
+from costfluent.api.dashboards import get_dashboard_widget
 from costfluent.api.folders import create_folder, get_folder
+from costfluent.api.teams import remove_team_member, remove_team_workspace_access
 from costfluent.client import AuthenticatedClient, Client
 from costfluent.errors import UnexpectedStatus
 from costfluent.models.create_folder_request import CreateFolderRequest
@@ -149,6 +151,44 @@ class BaseUrlTests(unittest.TestCase):
         with self.assertRaises(UnexpectedStatus):
             create_folder.sync(client=api.client(), body=new_folder())
         self.assertEqual([request.url.host for request in api.requests], ["api.costfluent.test"])
+
+
+class DotSegmentTests(unittest.TestCase):
+    """A whole . or .. path segment would reach the parent route, so removing a team member by ..
+    would delete the team: such an ID is refused before any request, in any position."""
+
+    def test_an_id_that_is_a_dot_segment_is_refused_before_any_request(self) -> None:
+        for dots in ("..", "."):
+            calls = {
+                "member": lambda client, dots=dots: remove_team_member.sync_detailed(
+                    team_id="team_x", user_id=dots, client=client
+                ),
+                "widget": lambda client, dots=dots: get_dashboard_widget.sync_detailed(
+                    dashboard_id="dsh_x", widget_id=dots, workspace_id="ws_1", client=client
+                ),
+                "parent": lambda client, dots=dots: remove_team_workspace_access.sync_detailed(
+                    team_id=dots, workspace_id="ws_1", client=client
+                ),
+            }
+            for name, call in calls.items():
+                with self.subTest(dots=dots, call=name):
+                    api = FakeApi(httpx.Response(204))
+                    with self.assertRaisesRegex(ValueError, r"refusing (DELETE|GET) /v1/"):
+                        call(api.client())
+                    self.assertEqual(api.requests, [])
+
+    def test_the_async_client_refuses_one_too(self) -> None:
+        api = FakeApi(httpx.Response(204))
+        with self.assertRaisesRegex(ValueError, "refusing DELETE /v1/teams/team_x/members/.."):
+            asyncio.run(remove_team_member.asyncio_detailed(team_id="team_x", user_id="..", client=api.client()))
+        self.assertEqual(api.requests, [])
+
+    def test_an_id_holding_dots_that_is_not_a_dot_segment_is_sent_in_its_one_segment(self) -> None:
+        for user_id, escaped in (("...", "..."), ("a..b", "a..b"), ("%2E%2E", "%252E%252E")):
+            with self.subTest(user_id):
+                api = FakeApi(httpx.Response(204))
+                remove_team_member.sync_detailed(team_id="team_x", user_id=user_id, client=api.client())
+                self.assertEqual(api.requests[0].url.raw_path.decode(), f"/v1/teams/team_x/members/{escaped}")
 
 
 class ErrorTests(unittest.TestCase):

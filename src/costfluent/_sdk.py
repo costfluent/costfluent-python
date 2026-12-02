@@ -364,6 +364,37 @@ def _check_base_url(base_url: str) -> None:
     )
 
 
+_DOT_SEGMENTS = frozenset({".", ".."})
+
+
+def _refuse_dot_segments(method: str, url: httpx.URL | str) -> None:
+    """Refuse a path with a whole . or .. segment, which only an ID can put there.
+
+    The server, and most HTTP stacks, remove such a segment before routing, so DELETE
+    /v1/teams/t/members/.. would reach DELETE /v1/teams/t and delete the team; escaping cannot hold
+    it, because an encoded dot is decoded before dot segments are removed. It runs in
+    ``build_request`` rather than an event hook or the transport, because httpx removes the segment
+    there, as it merges the path into the base URL, so a hook already sees the parent's path.
+    """
+    path = str(url).split("?", 1)[0]
+    if any(segment in _DOT_SEGMENTS for segment in path.split("/")):
+        raise ValueError(
+            f"costfluent: refusing {method.upper()} {path}: an ID of . or .. would send the request to another route"
+        )
+
+
+class _Client(httpx.Client):
+    def build_request(self, method: str, url: httpx.URL | str, **kwargs: Any) -> httpx.Request:
+        _refuse_dot_segments(method, url)
+        return super().build_request(method, url, **kwargs)
+
+
+class _AsyncClient(httpx.AsyncClient):
+    def build_request(self, method: str, url: httpx.URL | str, **kwargs: Any) -> httpx.Request:
+        _refuse_dot_segments(method, url)
+        return super().build_request(method, url, **kwargs)
+
+
 @define
 class AuthenticatedClient(_generated.AuthenticatedClient):
     """The generated client, refusing on construction a base URL that would send the token in clear.
@@ -400,7 +431,7 @@ def create_client(
     }
     client = AuthenticatedClient(base_url=base_url, token=token, raise_on_unexpected_status=True)
     client.set_httpx_client(
-        httpx.Client(
+        _Client(
             base_url=base_url,
             headers=headers,
             timeout=timeout,
@@ -411,7 +442,7 @@ def create_client(
         )
     )
     client.set_async_httpx_client(
-        httpx.AsyncClient(
+        _AsyncClient(
             base_url=base_url,
             headers=headers,
             timeout=timeout,

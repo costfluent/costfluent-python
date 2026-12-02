@@ -36,6 +36,7 @@ class CostDataMeta:
         currency (None | str | Unset):
         history_floor (datetime.date | None | Unset):
         data_through (datetime.date | None | Unset):
+        settled_through (datetime.date | None | Unset):
     """
 
     start_date: datetime.date
@@ -55,6 +56,7 @@ class CostDataMeta:
     currency: None | str | Unset = UNSET
     history_floor: datetime.date | None | Unset = UNSET
     data_through: datetime.date | None | Unset = UNSET
+    settled_through: datetime.date | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         start_date = self.start_date.isoformat()
@@ -115,6 +117,14 @@ class CostDataMeta:
         else:
             data_through = self.data_through
 
+        settled_through: None | str | Unset
+        if isinstance(self.settled_through, Unset):
+            settled_through = UNSET
+        elif isinstance(self.settled_through, datetime.date):
+            settled_through = self.settled_through.isoformat()
+        else:
+            settled_through = self.settled_through
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -143,6 +153,8 @@ class CostDataMeta:
             field_dict["historyFloor"] = history_floor
         if data_through is not UNSET:
             field_dict["dataThrough"] = data_through
+        if settled_through is not UNSET:
+            field_dict["settledThrough"] = settled_through
 
         return field_dict
 
@@ -236,6 +248,23 @@ class CostDataMeta:
 
         data_through = _parse_data_through(d.pop("dataThrough", UNSET))
 
+        def _parse_settled_through(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                settled_through_type_0 = datetime.date.fromisoformat(data)
+
+                return settled_through_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        settled_through = _parse_settled_through(d.pop("settledThrough", UNSET))
+
         cost_data_meta = cls(
             start_date=start_date,
             end_date=end_date,
@@ -254,6 +283,7 @@ class CostDataMeta:
             currency=currency,
             history_floor=history_floor,
             data_through=data_through,
+            settled_through=settled_through,
         )
 
         return cost_data_meta
