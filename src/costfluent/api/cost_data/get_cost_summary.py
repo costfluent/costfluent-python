@@ -181,7 +181,7 @@ def sync_detailed(
     The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
     day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
     `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
-    past `dataThrough` and still change.
+    past `settledThrough`, whose cost is still arriving and can still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -246,7 +246,7 @@ def sync(
     The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
     day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
     `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
-    past `dataThrough` and still change.
+    past `settledThrough`, whose cost is still arriving and can still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -306,7 +306,7 @@ async def asyncio_detailed(
     The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
     day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
     `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
-    past `dataThrough` and still change.
+    past `settledThrough`, whose cost is still arriving and can still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -369,7 +369,7 @@ async def asyncio(
     The window is `startDate` and `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the
     day the workspace's time zone shows now, UTC's without `workspaceId`; `startDate`, `endDate`,
     `dateInterval` and `timeZone` answer it. A named range ends on that day, so its last days can run
-    past `dataThrough` and still change.
+    past `settledThrough`, whose cost is still arriving and can still change.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 

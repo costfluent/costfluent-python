@@ -232,8 +232,9 @@ def sync_detailed(
     `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the day the workspace's time zone
     shows now, UTC's without `workspaceId`; `meta.startDate`, `meta.endDate`, `meta.dateInterval` and
     `meta.timeZone` answer it. A named range ends on that day, so its last days can run past
-    `meta.dataThrough` and still change. A named range's `links` send the dates it resolved to in place
-    of `dateInterval`, so every page reads the first page's window.
+    `meta.settledThrough`, whose cost is still arriving and can still change. A named range's `links`
+    send the dates it resolved to in place of `dateInterval`, so every page reads the first page's
+    window.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -320,8 +321,9 @@ def sync(
     `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the day the workspace's time zone
     shows now, UTC's without `workspaceId`; `meta.startDate`, `meta.endDate`, `meta.dateInterval` and
     `meta.timeZone` answer it. A named range ends on that day, so its last days can run past
-    `meta.dataThrough` and still change. A named range's `links` send the dates it resolved to in place
-    of `dateInterval`, so every page reads the first page's window.
+    `meta.settledThrough`, whose cost is still arriving and can still change. A named range's `links`
+    send the dates it resolved to in place of `dateInterval`, so every page reads the first page's
+    window.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -403,8 +405,9 @@ async def asyncio_detailed(
     `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the day the workspace's time zone
     shows now, UTC's without `workspaceId`; `meta.startDate`, `meta.endDate`, `meta.dateInterval` and
     `meta.timeZone` answer it. A named range ends on that day, so its last days can run past
-    `meta.dataThrough` and still change. A named range's `links` send the dates it resolved to in place
-    of `dateInterval`, so every page reads the first page's window.
+    `meta.settledThrough`, whose cost is still arriving and can still change. A named range's `links`
+    send the dates it resolved to in place of `dateInterval`, so every page reads the first page's
+    window.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 
@@ -489,8 +492,9 @@ async def asyncio(
     `endDate`, or a `dateInterval` such as `lastMonth`, resolved on the day the workspace's time zone
     shows now, UTC's without `workspaceId`; `meta.startDate`, `meta.endDate`, `meta.dateInterval` and
     `meta.timeZone` answer it. A named range ends on that day, so its last days can run past
-    `meta.dataThrough` and still change. A named range's `links` send the dates it resolved to in place
-    of `dateInterval`, so every page reads the first page's window.
+    `meta.settledThrough`, whose cost is still arriving and can still change. A named range's `links`
+    send the dates it resolved to in place of `dateInterval`, so every page reads the first page's
+    window.
 
     Needs a token with `viewCosts`; a workspace token lists its own workspace only.
 

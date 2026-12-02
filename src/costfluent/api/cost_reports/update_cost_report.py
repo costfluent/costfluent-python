@@ -88,6 +88,11 @@ def _parse_response(
 
         return response_413
 
+    if response.status_code == 422:
+        response_422 = ApiError.from_dict(response.json())
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = ApiError.from_dict(response.json())
 
@@ -130,7 +135,9 @@ def sync_detailed(
 ) -> Response[ApiError | CostReportResponse]:
     """Update cost report
 
-     Updates a cost report configuration.
+     Updates a cost report configuration. The workspace's default report, All costs, keeps its title,
+    filter and folder: a new title, a filter or a folder for it is refused with 422, while its current
+    title, clearFilter, clearFolder, range, grouping, chart and settings save.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -172,7 +179,9 @@ def sync(
 ) -> ApiError | CostReportResponse | None:
     """Update cost report
 
-     Updates a cost report configuration.
+     Updates a cost report configuration. The workspace's default report, All costs, keeps its title,
+    filter and folder: a new title, a filter or a folder for it is refused with 422, while its current
+    title, clearFilter, clearFolder, range, grouping, chart and settings save.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -209,7 +218,9 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CostReportResponse]:
     """Update cost report
 
-     Updates a cost report configuration.
+     Updates a cost report configuration. The workspace's default report, All costs, keeps its title,
+    filter and folder: a new title, a filter or a folder for it is refused with 422, while its current
+    title, clearFilter, clearFolder, range, grouping, chart and settings save.
 
     Needs a token with `updateCostReport` on the workspace.
 
@@ -249,7 +260,9 @@ async def asyncio(
 ) -> ApiError | CostReportResponse | None:
     """Update cost report
 
-     Updates a cost report configuration.
+     Updates a cost report configuration. The workspace's default report, All costs, keeps its title,
+    filter and folder: a new title, a filter or a folder for it is refused with 422, while its current
+    title, clearFilter, clearFolder, range, grouping, chart and settings save.
 
     Needs a token with `updateCostReport` on the workspace.
 
