@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..models.comparison_period import ComparisonPeriod
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.cost_alert_condition_request import CostAlertConditionRequest
+    from ..models.report_grouping_request import ReportGroupingRequest
+    from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
+
 
 T = TypeVar("T", bound="UpdateCostAlertRouteRequest")
 
@@ -27,6 +33,13 @@ class UpdateCostAlertRouteRequest:
         clear_filter (bool | Unset):
         app_ids (list[str] | None | Unset):
         evaluation_frequency_minutes (int | None | Unset):
+        condition (CostAlertConditionRequest | None | Unset):
+        group_by (None | ReportGroupingRequest | Unset):
+        clear_group_by (bool | None | Unset):
+        severity (None | str | Unset):
+        unit_cost_metric_id (None | str | Unset):
+        unit_cost_label_filter (list[UnitCostLabelConditionRequest] | None | Unset):
+        unit_cost_scale (int | None | Unset):
     """
 
     name: None | str | Unset = UNSET
@@ -41,8 +54,18 @@ class UpdateCostAlertRouteRequest:
     clear_filter: bool | Unset = UNSET
     app_ids: list[str] | None | Unset = UNSET
     evaluation_frequency_minutes: int | None | Unset = UNSET
+    condition: CostAlertConditionRequest | None | Unset = UNSET
+    group_by: None | ReportGroupingRequest | Unset = UNSET
+    clear_group_by: bool | None | Unset = UNSET
+    severity: None | str | Unset = UNSET
+    unit_cost_metric_id: None | str | Unset = UNSET
+    unit_cost_label_filter: list[UnitCostLabelConditionRequest] | None | Unset = UNSET
+    unit_cost_scale: int | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.report_grouping_request import ReportGroupingRequest
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
@@ -111,6 +134,60 @@ class UpdateCostAlertRouteRequest:
         else:
             evaluation_frequency_minutes = self.evaluation_frequency_minutes
 
+        condition: dict[str, Any] | None | Unset
+        if isinstance(self.condition, Unset):
+            condition = UNSET
+        elif isinstance(self.condition, CostAlertConditionRequest):
+            condition = self.condition.to_dict()
+        else:
+            condition = self.condition
+
+        group_by: dict[str, Any] | None | Unset
+        if isinstance(self.group_by, Unset):
+            group_by = UNSET
+        elif isinstance(self.group_by, ReportGroupingRequest):
+            group_by = self.group_by.to_dict()
+        else:
+            group_by = self.group_by
+
+        clear_group_by: bool | None | Unset
+        if isinstance(self.clear_group_by, Unset):
+            clear_group_by = UNSET
+        else:
+            clear_group_by = self.clear_group_by
+
+        severity: None | str | Unset
+        if isinstance(self.severity, Unset):
+            severity = UNSET
+        else:
+            severity = self.severity
+
+        unit_cost_metric_id: None | str | Unset
+        if isinstance(self.unit_cost_metric_id, Unset):
+            unit_cost_metric_id = UNSET
+        else:
+            unit_cost_metric_id = self.unit_cost_metric_id
+
+        unit_cost_label_filter: list[dict[str, Any]] | None | Unset
+        if isinstance(self.unit_cost_label_filter, Unset):
+            unit_cost_label_filter = UNSET
+        elif isinstance(self.unit_cost_label_filter, list):
+            unit_cost_label_filter = []
+            for unit_cost_label_filter_type_0_item_data in self.unit_cost_label_filter:
+                unit_cost_label_filter_type_0_item = (
+                    unit_cost_label_filter_type_0_item_data.to_dict()
+                )
+                unit_cost_label_filter.append(unit_cost_label_filter_type_0_item)
+
+        else:
+            unit_cost_label_filter = self.unit_cost_label_filter
+
+        unit_cost_scale: int | None | Unset
+        if isinstance(self.unit_cost_scale, Unset):
+            unit_cost_scale = UNSET
+        else:
+            unit_cost_scale = self.unit_cost_scale
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -138,11 +215,31 @@ class UpdateCostAlertRouteRequest:
             field_dict["appIds"] = app_ids
         if evaluation_frequency_minutes is not UNSET:
             field_dict["evaluationFrequencyMinutes"] = evaluation_frequency_minutes
+        if condition is not UNSET:
+            field_dict["condition"] = condition
+        if group_by is not UNSET:
+            field_dict["groupBy"] = group_by
+        if clear_group_by is not UNSET:
+            field_dict["clearGroupBy"] = clear_group_by
+        if severity is not UNSET:
+            field_dict["severity"] = severity
+        if unit_cost_metric_id is not UNSET:
+            field_dict["unitCostMetricId"] = unit_cost_metric_id
+        if unit_cost_label_filter is not UNSET:
+            field_dict["unitCostLabelFilter"] = unit_cost_label_filter
+        if unit_cost_scale is not UNSET:
+            field_dict["unitCostScale"] = unit_cost_scale
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.report_grouping_request import ReportGroupingRequest
+        from ..models.unit_cost_label_condition_request import (
+            UnitCostLabelConditionRequest,
+        )
+
         d = dict(src_dict)
 
         def _parse_name(data: object) -> None | str | Unset:
@@ -258,6 +355,112 @@ class UpdateCostAlertRouteRequest:
             d.pop("evaluationFrequencyMinutes", UNSET)
         )
 
+        def _parse_condition(data: object) -> CostAlertConditionRequest | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                condition_type_0 = CostAlertConditionRequest.from_dict(data)
+
+                return condition_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CostAlertConditionRequest | None | Unset, data)
+
+        condition = _parse_condition(d.pop("condition", UNSET))
+
+        def _parse_group_by(data: object) -> None | ReportGroupingRequest | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                group_by_type_0 = ReportGroupingRequest.from_dict(data)
+
+                return group_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingRequest | Unset, data)
+
+        group_by = _parse_group_by(d.pop("groupBy", UNSET))
+
+        def _parse_clear_group_by(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        clear_group_by = _parse_clear_group_by(d.pop("clearGroupBy", UNSET))
+
+        def _parse_severity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        severity = _parse_severity(d.pop("severity", UNSET))
+
+        def _parse_unit_cost_metric_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit_cost_metric_id = _parse_unit_cost_metric_id(
+            d.pop("unitCostMetricId", UNSET)
+        )
+
+        def _parse_unit_cost_label_filter(
+            data: object,
+        ) -> list[UnitCostLabelConditionRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                unit_cost_label_filter_type_0 = []
+                _unit_cost_label_filter_type_0 = data
+                for (
+                    unit_cost_label_filter_type_0_item_data
+                ) in _unit_cost_label_filter_type_0:
+                    unit_cost_label_filter_type_0_item = (
+                        UnitCostLabelConditionRequest.from_dict(
+                            unit_cost_label_filter_type_0_item_data
+                        )
+                    )
+
+                    unit_cost_label_filter_type_0.append(
+                        unit_cost_label_filter_type_0_item
+                    )
+
+                return unit_cost_label_filter_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UnitCostLabelConditionRequest] | None | Unset, data)
+
+        unit_cost_label_filter = _parse_unit_cost_label_filter(
+            d.pop("unitCostLabelFilter", UNSET)
+        )
+
+        def _parse_unit_cost_scale(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        unit_cost_scale = _parse_unit_cost_scale(d.pop("unitCostScale", UNSET))
+
         update_cost_alert_route_request = cls(
             name=name,
             threshold_type=threshold_type,
@@ -271,6 +474,13 @@ class UpdateCostAlertRouteRequest:
             clear_filter=clear_filter,
             app_ids=app_ids,
             evaluation_frequency_minutes=evaluation_frequency_minutes,
+            condition=condition,
+            group_by=group_by,
+            clear_group_by=clear_group_by,
+            severity=severity,
+            unit_cost_metric_id=unit_cost_metric_id,
+            unit_cost_label_filter=unit_cost_label_filter,
+            unit_cost_scale=unit_cost_scale,
         )
 
         return update_cost_alert_route_request

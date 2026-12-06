@@ -23,6 +23,7 @@ class CollectionMonthResponse:
     Attributes:
         month (datetime.date):
         is_imported (bool):
+        is_importing (bool):
         record_count (int):
         on_request (bool):
         provider_total (ProviderTotalResponse):
@@ -33,6 +34,7 @@ class CollectionMonthResponse:
 
     month: datetime.date
     is_imported: bool
+    is_importing: bool
     record_count: int
     on_request: bool
     provider_total: ProviderTotalResponse
@@ -46,6 +48,8 @@ class CollectionMonthResponse:
         month = self.month.isoformat()
 
         is_imported = self.is_imported
+
+        is_importing = self.is_importing
 
         record_count = self.record_count
 
@@ -87,6 +91,7 @@ class CollectionMonthResponse:
             {
                 "month": month,
                 "isImported": is_imported,
+                "isImporting": is_importing,
                 "recordCount": record_count,
                 "onRequest": on_request,
                 "providerTotal": provider_total,
@@ -111,6 +116,8 @@ class CollectionMonthResponse:
         month = datetime.date.fromisoformat(d.pop("month"))
 
         is_imported = d.pop("isImported")
+
+        is_importing = d.pop("isImporting")
 
         record_count = d.pop("recordCount")
 
@@ -179,6 +186,7 @@ class CollectionMonthResponse:
         collection_month_response = cls(
             month=month,
             is_imported=is_imported,
+            is_importing=is_importing,
             record_count=record_count,
             on_request=on_request,
             provider_total=provider_total,

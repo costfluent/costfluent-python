@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..models.comparison_period import ComparisonPeriod
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.cost_alert_condition_request import CostAlertConditionRequest
+    from ..models.report_grouping_request import ReportGroupingRequest
+
 
 T = TypeVar("T", bound="PreviewCostAlertRequest")
 
@@ -23,6 +28,8 @@ class PreviewCostAlertRequest:
         provider_ids (list[str] | None | Unset):
         filter_ (None | str | Unset):
         days (int | None | Unset):
+        condition (CostAlertConditionRequest | None | Unset):
+        group_by (None | ReportGroupingRequest | Unset):
     """
 
     workspace_id: str
@@ -33,8 +40,13 @@ class PreviewCostAlertRequest:
     provider_ids: list[str] | None | Unset = UNSET
     filter_: None | str | Unset = UNSET
     days: int | None | Unset = UNSET
+    condition: CostAlertConditionRequest | None | Unset = UNSET
+    group_by: None | ReportGroupingRequest | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.report_grouping_request import ReportGroupingRequest
+
         workspace_id = self.workspace_id
 
         threshold_type = self.threshold_type
@@ -76,6 +88,22 @@ class PreviewCostAlertRequest:
         else:
             days = self.days
 
+        condition: dict[str, Any] | None | Unset
+        if isinstance(self.condition, Unset):
+            condition = UNSET
+        elif isinstance(self.condition, CostAlertConditionRequest):
+            condition = self.condition.to_dict()
+        else:
+            condition = self.condition
+
+        group_by: dict[str, Any] | None | Unset
+        if isinstance(self.group_by, Unset):
+            group_by = UNSET
+        elif isinstance(self.group_by, ReportGroupingRequest):
+            group_by = self.group_by.to_dict()
+        else:
+            group_by = self.group_by
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -95,11 +123,18 @@ class PreviewCostAlertRequest:
             field_dict["filter"] = filter_
         if days is not UNSET:
             field_dict["days"] = days
+        if condition is not UNSET:
+            field_dict["condition"] = condition
+        if group_by is not UNSET:
+            field_dict["groupBy"] = group_by
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.report_grouping_request import ReportGroupingRequest
+
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
 
@@ -168,6 +203,40 @@ class PreviewCostAlertRequest:
 
         days = _parse_days(d.pop("days", UNSET))
 
+        def _parse_condition(data: object) -> CostAlertConditionRequest | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                condition_type_0 = CostAlertConditionRequest.from_dict(data)
+
+                return condition_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CostAlertConditionRequest | None | Unset, data)
+
+        condition = _parse_condition(d.pop("condition", UNSET))
+
+        def _parse_group_by(data: object) -> None | ReportGroupingRequest | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                group_by_type_0 = ReportGroupingRequest.from_dict(data)
+
+                return group_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingRequest | Unset, data)
+
+        group_by = _parse_group_by(d.pop("groupBy", UNSET))
+
         preview_cost_alert_request = cls(
             workspace_id=workspace_id,
             threshold_type=threshold_type,
@@ -177,6 +246,8 @@ class PreviewCostAlertRequest:
             provider_ids=provider_ids,
             filter_=filter_,
             days=days,
+            condition=condition,
+            group_by=group_by,
         )
 
         return preview_cost_alert_request

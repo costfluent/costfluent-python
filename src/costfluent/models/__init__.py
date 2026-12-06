@@ -6,10 +6,12 @@ from .activate_cost_report_subscription_request import (
 )
 from .add_team_member_request import AddTeamMemberRequest
 from .allocation_coverage_currency import AllocationCoverageCurrency
+from .allocation_coverage_group_without_usage import AllocationCoverageGroupWithoutUsage
 from .allocation_coverage_pool import AllocationCoveragePool
 from .allocation_coverage_response import AllocationCoverageResponse
 from .allocation_coverage_segment import AllocationCoverageSegment
 from .allocation_coverage_share import AllocationCoverageShare
+from .allocation_coverage_undistributed import AllocationCoverageUndistributed
 from .allocation_dry_run_claim_response import AllocationDryRunClaimResponse
 from .allocation_dry_run_response import AllocationDryRunResponse
 from .allocation_dry_run_segment_change_response import (
@@ -29,6 +31,7 @@ from .app_response import AppResponse
 from .app_response_config import AppResponseConfig
 from .applied_resource_request import AppliedResourceRequest
 from .apply_cost_estimate_request import ApplyCostEstimateRequest
+from .archive_cost_alert_request import ArchiveCostAlertRequest
 from .assign_savings_item_owner_request import AssignSavingsItemOwnerRequest
 from .audit_log_entry_response import AuditLogEntryResponse
 from .aws_connector_response import AwsConnectorResponse
@@ -52,6 +55,7 @@ from .budget_split_request import BudgetSplitRequest
 from .budget_split_response import BudgetSplitResponse
 from .budget_version_request import BudgetVersionRequest
 from .budget_version_response import BudgetVersionResponse
+from .bulk_update_cost_alerts_request import BulkUpdateCostAlertsRequest
 from .business_metric_import_response import BusinessMetricImportResponse
 from .business_metric_request import BusinessMetricRequest
 from .business_metric_response import BusinessMetricResponse
@@ -81,6 +85,8 @@ from .connection_test_response import ConnectionTestResponse
 from .connection_test_response_metadata_type_0 import (
     ConnectionTestResponseMetadataType0,
 )
+from .cost_alert_bulk_action import CostAlertBulkAction
+from .cost_alert_condition_request import CostAlertConditionRequest
 from .cost_alert_condition_response import CostAlertConditionResponse
 from .cost_alert_created_response import CostAlertCreatedResponse
 from .cost_alert_event_marked_expected_response import (
@@ -88,8 +94,11 @@ from .cost_alert_event_marked_expected_response import (
 )
 from .cost_alert_event_response import CostAlertEventResponse
 from .cost_alert_preview_day_response import CostAlertPreviewDayResponse
+from .cost_alert_preview_group_day_response import CostAlertPreviewGroupDayResponse
+from .cost_alert_preview_group_response import CostAlertPreviewGroupResponse
 from .cost_alert_preview_response import CostAlertPreviewResponse
 from .cost_alert_response import CostAlertResponse
+from .cost_alerts_bulk_updated_response import CostAlertsBulkUpdatedResponse
 from .cost_change_component import CostChangeComponent
 from .cost_change_currency import CostChangeCurrency
 from .cost_change_response import CostChangeResponse
@@ -205,6 +214,7 @@ from .delete_workspace_provider_request import DeleteWorkspaceProviderRequest
 from .delete_workspace_request import DeleteWorkspaceRequest
 from .dpa_execution_response import DpaExecutionResponse
 from .dpa_status_response import DpaStatusResponse
+from .duplicate_cost_alert_request import DuplicateCostAlertRequest
 from .entitlement_response import EntitlementResponse
 from .event_response import EventResponse
 from .exchange_rate_response import ExchangeRateResponse
@@ -462,6 +472,7 @@ from .report_unit_cost_point_response import ReportUnitCostPointResponse
 from .report_unit_cost_response import ReportUnitCostResponse
 from .resource_efficiency_response import ResourceEfficiencyResponse
 from .restatement_response import RestatementResponse
+from .restore_cost_alert_request import RestoreCostAlertRequest
 from .restore_dashboard_version_request import RestoreDashboardVersionRequest
 from .resume_cost_alert_request import ResumeCostAlertRequest
 from .save_budget_version_request import SaveBudgetVersionRequest
@@ -477,6 +488,7 @@ from .segment_split_request import SegmentSplitRequest
 from .segment_split_response import SegmentSplitResponse
 from .segment_split_target_request import SegmentSplitTargetRequest
 from .segment_split_target_response import SegmentSplitTargetResponse
+from .send_cost_alert_test_request import SendCostAlertTestRequest
 from .service_cost_breakdown import ServiceCostBreakdown
 from .set_dashboard_default_request import SetDashboardDefaultRequest
 from .set_dashboard_saved_filter_request import SetDashboardSavedFilterRequest
@@ -563,10 +575,12 @@ __all__ = (
     "ActivateCostReportSubscriptionRequest",
     "AddTeamMemberRequest",
     "AllocationCoverageCurrency",
+    "AllocationCoverageGroupWithoutUsage",
     "AllocationCoveragePool",
     "AllocationCoverageResponse",
     "AllocationCoverageSegment",
     "AllocationCoverageShare",
+    "AllocationCoverageUndistributed",
     "AllocationDryRunClaimResponse",
     "AllocationDryRunResponse",
     "AllocationDryRunSegmentChangeResponse",
@@ -584,6 +598,7 @@ __all__ = (
     "AppResponseConfig",
     "AppliedResourceRequest",
     "ApplyCostEstimateRequest",
+    "ArchiveCostAlertRequest",
     "AssignSavingsItemOwnerRequest",
     "AuditLogEntryResponse",
     "AwsConnectorResponse",
@@ -607,6 +622,7 @@ __all__ = (
     "BudgetSplitResponse",
     "BudgetVersionRequest",
     "BudgetVersionResponse",
+    "BulkUpdateCostAlertsRequest",
     "BusinessMetricImportResponse",
     "BusinessMetricRequest",
     "BusinessMetricResponse",
@@ -630,13 +646,18 @@ __all__ = (
     "ConnectProviderRequestSettingsType0",
     "ConnectionTestResponse",
     "ConnectionTestResponseMetadataType0",
+    "CostAlertBulkAction",
+    "CostAlertConditionRequest",
     "CostAlertConditionResponse",
     "CostAlertCreatedResponse",
     "CostAlertEventMarkedExpectedResponse",
     "CostAlertEventResponse",
     "CostAlertPreviewDayResponse",
+    "CostAlertPreviewGroupDayResponse",
+    "CostAlertPreviewGroupResponse",
     "CostAlertPreviewResponse",
     "CostAlertResponse",
+    "CostAlertsBulkUpdatedResponse",
     "CostChangeComponent",
     "CostChangeCurrency",
     "CostChangeResponse",
@@ -738,6 +759,7 @@ __all__ = (
     "DeleteWorkspaceRequest",
     "DpaExecutionResponse",
     "DpaStatusResponse",
+    "DuplicateCostAlertRequest",
     "EntitlementResponse",
     "EventResponse",
     "ExchangeRateResponse",
@@ -923,6 +945,7 @@ __all__ = (
     "ReportUnitCostResponse",
     "ResourceEfficiencyResponse",
     "RestatementResponse",
+    "RestoreCostAlertRequest",
     "RestoreDashboardVersionRequest",
     "ResumeCostAlertRequest",
     "SaveBudgetVersionRequest",
@@ -938,6 +961,7 @@ __all__ = (
     "SegmentSplitResponse",
     "SegmentSplitTargetRequest",
     "SegmentSplitTargetResponse",
+    "SendCostAlertTestRequest",
     "ServiceCostBreakdown",
     "SetDashboardDefaultRequest",
     "SetDashboardSavedFilterRequest",
