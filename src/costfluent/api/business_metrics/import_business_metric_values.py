@@ -77,6 +77,11 @@ def _parse_response(
 
         return response_408
 
+    if response.status_code == 409:
+        response_409 = ApiError.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 413:
         response_413 = ApiError.from_dict(response.json())
 
@@ -131,7 +136,8 @@ def sync_detailed(
      Stores dated values, each replacing the amount the metric holds for its day and labels, so a
     repeated request changes nothing. An organization stores a bounded number of values across all its
     metrics: a request that would add past it is refused whole with 422 limit_exceeded, and one that
-    only replaces stored values always passes.
+    only replaces stored values always passes. A metric filled from a connection in the console takes no
+    import while its source stands: 409.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -173,7 +179,8 @@ def sync(
      Stores dated values, each replacing the amount the metric holds for its day and labels, so a
     repeated request changes nothing. An organization stores a bounded number of values across all its
     metrics: a request that would add past it is refused whole with 422 limit_exceeded, and one that
-    only replaces stored values always passes.
+    only replaces stored values always passes. A metric filled from a connection in the console takes no
+    import while its source stands: 409.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -210,7 +217,8 @@ async def asyncio_detailed(
      Stores dated values, each replacing the amount the metric holds for its day and labels, so a
     repeated request changes nothing. An organization stores a bounded number of values across all its
     metrics: a request that would add past it is refused whole with 422 limit_exceeded, and one that
-    only replaces stored values always passes.
+    only replaces stored values always passes. A metric filled from a connection in the console takes no
+    import while its source stands: 409.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -250,7 +258,8 @@ async def asyncio(
      Stores dated values, each replacing the amount the metric holds for its day and labels, so a
     repeated request changes nothing. An organization stores a bounded number of values across all its
     metrics: a request that would add past it is refused whole with 422 limit_exceeded, and one that
-    only replaces stored values always passes.
+    only replaces stored values always passes. A metric filled from a connection in the console takes no
+    import while its source stands: 409.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 

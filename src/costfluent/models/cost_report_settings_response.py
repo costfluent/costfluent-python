@@ -9,6 +9,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.report_grouping_response import ReportGroupingResponse
     from ..models.unit_cost_label_condition_response import (
         UnitCostLabelConditionResponse,
     )
@@ -34,6 +35,7 @@ class CostReportSettingsResponse:
         comparison_mode (str):
         comparison_start_date (datetime.date | None | Unset):
         comparison_end_date (datetime.date | None | Unset):
+        count_of (None | ReportGroupingResponse | Unset):
         unit_cost_metric_id (None | str | Unset):
     """
 
@@ -50,9 +52,12 @@ class CostReportSettingsResponse:
     comparison_mode: str
     comparison_start_date: datetime.date | None | Unset = UNSET
     comparison_end_date: datetime.date | None | Unset = UNSET
+    count_of: None | ReportGroupingResponse | Unset = UNSET
     unit_cost_metric_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.report_grouping_response import ReportGroupingResponse
+
         include_credits = self.include_credits
 
         include_refunds = self.include_refunds
@@ -94,6 +99,14 @@ class CostReportSettingsResponse:
         else:
             comparison_end_date = self.comparison_end_date
 
+        count_of: dict[str, Any] | None | Unset
+        if isinstance(self.count_of, Unset):
+            count_of = UNSET
+        elif isinstance(self.count_of, ReportGroupingResponse):
+            count_of = self.count_of.to_dict()
+        else:
+            count_of = self.count_of
+
         unit_cost_metric_id: None | str | Unset
         if isinstance(self.unit_cost_metric_id, Unset):
             unit_cost_metric_id = UNSET
@@ -121,6 +134,8 @@ class CostReportSettingsResponse:
             field_dict["comparisonStartDate"] = comparison_start_date
         if comparison_end_date is not UNSET:
             field_dict["comparisonEndDate"] = comparison_end_date
+        if count_of is not UNSET:
+            field_dict["countOf"] = count_of
         if unit_cost_metric_id is not UNSET:
             field_dict["unitCostMetricId"] = unit_cost_metric_id
 
@@ -128,6 +143,7 @@ class CostReportSettingsResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.report_grouping_response import ReportGroupingResponse
         from ..models.unit_cost_label_condition_response import (
             UnitCostLabelConditionResponse,
         )
@@ -200,6 +216,23 @@ class CostReportSettingsResponse:
             d.pop("comparisonEndDate", UNSET)
         )
 
+        def _parse_count_of(data: object) -> None | ReportGroupingResponse | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                count_of_type_0 = ReportGroupingResponse.from_dict(data)
+
+                return count_of_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingResponse | Unset, data)
+
+        count_of = _parse_count_of(d.pop("countOf", UNSET))
+
         def _parse_unit_cost_metric_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -225,6 +258,7 @@ class CostReportSettingsResponse:
             comparison_mode=comparison_mode,
             comparison_start_date=comparison_start_date,
             comparison_end_date=comparison_end_date,
+            count_of=count_of,
             unit_cost_metric_id=unit_cost_metric_id,
         )
 

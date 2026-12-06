@@ -14,8 +14,11 @@ from costfluent.webhooks import (
 )
 
 # The Go SDK's vectors (costfluent/testdata/webhook-vectors.json in costfluent-go), copied here
-# unchanged: the TypeScript client and the n8n trigger verify the same cases.
+# unchanged: the TypeScript client and the n8n trigger verify the same cases. A case's secret is its
+# secretPrefix and secret joined, as the file never holds a whole whsec_ secret (its _comment says why).
 VECTORS = json.loads((pathlib.Path(__file__).parent / "webhook-vectors.json").read_text(encoding="utf-8"))
+for _case in VECTORS["cases"]:
+    _case["secret"] = _case.pop("secretPrefix", "") + _case["secret"]
 LIBRARY_FORM = "a secret in the library form, keyed by its decoded bytes"
 
 

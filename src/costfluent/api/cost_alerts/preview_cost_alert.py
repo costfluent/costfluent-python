@@ -116,9 +116,11 @@ def sync_detailed(
     and returns the days it would have fired, the days it stayed silent while already triggered, and the
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
-    zero. Nothing is saved. A tagCoverageBelow alert is refused. `thresholdType` sets what
-    `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in the
-    alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
+    zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
+    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
+    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
+    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
+    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
     month-to-date spend, from the 1st of the month through the last settled day, reaching
     `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
     below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
@@ -159,9 +161,11 @@ def sync(
     and returns the days it would have fired, the days it stayed silent while already triggered, and the
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
-    zero. Nothing is saved. A tagCoverageBelow alert is refused. `thresholdType` sets what
-    `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in the
-    alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
+    zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
+    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
+    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
+    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
+    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
     month-to-date spend, from the 1st of the month through the last settled day, reaching
     `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
     below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
@@ -197,9 +201,11 @@ async def asyncio_detailed(
     and returns the days it would have fired, the days it stayed silent while already triggered, and the
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
-    zero. Nothing is saved. A tagCoverageBelow alert is refused. `thresholdType` sets what
-    `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in the
-    alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
+    zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
+    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
+    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
+    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
+    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
     month-to-date spend, from the 1st of the month through the last settled day, reaching
     `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
     below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
@@ -238,9 +244,11 @@ async def asyncio(
     and returns the days it would have fired, the days it stayed silent while already triggered, and the
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
-    zero. Nothing is saved. A tagCoverageBelow alert is refused. `thresholdType` sets what
-    `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in the
-    alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
+    zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
+    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
+    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
+    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
+    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
     month-to-date spend, from the 1st of the month through the last settled day, reaching
     `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
     below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
