@@ -24,6 +24,7 @@ class ReportSummaryResponse:
         measure (str):
         totals_by_unit (list[UnitQuantity]):
         total_cost (None | str | Unset):
+        total_estimated_cost (None | str | Unset):
         previous_period_cost (None | str | Unset):
         change_percent (float | None | Unset):
         compared_through (datetime.date | None | Unset):
@@ -36,6 +37,7 @@ class ReportSummaryResponse:
     measure: str
     totals_by_unit: list[UnitQuantity]
     total_cost: None | str | Unset = UNSET
+    total_estimated_cost: None | str | Unset = UNSET
     previous_period_cost: None | str | Unset = UNSET
     change_percent: float | None | Unset = UNSET
     compared_through: datetime.date | None | Unset = UNSET
@@ -58,6 +60,12 @@ class ReportSummaryResponse:
             total_cost = UNSET
         else:
             total_cost = self.total_cost
+
+        total_estimated_cost: None | str | Unset
+        if isinstance(self.total_estimated_cost, Unset):
+            total_estimated_cost = UNSET
+        else:
+            total_estimated_cost = self.total_estimated_cost
 
         previous_period_cost: None | str | Unset
         if isinstance(self.previous_period_cost, Unset):
@@ -110,6 +118,8 @@ class ReportSummaryResponse:
         )
         if total_cost is not UNSET:
             field_dict["totalCost"] = total_cost
+        if total_estimated_cost is not UNSET:
+            field_dict["totalEstimatedCost"] = total_estimated_cost
         if previous_period_cost is not UNSET:
             field_dict["previousPeriodCost"] = previous_period_cost
         if change_percent is not UNSET:
@@ -150,6 +160,17 @@ class ReportSummaryResponse:
             return cast(None | str | Unset, data)
 
         total_cost = _parse_total_cost(d.pop("totalCost", UNSET))
+
+        def _parse_total_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_estimated_cost = _parse_total_estimated_cost(
+            d.pop("totalEstimatedCost", UNSET)
+        )
 
         def _parse_previous_period_cost(data: object) -> None | str | Unset:
             if data is None:
@@ -232,6 +253,7 @@ class ReportSummaryResponse:
             measure=measure,
             totals_by_unit=totals_by_unit,
             total_cost=total_cost,
+            total_estimated_cost=total_estimated_cost,
             previous_period_cost=previous_period_cost,
             change_percent=change_percent,
             compared_through=compared_through,

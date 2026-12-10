@@ -26,6 +26,7 @@ class CostDataPoint:
         currency (str):
         dimensions (CostDataPointDimensions):
         hour (datetime.datetime | None | Unset):
+        estimated_cost (None | str | Unset):
         quantity (float | None | Unset):
         unit (None | str | Unset):
     """
@@ -37,6 +38,7 @@ class CostDataPoint:
     currency: str
     dimensions: CostDataPointDimensions
     hour: datetime.datetime | None | Unset = UNSET
+    estimated_cost: None | str | Unset = UNSET
     quantity: float | None | Unset = UNSET
     unit: None | str | Unset = UNSET
 
@@ -60,6 +62,12 @@ class CostDataPoint:
             hour = self.hour.isoformat()
         else:
             hour = self.hour
+
+        estimated_cost: None | str | Unset
+        if isinstance(self.estimated_cost, Unset):
+            estimated_cost = UNSET
+        else:
+            estimated_cost = self.estimated_cost
 
         quantity: float | None | Unset
         if isinstance(self.quantity, Unset):
@@ -87,6 +95,8 @@ class CostDataPoint:
         )
         if hour is not UNSET:
             field_dict["hour"] = hour
+        if estimated_cost is not UNSET:
+            field_dict["estimatedCost"] = estimated_cost
         if quantity is not UNSET:
             field_dict["quantity"] = quantity
         if unit is not UNSET:
@@ -128,6 +138,15 @@ class CostDataPoint:
 
         hour = _parse_hour(d.pop("hour", UNSET))
 
+        def _parse_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        estimated_cost = _parse_estimated_cost(d.pop("estimatedCost", UNSET))
+
         def _parse_quantity(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -154,6 +173,7 @@ class CostDataPoint:
             currency=currency,
             dimensions=dimensions,
             hour=hour,
+            estimated_cost=estimated_cost,
             quantity=quantity,
             unit=unit,
         )

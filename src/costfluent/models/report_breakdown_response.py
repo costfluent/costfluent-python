@@ -19,6 +19,7 @@ class ReportBreakdownResponse:
         cost (str):
         percent (float):
         currency (None | str | Unset):
+        estimated_cost (None | str | Unset):
         unit (None | str | Unset):
         previous_cost (None | str | Unset):
         compared_cost (None | str | Unset):
@@ -31,6 +32,7 @@ class ReportBreakdownResponse:
     cost: str
     percent: float
     currency: None | str | Unset = UNSET
+    estimated_cost: None | str | Unset = UNSET
     unit: None | str | Unset = UNSET
     previous_cost: None | str | Unset = UNSET
     compared_cost: None | str | Unset = UNSET
@@ -51,6 +53,12 @@ class ReportBreakdownResponse:
             currency = UNSET
         else:
             currency = self.currency
+
+        estimated_cost: None | str | Unset
+        if isinstance(self.estimated_cost, Unset):
+            estimated_cost = UNSET
+        else:
+            estimated_cost = self.estimated_cost
 
         unit: None | str | Unset
         if isinstance(self.unit, Unset):
@@ -94,6 +102,8 @@ class ReportBreakdownResponse:
         )
         if currency is not UNSET:
             field_dict["currency"] = currency
+        if estimated_cost is not UNSET:
+            field_dict["estimatedCost"] = estimated_cost
         if unit is not UNSET:
             field_dict["unit"] = unit
         if previous_cost is not UNSET:
@@ -126,6 +136,15 @@ class ReportBreakdownResponse:
             return cast(None | str | Unset, data)
 
         currency = _parse_currency(d.pop("currency", UNSET))
+
+        def _parse_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        estimated_cost = _parse_estimated_cost(d.pop("estimatedCost", UNSET))
 
         def _parse_unit(data: object) -> None | str | Unset:
             if data is None:
@@ -178,6 +197,7 @@ class ReportBreakdownResponse:
             cost=cost,
             percent=percent,
             currency=currency,
+            estimated_cost=estimated_cost,
             unit=unit,
             previous_cost=previous_cost,
             compared_cost=compared_cost,

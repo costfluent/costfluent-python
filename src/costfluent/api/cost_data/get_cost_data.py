@@ -25,8 +25,10 @@ def _get_kwargs(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> dict[str, Any]:
@@ -102,6 +104,13 @@ def _get_kwargs(
 
     params["amortize"] = amortize
 
+    json_amount: None | str | Unset
+    if isinstance(amount, Unset):
+        json_amount = UNSET
+    else:
+        json_amount = amount
+    params["amount"] = json_amount
+
     json_measure: None | str | Unset
     if isinstance(measure, Unset):
         json_measure = UNSET
@@ -115,6 +124,8 @@ def _get_kwargs(
     else:
         json_data_version = data_version
     params["dataVersion"] = json_data_version
+
+    params["includeEstimates"] = include_estimates
 
     params["page"] = page
 
@@ -216,8 +227,10 @@ def sync_detailed(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | CostDataResponse]:
@@ -251,8 +264,10 @@ def sync_detailed(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
         measure (None | str | Unset):
         data_version (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -277,8 +292,10 @@ def sync_detailed(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
         measure=measure,
         data_version=data_version,
+        include_estimates=include_estimates,
         page=page,
         limit=limit,
     )
@@ -305,8 +322,10 @@ def sync(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | CostDataResponse | None:
@@ -340,8 +359,10 @@ def sync(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
         measure (None | str | Unset):
         data_version (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -367,8 +388,10 @@ def sync(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
         measure=measure,
         data_version=data_version,
+        include_estimates=include_estimates,
         page=page,
         limit=limit,
     ).parsed
@@ -389,8 +412,10 @@ async def asyncio_detailed(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | CostDataResponse]:
@@ -424,8 +449,10 @@ async def asyncio_detailed(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
         measure (None | str | Unset):
         data_version (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -450,8 +477,10 @@ async def asyncio_detailed(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
         measure=measure,
         data_version=data_version,
+        include_estimates=include_estimates,
         page=page,
         limit=limit,
     )
@@ -476,8 +505,10 @@ async def asyncio(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | CostDataResponse | None:
@@ -511,8 +542,10 @@ async def asyncio(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
         measure (None | str | Unset):
         data_version (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -539,8 +572,10 @@ async def asyncio(
             include_refunds=include_refunds,
             include_tax=include_tax,
             amortize=amortize,
+            amount=amount,
             measure=measure,
             data_version=data_version,
+            include_estimates=include_estimates,
             page=page,
             limit=limit,
         )

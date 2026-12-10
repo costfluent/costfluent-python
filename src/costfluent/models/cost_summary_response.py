@@ -9,8 +9,10 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.billed_through_connection import BilledThroughConnection
     from ..models.currency_presentation import CurrencyPresentation
     from ..models.provider_cost_breakdown import ProviderCostBreakdown
+    from ..models.provider_unstated_cost import ProviderUnstatedCost
     from ..models.service_cost_breakdown import ServiceCostBreakdown
 
 
@@ -24,16 +26,20 @@ class CostSummaryResponse:
         start_date (datetime.date):
         end_date (datetime.date):
         time_zone (str):
+        amount (str):
+        amount_unstated (list[ProviderUnstatedCost]):
         presentation (CurrencyPresentation):
         commitment_discounts (str):
         idle_capacity_spread (str):
         top_services (list[ServiceCostBreakdown]):
         by_provider (list[ProviderCostBreakdown]):
+        billed_through (list[BilledThroughConnection]):
         includes_sample_data (bool):
         date_interval (None | str | Unset):
         total_cost (None | str | Unset):
         total_list_cost (None | str | Unset):
         total_amortized_cost (None | str | Unset):
+        total_estimated_cost (None | str | Unset):
         currency (None | str | Unset):
         cost_change (None | str | Unset):
         cost_change_percent (float | None | Unset):
@@ -46,16 +52,20 @@ class CostSummaryResponse:
     start_date: datetime.date
     end_date: datetime.date
     time_zone: str
+    amount: str
+    amount_unstated: list[ProviderUnstatedCost]
     presentation: CurrencyPresentation
     commitment_discounts: str
     idle_capacity_spread: str
     top_services: list[ServiceCostBreakdown]
     by_provider: list[ProviderCostBreakdown]
+    billed_through: list[BilledThroughConnection]
     includes_sample_data: bool
     date_interval: None | str | Unset = UNSET
     total_cost: None | str | Unset = UNSET
     total_list_cost: None | str | Unset = UNSET
     total_amortized_cost: None | str | Unset = UNSET
+    total_estimated_cost: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     cost_change: None | str | Unset = UNSET
     cost_change_percent: float | None | Unset = UNSET
@@ -70,6 +80,13 @@ class CostSummaryResponse:
         end_date = self.end_date.isoformat()
 
         time_zone = self.time_zone
+
+        amount = self.amount
+
+        amount_unstated = []
+        for amount_unstated_item_data in self.amount_unstated:
+            amount_unstated_item = amount_unstated_item_data.to_dict()
+            amount_unstated.append(amount_unstated_item)
 
         presentation = self.presentation.to_dict()
 
@@ -86,6 +103,11 @@ class CostSummaryResponse:
         for by_provider_item_data in self.by_provider:
             by_provider_item = by_provider_item_data.to_dict()
             by_provider.append(by_provider_item)
+
+        billed_through = []
+        for billed_through_item_data in self.billed_through:
+            billed_through_item = billed_through_item_data.to_dict()
+            billed_through.append(billed_through_item)
 
         includes_sample_data = self.includes_sample_data
 
@@ -112,6 +134,12 @@ class CostSummaryResponse:
             total_amortized_cost = UNSET
         else:
             total_amortized_cost = self.total_amortized_cost
+
+        total_estimated_cost: None | str | Unset
+        if isinstance(self.total_estimated_cost, Unset):
+            total_estimated_cost = UNSET
+        else:
+            total_estimated_cost = self.total_estimated_cost
 
         currency: None | str | Unset
         if isinstance(self.currency, Unset):
@@ -170,11 +198,14 @@ class CostSummaryResponse:
                 "startDate": start_date,
                 "endDate": end_date,
                 "timeZone": time_zone,
+                "amount": amount,
+                "amountUnstated": amount_unstated,
                 "presentation": presentation,
                 "commitmentDiscounts": commitment_discounts,
                 "idleCapacitySpread": idle_capacity_spread,
                 "topServices": top_services,
                 "byProvider": by_provider,
+                "billedThrough": billed_through,
                 "includesSampleData": includes_sample_data,
             }
         )
@@ -186,6 +217,8 @@ class CostSummaryResponse:
             field_dict["totalListCost"] = total_list_cost
         if total_amortized_cost is not UNSET:
             field_dict["totalAmortizedCost"] = total_amortized_cost
+        if total_estimated_cost is not UNSET:
+            field_dict["totalEstimatedCost"] = total_estimated_cost
         if currency is not UNSET:
             field_dict["currency"] = currency
         if cost_change is not UNSET:
@@ -205,8 +238,10 @@ class CostSummaryResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.billed_through_connection import BilledThroughConnection
         from ..models.currency_presentation import CurrencyPresentation
         from ..models.provider_cost_breakdown import ProviderCostBreakdown
+        from ..models.provider_unstated_cost import ProviderUnstatedCost
         from ..models.service_cost_breakdown import ServiceCostBreakdown
 
         d = dict(src_dict)
@@ -215,6 +250,17 @@ class CostSummaryResponse:
         end_date = datetime.date.fromisoformat(d.pop("endDate"))
 
         time_zone = d.pop("timeZone")
+
+        amount = d.pop("amount")
+
+        amount_unstated = []
+        _amount_unstated = d.pop("amountUnstated")
+        for amount_unstated_item_data in _amount_unstated:
+            amount_unstated_item = ProviderUnstatedCost.from_dict(
+                amount_unstated_item_data
+            )
+
+            amount_unstated.append(amount_unstated_item)
 
         presentation = CurrencyPresentation.from_dict(d.pop("presentation"))
 
@@ -235,6 +281,15 @@ class CostSummaryResponse:
             by_provider_item = ProviderCostBreakdown.from_dict(by_provider_item_data)
 
             by_provider.append(by_provider_item)
+
+        billed_through = []
+        _billed_through = d.pop("billedThrough")
+        for billed_through_item_data in _billed_through:
+            billed_through_item = BilledThroughConnection.from_dict(
+                billed_through_item_data
+            )
+
+            billed_through.append(billed_through_item)
 
         includes_sample_data = d.pop("includesSampleData")
 
@@ -274,6 +329,17 @@ class CostSummaryResponse:
 
         total_amortized_cost = _parse_total_amortized_cost(
             d.pop("totalAmortizedCost", UNSET)
+        )
+
+        def _parse_total_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_estimated_cost = _parse_total_estimated_cost(
+            d.pop("totalEstimatedCost", UNSET)
         )
 
         def _parse_currency(data: object) -> None | str | Unset:
@@ -377,16 +443,20 @@ class CostSummaryResponse:
             start_date=start_date,
             end_date=end_date,
             time_zone=time_zone,
+            amount=amount,
+            amount_unstated=amount_unstated,
             presentation=presentation,
             commitment_discounts=commitment_discounts,
             idle_capacity_spread=idle_capacity_spread,
             top_services=top_services,
             by_provider=by_provider,
+            billed_through=billed_through,
             includes_sample_data=includes_sample_data,
             date_interval=date_interval,
             total_cost=total_cost,
             total_list_cost=total_list_cost,
             total_amortized_cost=total_amortized_cost,
+            total_estimated_cost=total_estimated_cost,
             currency=currency,
             cost_change=cost_change,
             cost_change_percent=cost_change_percent,

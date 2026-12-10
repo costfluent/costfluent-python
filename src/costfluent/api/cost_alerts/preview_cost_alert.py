@@ -117,13 +117,18 @@ def sync_detailed(
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
     zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
-    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
-    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
-    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
-    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
-    month-to-date spend, from the 1st of the month through the last settled day, reaching
-    `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
-    below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
+    cost. A unitCostAbove alert replays each day's seven-day cost per unit of `unitCostMetricId`, which
+    it needs. A grouped condition is replayed per group over its eight largest groups, listed in
+    `groups`; `groupsLeftOut` says whether more groups exist, which a created alert evaluates too.
+    `message` is the message the latest notifying day, or `messageDay`, would have sent through the
+    channel kind `appKey` names (email unless set), in English, from that day's figures; null when no
+    day notifies. `thresholdType` sets what `thresholdValue` measures: `absolute`, the increase in cost
+    against `comparisonPeriod`, in the alert's currency; `percentageIncrease`, that increase as a
+    percentage; `budgetPercentage`, the month-to-date spend, from the 1st of the month through the last
+    settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
+    tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
+    `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
+    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -162,13 +167,18 @@ def sync(
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
     zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
-    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
-    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
-    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
-    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
-    month-to-date spend, from the 1st of the month through the last settled day, reaching
-    `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
-    below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
+    cost. A unitCostAbove alert replays each day's seven-day cost per unit of `unitCostMetricId`, which
+    it needs. A grouped condition is replayed per group over its eight largest groups, listed in
+    `groups`; `groupsLeftOut` says whether more groups exist, which a created alert evaluates too.
+    `message` is the message the latest notifying day, or `messageDay`, would have sent through the
+    channel kind `appKey` names (email unless set), in English, from that day's figures; null when no
+    day notifies. `thresholdType` sets what `thresholdValue` measures: `absolute`, the increase in cost
+    against `comparisonPeriod`, in the alert's currency; `percentageIncrease`, that increase as a
+    percentage; `budgetPercentage`, the month-to-date spend, from the 1st of the month through the last
+    settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
+    tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
+    `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
+    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -202,13 +212,18 @@ async def asyncio_detailed(
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
     zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
-    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
-    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
-    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
-    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
-    month-to-date spend, from the 1st of the month through the last settled day, reaching
-    `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
-    below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
+    cost. A unitCostAbove alert replays each day's seven-day cost per unit of `unitCostMetricId`, which
+    it needs. A grouped condition is replayed per group over its eight largest groups, listed in
+    `groups`; `groupsLeftOut` says whether more groups exist, which a created alert evaluates too.
+    `message` is the message the latest notifying day, or `messageDay`, would have sent through the
+    channel kind `appKey` names (email unless set), in English, from that day's figures; null when no
+    day notifies. `thresholdType` sets what `thresholdValue` measures: `absolute`, the increase in cost
+    against `comparisonPeriod`, in the alert's currency; `percentageIncrease`, that increase as a
+    percentage; `budgetPercentage`, the month-to-date spend, from the 1st of the month through the last
+    settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
+    tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
+    `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
+    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -245,13 +260,18 @@ async def asyncio(
     notifications it would have sent, one per crossing. It reads today's cost, so cost that arrives late
     can change a past day, and a day it cannot state in the workspace's currency is unmeasured, never
     zero. Nothing is saved. A tagCoverageBelow alert is refused, and so is a condition on anything but
-    cost. A grouped condition is replayed per group over its eight largest groups, listed in `groups`;
-    `groupsLeftOut` says whether more groups exist, which a created alert evaluates too. `thresholdType`
-    sets what `thresholdValue` measures: `absolute`, the increase in cost against `comparisonPeriod`, in
-    the alert's currency; `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the
-    month-to-date spend, from the 1st of the month through the last settled day, reaching
-    `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's tag coverage falling
-    below `thresholdValue` percent. `budgetPercentage` references no budget; its name is kept for
+    cost. A unitCostAbove alert replays each day's seven-day cost per unit of `unitCostMetricId`, which
+    it needs. A grouped condition is replayed per group over its eight largest groups, listed in
+    `groups`; `groupsLeftOut` says whether more groups exist, which a created alert evaluates too.
+    `message` is the message the latest notifying day, or `messageDay`, would have sent through the
+    channel kind `appKey` names (email unless set), in English, from that day's figures; null when no
+    day notifies. `thresholdType` sets what `thresholdValue` measures: `absolute`, the increase in cost
+    against `comparisonPeriod`, in the alert's currency; `percentageIncrease`, that increase as a
+    percentage; `budgetPercentage`, the month-to-date spend, from the 1st of the month through the last
+    settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
+    tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
+    `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
+    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.

@@ -387,6 +387,9 @@ class MoneyTests(unittest.TestCase):
             "idleCapacitySpread": "off",
             "connectionsWithoutHours": [],
             "includesSampleData": False,
+            "amount": "billed",
+            "amountUnstated": [],
+            "billedThrough": [],
             "totalCost": "123456789012.12345678",
             "dataVersion": "3f2a9c0d1e4b5a68",
         }
@@ -418,6 +421,8 @@ class ReportDataTests(unittest.TestCase):
             "startDate": "2026-10-01",
             "endDate": "2026-10-31",
             "connectionsWithoutHours": [],
+            "amountUnstated": [],
+            "billedThrough": [],
             "includesSampleData": False,
             "resourceNames": {"i-0abc": "checkout-api"},
             "accountNames": {"222222222222": "prod-payments"},

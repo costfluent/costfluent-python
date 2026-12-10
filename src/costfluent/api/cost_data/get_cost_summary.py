@@ -23,6 +23,8 @@ def _get_kwargs(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -83,6 +85,15 @@ def _get_kwargs(
     params["includeTax"] = include_tax
 
     params["amortize"] = amortize
+
+    json_amount: None | str | Unset
+    if isinstance(amount, Unset):
+        json_amount = UNSET
+    else:
+        json_amount = amount
+    params["amount"] = json_amount
+
+    params["includeEstimates"] = include_estimates
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -173,6 +184,8 @@ def sync_detailed(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostSummaryResponse]:
     """Get cost summary
 
@@ -196,6 +209,8 @@ def sync_detailed(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +231,8 @@ def sync_detailed(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
+        include_estimates=include_estimates,
     )
 
     response = client.get_httpx_client().request(
@@ -238,6 +255,8 @@ def sync(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostSummaryResponse | None:
     """Get cost summary
 
@@ -261,6 +280,8 @@ def sync(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -282,6 +303,8 @@ def sync(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
+        include_estimates=include_estimates,
     ).parsed
 
 
@@ -298,6 +321,8 @@ async def asyncio_detailed(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostSummaryResponse]:
     """Get cost summary
 
@@ -321,6 +346,8 @@ async def asyncio_detailed(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -341,6 +368,8 @@ async def asyncio_detailed(
         include_refunds=include_refunds,
         include_tax=include_tax,
         amortize=amortize,
+        amount=amount,
+        include_estimates=include_estimates,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -361,6 +390,8 @@ async def asyncio(
     include_refunds: bool | Unset = False,
     include_tax: bool | Unset = True,
     amortize: bool | Unset = True,
+    amount: None | str | Unset = UNSET,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostSummaryResponse | None:
     """Get cost summary
 
@@ -384,6 +415,8 @@ async def asyncio(
         include_refunds (bool | Unset):  Default: False.
         include_tax (bool | Unset):  Default: True.
         amortize (bool | Unset):  Default: True.
+        amount (None | str | Unset):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -406,5 +439,7 @@ async def asyncio(
             include_refunds=include_refunds,
             include_tax=include_tax,
             amortize=amortize,
+            amount=amount,
+            include_estimates=include_estimates,
         )
     ).parsed
