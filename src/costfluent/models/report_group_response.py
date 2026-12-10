@@ -18,6 +18,7 @@ class ReportGroupResponse:
         is_other (bool):
         cost (str):
         currency (None | str | Unset):
+        estimated_cost (None | str | Unset):
         unit (None | str | Unset):
     """
 
@@ -25,6 +26,7 @@ class ReportGroupResponse:
     is_other: bool
     cost: str
     currency: None | str | Unset = UNSET
+    estimated_cost: None | str | Unset = UNSET
     unit: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,12 @@ class ReportGroupResponse:
             currency = UNSET
         else:
             currency = self.currency
+
+        estimated_cost: None | str | Unset
+        if isinstance(self.estimated_cost, Unset):
+            estimated_cost = UNSET
+        else:
+            estimated_cost = self.estimated_cost
 
         unit: None | str | Unset
         if isinstance(self.unit, Unset):
@@ -57,6 +65,8 @@ class ReportGroupResponse:
         )
         if currency is not UNSET:
             field_dict["currency"] = currency
+        if estimated_cost is not UNSET:
+            field_dict["estimatedCost"] = estimated_cost
         if unit is not UNSET:
             field_dict["unit"] = unit
 
@@ -80,6 +90,15 @@ class ReportGroupResponse:
 
         currency = _parse_currency(d.pop("currency", UNSET))
 
+        def _parse_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        estimated_cost = _parse_estimated_cost(d.pop("estimatedCost", UNSET))
+
         def _parse_unit(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -94,6 +113,7 @@ class ReportGroupResponse:
             is_other=is_other,
             cost=cost,
             currency=currency,
+            estimated_cost=estimated_cost,
             unit=unit,
         )
 

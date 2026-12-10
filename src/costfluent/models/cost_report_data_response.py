@@ -9,6 +9,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.billed_through_connection import BilledThroughConnection
     from ..models.cost_report_data_response_account_names_type_0 import (
         CostReportDataResponseAccountNamesType0,
     )
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     from ..models.cost_report_data_response_resource_names_type_0 import (
         CostReportDataResponseResourceNamesType0,
     )
+    from ..models.provider_unstated_cost import ProviderUnstatedCost
     from ..models.report_breakdown_response import ReportBreakdownResponse
     from ..models.report_comparison_response import ReportComparisonResponse
     from ..models.report_forecast_response import ReportForecastResponse
@@ -39,6 +41,8 @@ class CostReportDataResponse:
         start_date (datetime.date):
         end_date (datetime.date):
         connections_without_hours (list[str]):
+        amount_unstated (list[ProviderUnstatedCost]):
+        billed_through (list[BilledThroughConnection]):
         includes_sample_data (bool):
         history_floor (datetime.date | None | Unset):
         comparison (None | ReportComparisonResponse | Unset):
@@ -58,6 +62,8 @@ class CostReportDataResponse:
     start_date: datetime.date
     end_date: datetime.date
     connections_without_hours: list[str]
+    amount_unstated: list[ProviderUnstatedCost]
+    billed_through: list[BilledThroughConnection]
     includes_sample_data: bool
     history_floor: datetime.date | None | Unset = UNSET
     comparison: None | ReportComparisonResponse | Unset = UNSET
@@ -101,6 +107,16 @@ class CostReportDataResponse:
         end_date = self.end_date.isoformat()
 
         connections_without_hours = self.connections_without_hours
+
+        amount_unstated = []
+        for amount_unstated_item_data in self.amount_unstated:
+            amount_unstated_item = amount_unstated_item_data.to_dict()
+            amount_unstated.append(amount_unstated_item)
+
+        billed_through = []
+        for billed_through_item_data in self.billed_through:
+            billed_through_item = billed_through_item_data.to_dict()
+            billed_through.append(billed_through_item)
 
         includes_sample_data = self.includes_sample_data
 
@@ -194,6 +210,8 @@ class CostReportDataResponse:
                 "startDate": start_date,
                 "endDate": end_date,
                 "connectionsWithoutHours": connections_without_hours,
+                "amountUnstated": amount_unstated,
+                "billedThrough": billed_through,
                 "includesSampleData": includes_sample_data,
             }
         )
@@ -222,6 +240,7 @@ class CostReportDataResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.billed_through_connection import BilledThroughConnection
         from ..models.cost_report_data_response_account_names_type_0 import (
             CostReportDataResponseAccountNamesType0,
         )
@@ -231,6 +250,7 @@ class CostReportDataResponse:
         from ..models.cost_report_data_response_resource_names_type_0 import (
             CostReportDataResponseResourceNamesType0,
         )
+        from ..models.provider_unstated_cost import ProviderUnstatedCost
         from ..models.report_breakdown_response import ReportBreakdownResponse
         from ..models.report_comparison_response import ReportComparisonResponse
         from ..models.report_forecast_response import ReportForecastResponse
@@ -260,6 +280,24 @@ class CostReportDataResponse:
         end_date = datetime.date.fromisoformat(d.pop("endDate"))
 
         connections_without_hours = cast(list[str], d.pop("connectionsWithoutHours"))
+
+        amount_unstated = []
+        _amount_unstated = d.pop("amountUnstated")
+        for amount_unstated_item_data in _amount_unstated:
+            amount_unstated_item = ProviderUnstatedCost.from_dict(
+                amount_unstated_item_data
+            )
+
+            amount_unstated.append(amount_unstated_item)
+
+        billed_through = []
+        _billed_through = d.pop("billedThrough")
+        for billed_through_item_data in _billed_through:
+            billed_through_item = BilledThroughConnection.from_dict(
+                billed_through_item_data
+            )
+
+            billed_through.append(billed_through_item)
 
         includes_sample_data = d.pop("includesSampleData")
 
@@ -456,6 +494,8 @@ class CostReportDataResponse:
             start_date=start_date,
             end_date=end_date,
             connections_without_hours=connections_without_hours,
+            amount_unstated=amount_unstated,
+            billed_through=billed_through,
             includes_sample_data=includes_sample_data,
             history_floor=history_floor,
             comparison=comparison,

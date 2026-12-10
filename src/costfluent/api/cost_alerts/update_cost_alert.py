@@ -134,8 +134,10 @@ def sync_detailed(
     `absolute`, the increase in cost against `comparisonPeriod`, in the alert's currency;
     `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the month-to-date spend,
     from the 1st of the month through the last settled day, reaching `thresholdValue` in the alert's
-    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent.
-    `budgetPercentage` references no budget; its name is kept for compatibility.
+    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent;
+    `unitCostAbove`, the cost per unit of `unitCostMetricId` over the trailing seven settled days, as a
+    report's unit cost line states it, rising above `thresholdValue`. `budgetPercentage` references no
+    budget; its name is kept for compatibility.
 
     Needs a token with `manageAlerts` on the workspace.
 
@@ -181,8 +183,10 @@ def sync(
     `absolute`, the increase in cost against `comparisonPeriod`, in the alert's currency;
     `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the month-to-date spend,
     from the 1st of the month through the last settled day, reaching `thresholdValue` in the alert's
-    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent.
-    `budgetPercentage` references no budget; its name is kept for compatibility.
+    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent;
+    `unitCostAbove`, the cost per unit of `unitCostMetricId` over the trailing seven settled days, as a
+    report's unit cost line states it, rising above `thresholdValue`. `budgetPercentage` references no
+    budget; its name is kept for compatibility.
 
     Needs a token with `manageAlerts` on the workspace.
 
@@ -223,8 +227,10 @@ async def asyncio_detailed(
     `absolute`, the increase in cost against `comparisonPeriod`, in the alert's currency;
     `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the month-to-date spend,
     from the 1st of the month through the last settled day, reaching `thresholdValue` in the alert's
-    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent.
-    `budgetPercentage` references no budget; its name is kept for compatibility.
+    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent;
+    `unitCostAbove`, the cost per unit of `unitCostMetricId` over the trailing seven settled days, as a
+    report's unit cost line states it, rising above `thresholdValue`. `budgetPercentage` references no
+    budget; its name is kept for compatibility.
 
     Needs a token with `manageAlerts` on the workspace.
 
@@ -268,8 +274,10 @@ async def asyncio(
     `absolute`, the increase in cost against `comparisonPeriod`, in the alert's currency;
     `percentageIncrease`, that increase as a percentage; `budgetPercentage`, the month-to-date spend,
     from the 1st of the month through the last settled day, reaching `thresholdValue` in the alert's
-    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent.
-    `budgetPercentage` references no budget; its name is kept for compatibility.
+    currency; `tagCoverageBelow`, the workspace's tag coverage falling below `thresholdValue` percent;
+    `unitCostAbove`, the cost per unit of `unitCostMetricId` over the trailing seven settled days, as a
+    report's unit cost line states it, rising above `thresholdValue`. `budgetPercentage` references no
+    budget; its name is kept for compatibility.
 
     Needs a token with `manageAlerts` on the workspace.
 

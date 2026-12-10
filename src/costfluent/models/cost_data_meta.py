@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.billed_through_connection import BilledThroughConnection
     from ..models.currency_presentation import CurrencyPresentation
+    from ..models.provider_unstated_cost import ProviderUnstatedCost
 
 
 T = TypeVar("T", bound="CostDataMeta")
@@ -19,6 +21,8 @@ T = TypeVar("T", bound="CostDataMeta")
 class CostDataMeta:
     """
     Attributes:
+        amount (str):
+        amount_unstated (list[ProviderUnstatedCost]):
         start_date (datetime.date):
         end_date (datetime.date):
         time_zone (str):
@@ -29,16 +33,20 @@ class CostDataMeta:
         commitment_discounts (str):
         idle_capacity_spread (str):
         connections_without_hours (list[str]):
+        billed_through (list[BilledThroughConnection]):
         includes_sample_data (bool):
         data_version (str):
         date_interval (None | str | Unset):
         total_cost (None | str | Unset):
+        total_estimated_cost (None | str | Unset):
         currency (None | str | Unset):
         history_floor (datetime.date | None | Unset):
         data_through (datetime.date | None | Unset):
         settled_through (datetime.date | None | Unset):
     """
 
+    amount: str
+    amount_unstated: list[ProviderUnstatedCost]
     start_date: datetime.date
     end_date: datetime.date
     time_zone: str
@@ -49,16 +57,25 @@ class CostDataMeta:
     commitment_discounts: str
     idle_capacity_spread: str
     connections_without_hours: list[str]
+    billed_through: list[BilledThroughConnection]
     includes_sample_data: bool
     data_version: str
     date_interval: None | str | Unset = UNSET
     total_cost: None | str | Unset = UNSET
+    total_estimated_cost: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
     history_floor: datetime.date | None | Unset = UNSET
     data_through: datetime.date | None | Unset = UNSET
     settled_through: datetime.date | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        amount = self.amount
+
+        amount_unstated = []
+        for amount_unstated_item_data in self.amount_unstated:
+            amount_unstated_item = amount_unstated_item_data.to_dict()
+            amount_unstated.append(amount_unstated_item)
+
         start_date = self.start_date.isoformat()
 
         end_date = self.end_date.isoformat()
@@ -79,6 +96,11 @@ class CostDataMeta:
 
         connections_without_hours = self.connections_without_hours
 
+        billed_through = []
+        for billed_through_item_data in self.billed_through:
+            billed_through_item = billed_through_item_data.to_dict()
+            billed_through.append(billed_through_item)
+
         includes_sample_data = self.includes_sample_data
 
         data_version = self.data_version
@@ -94,6 +116,12 @@ class CostDataMeta:
             total_cost = UNSET
         else:
             total_cost = self.total_cost
+
+        total_estimated_cost: None | str | Unset
+        if isinstance(self.total_estimated_cost, Unset):
+            total_estimated_cost = UNSET
+        else:
+            total_estimated_cost = self.total_estimated_cost
 
         currency: None | str | Unset
         if isinstance(self.currency, Unset):
@@ -129,6 +157,8 @@ class CostDataMeta:
 
         field_dict.update(
             {
+                "amount": amount,
+                "amountUnstated": amount_unstated,
                 "startDate": start_date,
                 "endDate": end_date,
                 "timeZone": time_zone,
@@ -139,6 +169,7 @@ class CostDataMeta:
                 "commitmentDiscounts": commitment_discounts,
                 "idleCapacitySpread": idle_capacity_spread,
                 "connectionsWithoutHours": connections_without_hours,
+                "billedThrough": billed_through,
                 "includesSampleData": includes_sample_data,
                 "dataVersion": data_version,
             }
@@ -147,6 +178,8 @@ class CostDataMeta:
             field_dict["dateInterval"] = date_interval
         if total_cost is not UNSET:
             field_dict["totalCost"] = total_cost
+        if total_estimated_cost is not UNSET:
+            field_dict["totalEstimatedCost"] = total_estimated_cost
         if currency is not UNSET:
             field_dict["currency"] = currency
         if history_floor is not UNSET:
@@ -160,9 +193,22 @@ class CostDataMeta:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.billed_through_connection import BilledThroughConnection
         from ..models.currency_presentation import CurrencyPresentation
+        from ..models.provider_unstated_cost import ProviderUnstatedCost
 
         d = dict(src_dict)
+        amount = d.pop("amount")
+
+        amount_unstated = []
+        _amount_unstated = d.pop("amountUnstated")
+        for amount_unstated_item_data in _amount_unstated:
+            amount_unstated_item = ProviderUnstatedCost.from_dict(
+                amount_unstated_item_data
+            )
+
+            amount_unstated.append(amount_unstated_item)
+
         start_date = datetime.date.fromisoformat(d.pop("startDate"))
 
         end_date = datetime.date.fromisoformat(d.pop("endDate"))
@@ -182,6 +228,15 @@ class CostDataMeta:
         idle_capacity_spread = d.pop("idleCapacitySpread")
 
         connections_without_hours = cast(list[str], d.pop("connectionsWithoutHours"))
+
+        billed_through = []
+        _billed_through = d.pop("billedThrough")
+        for billed_through_item_data in _billed_through:
+            billed_through_item = BilledThroughConnection.from_dict(
+                billed_through_item_data
+            )
+
+            billed_through.append(billed_through_item)
 
         includes_sample_data = d.pop("includesSampleData")
 
@@ -204,6 +259,17 @@ class CostDataMeta:
             return cast(None | str | Unset, data)
 
         total_cost = _parse_total_cost(d.pop("totalCost", UNSET))
+
+        def _parse_total_estimated_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_estimated_cost = _parse_total_estimated_cost(
+            d.pop("totalEstimatedCost", UNSET)
+        )
 
         def _parse_currency(data: object) -> None | str | Unset:
             if data is None:
@@ -266,6 +332,8 @@ class CostDataMeta:
         settled_through = _parse_settled_through(d.pop("settledThrough", UNSET))
 
         cost_data_meta = cls(
+            amount=amount,
+            amount_unstated=amount_unstated,
             start_date=start_date,
             end_date=end_date,
             time_zone=time_zone,
@@ -276,10 +344,12 @@ class CostDataMeta:
             commitment_discounts=commitment_discounts,
             idle_capacity_spread=idle_capacity_spread,
             connections_without_hours=connections_without_hours,
+            billed_through=billed_through,
             includes_sample_data=includes_sample_data,
             data_version=data_version,
             date_interval=date_interval,
             total_cost=total_cost,
+            total_estimated_cost=total_estimated_cost,
             currency=currency,
             history_floor=history_floor,
             data_through=data_through,

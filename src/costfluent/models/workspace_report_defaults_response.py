@@ -18,8 +18,10 @@ class WorkspaceReportDefaultsResponse:
         include_refunds (bool):
         include_tax (bool):
         amortize (bool):
+        amount (str):
         show_forecast (bool):
         compare_to_last_period (bool):
+        include_estimates (bool):
     """
 
     date_interval: str
@@ -28,8 +30,10 @@ class WorkspaceReportDefaultsResponse:
     include_refunds: bool
     include_tax: bool
     amortize: bool
+    amount: str
     show_forecast: bool
     compare_to_last_period: bool
+    include_estimates: bool
 
     def to_dict(self) -> dict[str, Any]:
         date_interval = self.date_interval
@@ -44,9 +48,13 @@ class WorkspaceReportDefaultsResponse:
 
         amortize = self.amortize
 
+        amount = self.amount
+
         show_forecast = self.show_forecast
 
         compare_to_last_period = self.compare_to_last_period
+
+        include_estimates = self.include_estimates
 
         field_dict: dict[str, Any] = {}
 
@@ -58,8 +66,10 @@ class WorkspaceReportDefaultsResponse:
                 "includeRefunds": include_refunds,
                 "includeTax": include_tax,
                 "amortize": amortize,
+                "amount": amount,
                 "showForecast": show_forecast,
                 "compareToLastPeriod": compare_to_last_period,
+                "includeEstimates": include_estimates,
             }
         )
 
@@ -80,9 +90,13 @@ class WorkspaceReportDefaultsResponse:
 
         amortize = d.pop("amortize")
 
+        amount = d.pop("amount")
+
         show_forecast = d.pop("showForecast")
 
         compare_to_last_period = d.pop("compareToLastPeriod")
+
+        include_estimates = d.pop("includeEstimates")
 
         workspace_report_defaults_response = cls(
             date_interval=date_interval,
@@ -91,8 +105,10 @@ class WorkspaceReportDefaultsResponse:
             include_refunds=include_refunds,
             include_tax=include_tax,
             amortize=amortize,
+            amount=amount,
             show_forecast=show_forecast,
             compare_to_last_period=compare_to_last_period,
+            include_estimates=include_estimates,
         )
 
         return workspace_report_defaults_response

@@ -117,8 +117,10 @@ def sync_detailed(
      Explains one calendar month's cost against the same-length period before it, decomposed by service,
     resource, account or owner: each billing currency's totals, the ranked components with their kind
     (added, removed, increased, decreased) and the residual of the rest, which add up to the total
-    change. Amounts are in their billing currency, on actual cost. Part of change investigation: a plan
-    without it is refused with 422 plan_upgrade_required.
+    change. Amounts are in their billing currency, on actual cost. A month whose last days are still
+    arriving, the running month always, is compared only through its last settled day, normally two days
+    ago, against as many days before it; currentEndExclusive says where. Part of change investigation: a
+    plan without it is refused with 422 plan_upgrade_required.
 
     Needs a token with `viewCosts` on the workspace.
 
@@ -163,8 +165,10 @@ def sync(
      Explains one calendar month's cost against the same-length period before it, decomposed by service,
     resource, account or owner: each billing currency's totals, the ranked components with their kind
     (added, removed, increased, decreased) and the residual of the rest, which add up to the total
-    change. Amounts are in their billing currency, on actual cost. Part of change investigation: a plan
-    without it is refused with 422 plan_upgrade_required.
+    change. Amounts are in their billing currency, on actual cost. A month whose last days are still
+    arriving, the running month always, is compared only through its last settled day, normally two days
+    ago, against as many days before it; currentEndExclusive says where. Part of change investigation: a
+    plan without it is refused with 422 plan_upgrade_required.
 
     Needs a token with `viewCosts` on the workspace.
 
@@ -204,8 +208,10 @@ async def asyncio_detailed(
      Explains one calendar month's cost against the same-length period before it, decomposed by service,
     resource, account or owner: each billing currency's totals, the ranked components with their kind
     (added, removed, increased, decreased) and the residual of the rest, which add up to the total
-    change. Amounts are in their billing currency, on actual cost. Part of change investigation: a plan
-    without it is refused with 422 plan_upgrade_required.
+    change. Amounts are in their billing currency, on actual cost. A month whose last days are still
+    arriving, the running month always, is compared only through its last settled day, normally two days
+    ago, against as many days before it; currentEndExclusive says where. Part of change investigation: a
+    plan without it is refused with 422 plan_upgrade_required.
 
     Needs a token with `viewCosts` on the workspace.
 
@@ -248,8 +254,10 @@ async def asyncio(
      Explains one calendar month's cost against the same-length period before it, decomposed by service,
     resource, account or owner: each billing currency's totals, the ranked components with their kind
     (added, removed, increased, decreased) and the residual of the rest, which add up to the total
-    change. Amounts are in their billing currency, on actual cost. Part of change investigation: a plan
-    without it is refused with 422 plan_upgrade_required.
+    change. Amounts are in their billing currency, on actual cost. A month whose last days are still
+    arriving, the running month always, is compared only through its last settled day, normally two days
+    ago, against as many days before it; currentEndExclusive says where. Part of change investigation: a
+    plan without it is refused with 422 plan_upgrade_required.
 
     Needs a token with `viewCosts` on the workspace.
 

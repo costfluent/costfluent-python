@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.month_amount_response import MonthAmountResponse
+    from ..models.month_settlement_response import MonthSettlementResponse
     from ..models.provider_total_response import ProviderTotalResponse
     from ..models.restatement_response import RestatementResponse
 
@@ -30,6 +31,7 @@ class CollectionMonthResponse:
         last_imported_at (datetime.datetime | None | Unset):
         restatement (None | RestatementResponse | Unset):
         amounts (list[MonthAmountResponse] | None | Unset):
+        settlement (list[MonthSettlementResponse] | None | Unset):
     """
 
     month: datetime.date
@@ -41,6 +43,7 @@ class CollectionMonthResponse:
     last_imported_at: datetime.datetime | None | Unset = UNSET
     restatement: None | RestatementResponse | Unset = UNSET
     amounts: list[MonthAmountResponse] | None | Unset = UNSET
+    settlement: list[MonthSettlementResponse] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.restatement_response import RestatementResponse
@@ -85,6 +88,18 @@ class CollectionMonthResponse:
         else:
             amounts = self.amounts
 
+        settlement: list[dict[str, Any]] | None | Unset
+        if isinstance(self.settlement, Unset):
+            settlement = UNSET
+        elif isinstance(self.settlement, list):
+            settlement = []
+            for settlement_type_0_item_data in self.settlement:
+                settlement_type_0_item = settlement_type_0_item_data.to_dict()
+                settlement.append(settlement_type_0_item)
+
+        else:
+            settlement = self.settlement
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -103,12 +118,15 @@ class CollectionMonthResponse:
             field_dict["restatement"] = restatement
         if amounts is not UNSET:
             field_dict["amounts"] = amounts
+        if settlement is not UNSET:
+            field_dict["settlement"] = settlement
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.month_amount_response import MonthAmountResponse
+        from ..models.month_settlement_response import MonthSettlementResponse
         from ..models.provider_total_response import ProviderTotalResponse
         from ..models.restatement_response import RestatementResponse
 
@@ -183,6 +201,32 @@ class CollectionMonthResponse:
 
         amounts = _parse_amounts(d.pop("amounts", UNSET))
 
+        def _parse_settlement(
+            data: object,
+        ) -> list[MonthSettlementResponse] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                settlement_type_0 = []
+                _settlement_type_0 = data
+                for settlement_type_0_item_data in _settlement_type_0:
+                    settlement_type_0_item = MonthSettlementResponse.from_dict(
+                        settlement_type_0_item_data
+                    )
+
+                    settlement_type_0.append(settlement_type_0_item)
+
+                return settlement_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MonthSettlementResponse] | None | Unset, data)
+
+        settlement = _parse_settlement(d.pop("settlement", UNSET))
+
         collection_month_response = cls(
             month=month,
             is_imported=is_imported,
@@ -193,6 +237,7 @@ class CollectionMonthResponse:
             last_imported_at=last_imported_at,
             restatement=restatement,
             amounts=amounts,
+            settlement=settlement,
         )
 
         return collection_month_response

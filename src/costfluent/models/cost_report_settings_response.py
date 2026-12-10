@@ -26,6 +26,7 @@ class CostReportSettingsResponse:
         include_refunds (bool):
         include_tax (bool):
         amortize (bool):
+        amount (str):
         show_forecast (bool):
         compare_to_last_period (bool):
         measure (str):
@@ -33,6 +34,7 @@ class CostReportSettingsResponse:
         unit_cost_calculation (str):
         unit_cost_scale (int):
         comparison_mode (str):
+        include_estimates (bool):
         comparison_start_date (datetime.date | None | Unset):
         comparison_end_date (datetime.date | None | Unset):
         count_of (None | ReportGroupingResponse | Unset):
@@ -43,6 +45,7 @@ class CostReportSettingsResponse:
     include_refunds: bool
     include_tax: bool
     amortize: bool
+    amount: str
     show_forecast: bool
     compare_to_last_period: bool
     measure: str
@@ -50,6 +53,7 @@ class CostReportSettingsResponse:
     unit_cost_calculation: str
     unit_cost_scale: int
     comparison_mode: str
+    include_estimates: bool
     comparison_start_date: datetime.date | None | Unset = UNSET
     comparison_end_date: datetime.date | None | Unset = UNSET
     count_of: None | ReportGroupingResponse | Unset = UNSET
@@ -65,6 +69,8 @@ class CostReportSettingsResponse:
         include_tax = self.include_tax
 
         amortize = self.amortize
+
+        amount = self.amount
 
         show_forecast = self.show_forecast
 
@@ -82,6 +88,8 @@ class CostReportSettingsResponse:
         unit_cost_scale = self.unit_cost_scale
 
         comparison_mode = self.comparison_mode
+
+        include_estimates = self.include_estimates
 
         comparison_start_date: None | str | Unset
         if isinstance(self.comparison_start_date, Unset):
@@ -121,6 +129,7 @@ class CostReportSettingsResponse:
                 "includeRefunds": include_refunds,
                 "includeTax": include_tax,
                 "amortize": amortize,
+                "amount": amount,
                 "showForecast": show_forecast,
                 "compareToLastPeriod": compare_to_last_period,
                 "measure": measure,
@@ -128,6 +137,7 @@ class CostReportSettingsResponse:
                 "unitCostCalculation": unit_cost_calculation,
                 "unitCostScale": unit_cost_scale,
                 "comparisonMode": comparison_mode,
+                "includeEstimates": include_estimates,
             }
         )
         if comparison_start_date is not UNSET:
@@ -157,6 +167,8 @@ class CostReportSettingsResponse:
 
         amortize = d.pop("amortize")
 
+        amount = d.pop("amount")
+
         show_forecast = d.pop("showForecast")
 
         compare_to_last_period = d.pop("compareToLastPeriod")
@@ -177,6 +189,8 @@ class CostReportSettingsResponse:
         unit_cost_scale = d.pop("unitCostScale")
 
         comparison_mode = d.pop("comparisonMode")
+
+        include_estimates = d.pop("includeEstimates")
 
         def _parse_comparison_start_date(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -249,6 +263,7 @@ class CostReportSettingsResponse:
             include_refunds=include_refunds,
             include_tax=include_tax,
             amortize=amortize,
+            amount=amount,
             show_forecast=show_forecast,
             compare_to_last_period=compare_to_last_period,
             measure=measure,
@@ -256,6 +271,7 @@ class CostReportSettingsResponse:
             unit_cost_calculation=unit_cost_calculation,
             unit_cost_scale=unit_cost_scale,
             comparison_mode=comparison_mode,
+            include_estimates=include_estimates,
             comparison_start_date=comparison_start_date,
             comparison_end_date=comparison_end_date,
             count_of=count_of,

@@ -8,18 +8,21 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.api_error import ApiError
 from ...models.cost_report_data_response import CostReportDataResponse
-from ...types import UNSET, Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     cost_report_id: str,
     *,
     workspace_id: str,
+    include_estimates: bool | Unset = False,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["workspaceId"] = workspace_id
+
+    params["includeEstimates"] = include_estimates
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -104,11 +107,24 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostReportDataResponse]:
     """Get cost report data
 
      Returns the computed cost data for a report. A breakdown row's `percent` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    With `includeEstimates=true`, each series group and breakdown row also carries `estimatedCost`, its
+    unbilled-day estimates: each source billed by the month carries its last billed month's cost per day
+    onto each later day up to yesterday until the next bill replaces them, and the summary carries their
+    sum as `totalEstimatedCost`. They are read apart: `cost`, `percent`, `totalCost` and every
+    comparison figure stay billed, a slice of estimates alone reads `cost` 0, and a slice with nothing
+    estimated reads `estimatedCost` 0. With it, the combinations rank by billed and estimated cost
+    together and the forecast counts the estimates as cost so far, so both can differ from the read
+    without it. Omitted or false, the read is billed alone whatever `settings.includeEstimates` says,
+    and the response carries neither field. With it, `estimatedCost` is absent too when no source in the
+    window has a day to estimate, as under `measure` `usage` or `count`, and `totalEstimatedCost` when
+    `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
+    than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -116,6 +132,7 @@ def sync_detailed(
     Args:
         cost_report_id (str):
         workspace_id (str):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,6 +145,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         cost_report_id=cost_report_id,
         workspace_id=workspace_id,
+        include_estimates=include_estimates,
     )
 
     response = client.get_httpx_client().request(
@@ -142,11 +160,24 @@ def sync(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostReportDataResponse | None:
     """Get cost report data
 
      Returns the computed cost data for a report. A breakdown row's `percent` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    With `includeEstimates=true`, each series group and breakdown row also carries `estimatedCost`, its
+    unbilled-day estimates: each source billed by the month carries its last billed month's cost per day
+    onto each later day up to yesterday until the next bill replaces them, and the summary carries their
+    sum as `totalEstimatedCost`. They are read apart: `cost`, `percent`, `totalCost` and every
+    comparison figure stay billed, a slice of estimates alone reads `cost` 0, and a slice with nothing
+    estimated reads `estimatedCost` 0. With it, the combinations rank by billed and estimated cost
+    together and the forecast counts the estimates as cost so far, so both can differ from the read
+    without it. Omitted or false, the read is billed alone whatever `settings.includeEstimates` says,
+    and the response carries neither field. With it, `estimatedCost` is absent too when no source in the
+    window has a day to estimate, as under `measure` `usage` or `count`, and `totalEstimatedCost` when
+    `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
+    than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -154,6 +185,7 @@ def sync(
     Args:
         cost_report_id (str):
         workspace_id (str):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,6 +199,7 @@ def sync(
         cost_report_id=cost_report_id,
         client=client,
         workspace_id=workspace_id,
+        include_estimates=include_estimates,
     ).parsed
 
 
@@ -175,11 +208,24 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostReportDataResponse]:
     """Get cost report data
 
      Returns the computed cost data for a report. A breakdown row's `percent` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    With `includeEstimates=true`, each series group and breakdown row also carries `estimatedCost`, its
+    unbilled-day estimates: each source billed by the month carries its last billed month's cost per day
+    onto each later day up to yesterday until the next bill replaces them, and the summary carries their
+    sum as `totalEstimatedCost`. They are read apart: `cost`, `percent`, `totalCost` and every
+    comparison figure stay billed, a slice of estimates alone reads `cost` 0, and a slice with nothing
+    estimated reads `estimatedCost` 0. With it, the combinations rank by billed and estimated cost
+    together and the forecast counts the estimates as cost so far, so both can differ from the read
+    without it. Omitted or false, the read is billed alone whatever `settings.includeEstimates` says,
+    and the response carries neither field. With it, `estimatedCost` is absent too when no source in the
+    window has a day to estimate, as under `measure` `usage` or `count`, and `totalEstimatedCost` when
+    `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
+    than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -187,6 +233,7 @@ async def asyncio_detailed(
     Args:
         cost_report_id (str):
         workspace_id (str):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,6 +246,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         cost_report_id=cost_report_id,
         workspace_id=workspace_id,
+        include_estimates=include_estimates,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -211,11 +259,24 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     workspace_id: str,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostReportDataResponse | None:
     """Get cost report data
 
      Returns the computed cost data for a report. A breakdown row's `percent` is its share of the
     window's total cost; with conversion off over several currencies, of the total in its own currency.
+    With `includeEstimates=true`, each series group and breakdown row also carries `estimatedCost`, its
+    unbilled-day estimates: each source billed by the month carries its last billed month's cost per day
+    onto each later day up to yesterday until the next bill replaces them, and the summary carries their
+    sum as `totalEstimatedCost`. They are read apart: `cost`, `percent`, `totalCost` and every
+    comparison figure stay billed, a slice of estimates alone reads `cost` 0, and a slice with nothing
+    estimated reads `estimatedCost` 0. With it, the combinations rank by billed and estimated cost
+    together and the forecast counts the estimates as cost so far, so both can differ from the read
+    without it. Omitted or false, the read is billed alone whatever `settings.includeEstimates` says,
+    and the response carries neither field. With it, `estimatedCost` is absent too when no source in the
+    window has a day to estimate, as under `measure` `usage` or `count`, and `totalEstimatedCost` when
+    `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
+    than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
     report that charts a business metric.
@@ -223,6 +284,7 @@ async def asyncio(
     Args:
         cost_report_id (str):
         workspace_id (str):
+        include_estimates (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,5 +299,6 @@ async def asyncio(
             cost_report_id=cost_report_id,
             client=client,
             workspace_id=workspace_id,
+            include_estimates=include_estimates,
         )
     ).parsed

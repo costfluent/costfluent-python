@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
@@ -11,6 +12,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.cost_alert_condition_request import CostAlertConditionRequest
     from ..models.report_grouping_request import ReportGroupingRequest
+    from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
 
 
 T = TypeVar("T", bound="PreviewCostAlertRequest")
@@ -30,6 +32,13 @@ class PreviewCostAlertRequest:
         days (int | None | Unset):
         condition (CostAlertConditionRequest | None | Unset):
         group_by (None | ReportGroupingRequest | Unset):
+        unit_cost_metric_id (None | str | Unset):
+        unit_cost_label_filter (list[UnitCostLabelConditionRequest] | None | Unset):
+        unit_cost_scale (int | None | Unset):
+        name (None | str | Unset):
+        severity (None | str | Unset):
+        message_day (datetime.date | None | Unset):
+        app_key (None | str | Unset):
     """
 
     workspace_id: str
@@ -42,6 +51,13 @@ class PreviewCostAlertRequest:
     days: int | None | Unset = UNSET
     condition: CostAlertConditionRequest | None | Unset = UNSET
     group_by: None | ReportGroupingRequest | Unset = UNSET
+    unit_cost_metric_id: None | str | Unset = UNSET
+    unit_cost_label_filter: list[UnitCostLabelConditionRequest] | None | Unset = UNSET
+    unit_cost_scale: int | None | Unset = UNSET
+    name: None | str | Unset = UNSET
+    severity: None | str | Unset = UNSET
+    message_day: datetime.date | None | Unset = UNSET
+    app_key: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
@@ -104,6 +120,58 @@ class PreviewCostAlertRequest:
         else:
             group_by = self.group_by
 
+        unit_cost_metric_id: None | str | Unset
+        if isinstance(self.unit_cost_metric_id, Unset):
+            unit_cost_metric_id = UNSET
+        else:
+            unit_cost_metric_id = self.unit_cost_metric_id
+
+        unit_cost_label_filter: list[dict[str, Any]] | None | Unset
+        if isinstance(self.unit_cost_label_filter, Unset):
+            unit_cost_label_filter = UNSET
+        elif isinstance(self.unit_cost_label_filter, list):
+            unit_cost_label_filter = []
+            for unit_cost_label_filter_type_0_item_data in self.unit_cost_label_filter:
+                unit_cost_label_filter_type_0_item = (
+                    unit_cost_label_filter_type_0_item_data.to_dict()
+                )
+                unit_cost_label_filter.append(unit_cost_label_filter_type_0_item)
+
+        else:
+            unit_cost_label_filter = self.unit_cost_label_filter
+
+        unit_cost_scale: int | None | Unset
+        if isinstance(self.unit_cost_scale, Unset):
+            unit_cost_scale = UNSET
+        else:
+            unit_cost_scale = self.unit_cost_scale
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        severity: None | str | Unset
+        if isinstance(self.severity, Unset):
+            severity = UNSET
+        else:
+            severity = self.severity
+
+        message_day: None | str | Unset
+        if isinstance(self.message_day, Unset):
+            message_day = UNSET
+        elif isinstance(self.message_day, datetime.date):
+            message_day = self.message_day.isoformat()
+        else:
+            message_day = self.message_day
+
+        app_key: None | str | Unset
+        if isinstance(self.app_key, Unset):
+            app_key = UNSET
+        else:
+            app_key = self.app_key
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -127,6 +195,20 @@ class PreviewCostAlertRequest:
             field_dict["condition"] = condition
         if group_by is not UNSET:
             field_dict["groupBy"] = group_by
+        if unit_cost_metric_id is not UNSET:
+            field_dict["unitCostMetricId"] = unit_cost_metric_id
+        if unit_cost_label_filter is not UNSET:
+            field_dict["unitCostLabelFilter"] = unit_cost_label_filter
+        if unit_cost_scale is not UNSET:
+            field_dict["unitCostScale"] = unit_cost_scale
+        if name is not UNSET:
+            field_dict["name"] = name
+        if severity is not UNSET:
+            field_dict["severity"] = severity
+        if message_day is not UNSET:
+            field_dict["messageDay"] = message_day
+        if app_key is not UNSET:
+            field_dict["appKey"] = app_key
 
         return field_dict
 
@@ -134,6 +216,9 @@ class PreviewCostAlertRequest:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
         from ..models.report_grouping_request import ReportGroupingRequest
+        from ..models.unit_cost_label_condition_request import (
+            UnitCostLabelConditionRequest,
+        )
 
         d = dict(src_dict)
         workspace_id = d.pop("workspaceId")
@@ -237,6 +322,104 @@ class PreviewCostAlertRequest:
 
         group_by = _parse_group_by(d.pop("groupBy", UNSET))
 
+        def _parse_unit_cost_metric_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit_cost_metric_id = _parse_unit_cost_metric_id(
+            d.pop("unitCostMetricId", UNSET)
+        )
+
+        def _parse_unit_cost_label_filter(
+            data: object,
+        ) -> list[UnitCostLabelConditionRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                unit_cost_label_filter_type_0 = []
+                _unit_cost_label_filter_type_0 = data
+                for (
+                    unit_cost_label_filter_type_0_item_data
+                ) in _unit_cost_label_filter_type_0:
+                    unit_cost_label_filter_type_0_item = (
+                        UnitCostLabelConditionRequest.from_dict(
+                            unit_cost_label_filter_type_0_item_data
+                        )
+                    )
+
+                    unit_cost_label_filter_type_0.append(
+                        unit_cost_label_filter_type_0_item
+                    )
+
+                return unit_cost_label_filter_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UnitCostLabelConditionRequest] | None | Unset, data)
+
+        unit_cost_label_filter = _parse_unit_cost_label_filter(
+            d.pop("unitCostLabelFilter", UNSET)
+        )
+
+        def _parse_unit_cost_scale(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        unit_cost_scale = _parse_unit_cost_scale(d.pop("unitCostScale", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_severity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        severity = _parse_severity(d.pop("severity", UNSET))
+
+        def _parse_message_day(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                message_day_type_0 = datetime.date.fromisoformat(data)
+
+                return message_day_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        message_day = _parse_message_day(d.pop("messageDay", UNSET))
+
+        def _parse_app_key(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        app_key = _parse_app_key(d.pop("appKey", UNSET))
+
         preview_cost_alert_request = cls(
             workspace_id=workspace_id,
             threshold_type=threshold_type,
@@ -248,6 +431,13 @@ class PreviewCostAlertRequest:
             days=days,
             condition=condition,
             group_by=group_by,
+            unit_cost_metric_id=unit_cost_metric_id,
+            unit_cost_label_filter=unit_cost_label_filter,
+            unit_cost_scale=unit_cost_scale,
+            name=name,
+            severity=severity,
+            message_day=message_day,
+            app_key=app_key,
         )
 
         return preview_cost_alert_request

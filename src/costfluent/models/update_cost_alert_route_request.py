@@ -40,6 +40,7 @@ class UpdateCostAlertRouteRequest:
         unit_cost_metric_id (None | str | Unset):
         unit_cost_label_filter (list[UnitCostLabelConditionRequest] | None | Unset):
         unit_cost_scale (int | None | Unset):
+        amount (None | str | Unset):
     """
 
     name: None | str | Unset = UNSET
@@ -61,6 +62,7 @@ class UpdateCostAlertRouteRequest:
     unit_cost_metric_id: None | str | Unset = UNSET
     unit_cost_label_filter: list[UnitCostLabelConditionRequest] | None | Unset = UNSET
     unit_cost_scale: int | None | Unset = UNSET
+    amount: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
@@ -188,6 +190,12 @@ class UpdateCostAlertRouteRequest:
         else:
             unit_cost_scale = self.unit_cost_scale
 
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -229,6 +237,8 @@ class UpdateCostAlertRouteRequest:
             field_dict["unitCostLabelFilter"] = unit_cost_label_filter
         if unit_cost_scale is not UNSET:
             field_dict["unitCostScale"] = unit_cost_scale
+        if amount is not UNSET:
+            field_dict["amount"] = amount
 
         return field_dict
 
@@ -461,6 +471,15 @@ class UpdateCostAlertRouteRequest:
 
         unit_cost_scale = _parse_unit_cost_scale(d.pop("unitCostScale", UNSET))
 
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
+
         update_cost_alert_route_request = cls(
             name=name,
             threshold_type=threshold_type,
@@ -481,6 +500,7 @@ class UpdateCostAlertRouteRequest:
             unit_cost_metric_id=unit_cost_metric_id,
             unit_cost_label_filter=unit_cost_label_filter,
             unit_cost_scale=unit_cost_scale,
+            amount=amount,
         )
 
         return update_cost_alert_route_request

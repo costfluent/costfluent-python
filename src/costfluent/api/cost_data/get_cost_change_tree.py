@@ -7,7 +7,6 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.api_error import ApiError
-from ...models.change_layout import ChangeLayout
 from ...models.cost_change_tree_response import CostChangeTreeResponse
 from ...types import UNSET, Response, Unset
 
@@ -27,7 +26,7 @@ def _get_kwargs(
     min_amount: str | Unset = "0",
     min_percent: str | Unset = "0",
     direction: str | Unset = "both",
-    layout: ChangeLayout | Unset = ChangeLayout.TREE,
+    layout: str | Unset = "tree",
     include_credits: bool | None | Unset = UNSET,
     include_refunds: bool | None | Unset = UNSET,
     include_tax: bool | None | Unset = UNSET,
@@ -113,11 +112,7 @@ def _get_kwargs(
 
     params["direction"] = direction
 
-    json_layout: str | Unset = UNSET
-    if not isinstance(layout, Unset):
-        json_layout = layout.value
-
-    params["layout"] = json_layout
+    params["layout"] = layout
 
     json_include_credits: bool | None | Unset
     if isinstance(include_credits, Unset):
@@ -239,7 +234,7 @@ def sync_detailed(
     min_amount: str | Unset = "0",
     min_percent: str | Unset = "0",
     direction: str | Unset = "both",
-    layout: ChangeLayout | Unset = ChangeLayout.TREE,
+    layout: str | Unset = "tree",
     include_credits: bool | None | Unset = UNSET,
     include_refunds: bool | None | Unset = UNSET,
     include_tax: bool | None | Unset = UNSET,
@@ -272,7 +267,7 @@ def sync_detailed(
         min_amount (str | Unset):  Default: '0'.
         min_percent (str | Unset):  Default: '0'.
         direction (str | Unset):  Default: 'both'.
-        layout (ChangeLayout | Unset):  Default: ChangeLayout.TREE.
+        layout (str | Unset):  Default: 'tree'.
         include_credits (bool | None | Unset):
         include_refunds (bool | None | Unset):
         include_tax (bool | None | Unset):
@@ -330,7 +325,7 @@ def sync(
     min_amount: str | Unset = "0",
     min_percent: str | Unset = "0",
     direction: str | Unset = "both",
-    layout: ChangeLayout | Unset = ChangeLayout.TREE,
+    layout: str | Unset = "tree",
     include_credits: bool | None | Unset = UNSET,
     include_refunds: bool | None | Unset = UNSET,
     include_tax: bool | None | Unset = UNSET,
@@ -363,7 +358,7 @@ def sync(
         min_amount (str | Unset):  Default: '0'.
         min_percent (str | Unset):  Default: '0'.
         direction (str | Unset):  Default: 'both'.
-        layout (ChangeLayout | Unset):  Default: ChangeLayout.TREE.
+        layout (str | Unset):  Default: 'tree'.
         include_credits (bool | None | Unset):
         include_refunds (bool | None | Unset):
         include_tax (bool | None | Unset):
@@ -416,7 +411,7 @@ async def asyncio_detailed(
     min_amount: str | Unset = "0",
     min_percent: str | Unset = "0",
     direction: str | Unset = "both",
-    layout: ChangeLayout | Unset = ChangeLayout.TREE,
+    layout: str | Unset = "tree",
     include_credits: bool | None | Unset = UNSET,
     include_refunds: bool | None | Unset = UNSET,
     include_tax: bool | None | Unset = UNSET,
@@ -449,7 +444,7 @@ async def asyncio_detailed(
         min_amount (str | Unset):  Default: '0'.
         min_percent (str | Unset):  Default: '0'.
         direction (str | Unset):  Default: 'both'.
-        layout (ChangeLayout | Unset):  Default: ChangeLayout.TREE.
+        layout (str | Unset):  Default: 'tree'.
         include_credits (bool | None | Unset):
         include_refunds (bool | None | Unset):
         include_tax (bool | None | Unset):
@@ -505,7 +500,7 @@ async def asyncio(
     min_amount: str | Unset = "0",
     min_percent: str | Unset = "0",
     direction: str | Unset = "both",
-    layout: ChangeLayout | Unset = ChangeLayout.TREE,
+    layout: str | Unset = "tree",
     include_credits: bool | None | Unset = UNSET,
     include_refunds: bool | None | Unset = UNSET,
     include_tax: bool | None | Unset = UNSET,
@@ -538,7 +533,7 @@ async def asyncio(
         min_amount (str | Unset):  Default: '0'.
         min_percent (str | Unset):  Default: '0'.
         direction (str | Unset):  Default: 'both'.
-        layout (ChangeLayout | Unset):  Default: ChangeLayout.TREE.
+        layout (str | Unset):  Default: 'tree'.
         include_credits (bool | None | Unset):
         include_refunds (bool | None | Unset):
         include_tax (bool | None | Unset):

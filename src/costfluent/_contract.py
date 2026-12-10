@@ -1,6 +1,6 @@
 """Generated from the Public API document. Do not edit."""
 
-CONTRACT_SHA256 = "b7bcd63d0f3fbdc8d87113d56347c7b28fae12df2a9e271bdac9cd8eb5213a45"
+CONTRACT_SHA256 = "6b656e74d13dab865863399cc321213bf138ebb43d08ff841f6c1188610d2f02"
 """SHA-256 of the Public API document this package was generated from."""
 
 IDEMPOTENT_CREATES: tuple[str, ...] = (
@@ -13,6 +13,7 @@ IDEMPOTENT_CREATES: tuple[str, ...] = (
     "/v1/cost-alerts/{alertId}/duplicate",
     "/v1/cost-estimates",
     "/v1/cost-report-subscriptions",
+    "/v1/cost-report-subscriptions/{subscriptionId}/duplicate",
     "/v1/cost-reports",
     "/v1/custom-providers/{providerId}/costs",
     "/v1/dashboards",

@@ -8,18 +8,26 @@ from ...client import AuthenticatedClient, Client
 from ...models.api_error import ApiError
 from ...models.cost_report_data_response import CostReportDataResponse
 from ...models.preview_cost_report_request import PreviewCostReportRequest
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: PreviewCostReportRequest,
+    include_estimates: bool | Unset = False,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["includeEstimates"] = include_estimates
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/cost-reports/preview",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -109,17 +117,30 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PreviewCostReportRequest,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostReportDataResponse]:
     """Preview cost report data
 
      Returns the data a cost report with this definition would read, without saving it: the same answer
     as Get cost report data on the report Create cost report saves from the same fields. A definition
-    create refuses is refused the same way.
+    create refuses is refused the same way. With `includeEstimates=true`, each series group and
+    breakdown row also carries `estimatedCost`, its unbilled-day estimates: each source billed by the
+    month carries its last billed month's cost per day onto each later day up to yesterday until the
+    next bill replaces them, and the summary carries their sum as `totalEstimatedCost`. They are read
+    apart: `cost`, `percent`, `totalCost` and every comparison figure stay billed, a slice of estimates
+    alone reads `cost` 0, and a slice with nothing estimated reads `estimatedCost` 0. With it, the
+    combinations rank by billed and estimated cost together and the forecast counts the estimates as
+    cost so far, so both can differ from the read without it. Omitted or false, the read is billed alone
+    whatever `settings.includeEstimates` says, and the response carries neither field. With it,
+    `estimatedCost` is absent too when no source in the window has a day to estimate, as under `measure`
+    `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
+    conversion off, an estimate is in a currency other than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
     a definition that charts a business metric.
 
     Args:
+        include_estimates (bool | Unset):  Default: False.
         body (PreviewCostReportRequest):
 
     Raises:
@@ -132,6 +153,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        include_estimates=include_estimates,
     )
 
     response = client.get_httpx_client().request(
@@ -145,17 +167,30 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PreviewCostReportRequest,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostReportDataResponse | None:
     """Preview cost report data
 
      Returns the data a cost report with this definition would read, without saving it: the same answer
     as Get cost report data on the report Create cost report saves from the same fields. A definition
-    create refuses is refused the same way.
+    create refuses is refused the same way. With `includeEstimates=true`, each series group and
+    breakdown row also carries `estimatedCost`, its unbilled-day estimates: each source billed by the
+    month carries its last billed month's cost per day onto each later day up to yesterday until the
+    next bill replaces them, and the summary carries their sum as `totalEstimatedCost`. They are read
+    apart: `cost`, `percent`, `totalCost` and every comparison figure stay billed, a slice of estimates
+    alone reads `cost` 0, and a slice with nothing estimated reads `estimatedCost` 0. With it, the
+    combinations rank by billed and estimated cost together and the forecast counts the estimates as
+    cost so far, so both can differ from the read without it. Omitted or false, the read is billed alone
+    whatever `settings.includeEstimates` says, and the response carries neither field. With it,
+    `estimatedCost` is absent too when no source in the window has a day to estimate, as under `measure`
+    `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
+    conversion off, an estimate is in a currency other than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
     a definition that charts a business metric.
 
     Args:
+        include_estimates (bool | Unset):  Default: False.
         body (PreviewCostReportRequest):
 
     Raises:
@@ -169,6 +204,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        include_estimates=include_estimates,
     ).parsed
 
 
@@ -176,17 +212,30 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PreviewCostReportRequest,
+    include_estimates: bool | Unset = False,
 ) -> Response[ApiError | CostReportDataResponse]:
     """Preview cost report data
 
      Returns the data a cost report with this definition would read, without saving it: the same answer
     as Get cost report data on the report Create cost report saves from the same fields. A definition
-    create refuses is refused the same way.
+    create refuses is refused the same way. With `includeEstimates=true`, each series group and
+    breakdown row also carries `estimatedCost`, its unbilled-day estimates: each source billed by the
+    month carries its last billed month's cost per day onto each later day up to yesterday until the
+    next bill replaces them, and the summary carries their sum as `totalEstimatedCost`. They are read
+    apart: `cost`, `percent`, `totalCost` and every comparison figure stay billed, a slice of estimates
+    alone reads `cost` 0, and a slice with nothing estimated reads `estimatedCost` 0. With it, the
+    combinations rank by billed and estimated cost together and the forecast counts the estimates as
+    cost so far, so both can differ from the read without it. Omitted or false, the read is billed alone
+    whatever `settings.includeEstimates` says, and the response carries neither field. With it,
+    `estimatedCost` is absent too when no source in the window has a day to estimate, as under `measure`
+    `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
+    conversion off, an estimate is in a currency other than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
     a definition that charts a business metric.
 
     Args:
+        include_estimates (bool | Unset):  Default: False.
         body (PreviewCostReportRequest):
 
     Raises:
@@ -199,6 +248,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        include_estimates=include_estimates,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -210,17 +260,30 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PreviewCostReportRequest,
+    include_estimates: bool | Unset = False,
 ) -> ApiError | CostReportDataResponse | None:
     """Preview cost report data
 
      Returns the data a cost report with this definition would read, without saving it: the same answer
     as Get cost report data on the report Create cost report saves from the same fields. A definition
-    create refuses is refused the same way.
+    create refuses is refused the same way. With `includeEstimates=true`, each series group and
+    breakdown row also carries `estimatedCost`, its unbilled-day estimates: each source billed by the
+    month carries its last billed month's cost per day onto each later day up to yesterday until the
+    next bill replaces them, and the summary carries their sum as `totalEstimatedCost`. They are read
+    apart: `cost`, `percent`, `totalCost` and every comparison figure stay billed, a slice of estimates
+    alone reads `cost` 0, and a slice with nothing estimated reads `estimatedCost` 0. With it, the
+    combinations rank by billed and estimated cost together and the forecast counts the estimates as
+    cost so far, so both can differ from the read without it. Omitted or false, the read is billed alone
+    whatever `settings.includeEstimates` says, and the response carries neither field. With it,
+    `estimatedCost` is absent too when no source in the window has a day to estimate, as under `measure`
+    `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
+    conversion off, an estimate is in a currency other than `totalCost`'s.
 
     Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
     a definition that charts a business metric.
 
     Args:
+        include_estimates (bool | Unset):  Default: False.
         body (PreviewCostReportRequest):
 
     Raises:
@@ -235,5 +298,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            include_estimates=include_estimates,
         )
     ).parsed

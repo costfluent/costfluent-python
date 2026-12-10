@@ -45,6 +45,7 @@ class CostAlertResponse:
         group_by (None | ReportGroupingResponse | Unset):
         severity (None | str | Unset):
         archived_at (datetime.datetime | None | Unset):
+        amount (None | str | Unset):
     """
 
     id: str
@@ -69,6 +70,7 @@ class CostAlertResponse:
     group_by: None | ReportGroupingResponse | Unset = UNSET
     severity: None | str | Unset = UNSET
     archived_at: datetime.datetime | None | Unset = UNSET
+    amount: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_response import CostAlertConditionResponse
@@ -182,6 +184,12 @@ class CostAlertResponse:
         else:
             archived_at = self.archived_at
 
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -222,6 +230,8 @@ class CostAlertResponse:
             field_dict["severity"] = severity
         if archived_at is not UNSET:
             field_dict["archivedAt"] = archived_at
+        if amount is not UNSET:
+            field_dict["amount"] = amount
 
         return field_dict
 
@@ -419,6 +429,15 @@ class CostAlertResponse:
 
         archived_at = _parse_archived_at(d.pop("archivedAt", UNSET))
 
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
+
         cost_alert_response = cls(
             id=id,
             name=name,
@@ -442,6 +461,7 @@ class CostAlertResponse:
             group_by=group_by,
             severity=severity,
             archived_at=archived_at,
+            amount=amount,
         )
 
         return cost_alert_response
