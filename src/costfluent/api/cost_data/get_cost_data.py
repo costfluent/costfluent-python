@@ -27,6 +27,7 @@ def _get_kwargs(
     amortize: bool | Unset = True,
     amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
+    count_of: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
     include_estimates: bool | Unset = False,
     page: int | Unset = 1,
@@ -117,6 +118,13 @@ def _get_kwargs(
     else:
         json_measure = measure
     params["measure"] = json_measure
+
+    json_count_of: None | str | Unset
+    if isinstance(count_of, Unset):
+        json_count_of = UNSET
+    else:
+        json_count_of = count_of
+    params["countOf"] = json_count_of
 
     json_data_version: None | str | Unset
     if isinstance(data_version, Unset):
@@ -229,6 +237,7 @@ def sync_detailed(
     amortize: bool | Unset = True,
     amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
+    count_of: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
     include_estimates: bool | Unset = False,
     page: int | Unset = 1,
@@ -236,7 +245,7 @@ def sync_detailed(
 ) -> Response[ApiError | CostDataResponse]:
     """Get cost data
 
-     Returns cost data grouped by up to three ordered dimensions, filtered by the supplied cost filter. A
+     Returns cost data grouped by up to four ordered dimensions, filtered by the supplied cost filter. A
     page holds up to 5,000 rows, and paging reaches 100,000 rows (page × limit): a larger read splits
     its date window into shorter ranges. Each row's `dimensions` object holds one value per `groupBy`
     slot, keyed by the slot: the dimension's name with a capital first letter (`ServiceName` for
@@ -266,6 +275,7 @@ def sync_detailed(
         amortize (bool | Unset):  Default: True.
         amount (None | str | Unset):
         measure (None | str | Unset):
+        count_of (None | str | Unset):
         data_version (None | str | Unset):
         include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
@@ -294,6 +304,7 @@ def sync_detailed(
         amortize=amortize,
         amount=amount,
         measure=measure,
+        count_of=count_of,
         data_version=data_version,
         include_estimates=include_estimates,
         page=page,
@@ -324,6 +335,7 @@ def sync(
     amortize: bool | Unset = True,
     amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
+    count_of: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
     include_estimates: bool | Unset = False,
     page: int | Unset = 1,
@@ -331,7 +343,7 @@ def sync(
 ) -> ApiError | CostDataResponse | None:
     """Get cost data
 
-     Returns cost data grouped by up to three ordered dimensions, filtered by the supplied cost filter. A
+     Returns cost data grouped by up to four ordered dimensions, filtered by the supplied cost filter. A
     page holds up to 5,000 rows, and paging reaches 100,000 rows (page × limit): a larger read splits
     its date window into shorter ranges. Each row's `dimensions` object holds one value per `groupBy`
     slot, keyed by the slot: the dimension's name with a capital first letter (`ServiceName` for
@@ -361,6 +373,7 @@ def sync(
         amortize (bool | Unset):  Default: True.
         amount (None | str | Unset):
         measure (None | str | Unset):
+        count_of (None | str | Unset):
         data_version (None | str | Unset):
         include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
@@ -390,6 +403,7 @@ def sync(
         amortize=amortize,
         amount=amount,
         measure=measure,
+        count_of=count_of,
         data_version=data_version,
         include_estimates=include_estimates,
         page=page,
@@ -414,6 +428,7 @@ async def asyncio_detailed(
     amortize: bool | Unset = True,
     amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
+    count_of: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
     include_estimates: bool | Unset = False,
     page: int | Unset = 1,
@@ -421,7 +436,7 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CostDataResponse]:
     """Get cost data
 
-     Returns cost data grouped by up to three ordered dimensions, filtered by the supplied cost filter. A
+     Returns cost data grouped by up to four ordered dimensions, filtered by the supplied cost filter. A
     page holds up to 5,000 rows, and paging reaches 100,000 rows (page × limit): a larger read splits
     its date window into shorter ranges. Each row's `dimensions` object holds one value per `groupBy`
     slot, keyed by the slot: the dimension's name with a capital first letter (`ServiceName` for
@@ -451,6 +466,7 @@ async def asyncio_detailed(
         amortize (bool | Unset):  Default: True.
         amount (None | str | Unset):
         measure (None | str | Unset):
+        count_of (None | str | Unset):
         data_version (None | str | Unset):
         include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
@@ -479,6 +495,7 @@ async def asyncio_detailed(
         amortize=amortize,
         amount=amount,
         measure=measure,
+        count_of=count_of,
         data_version=data_version,
         include_estimates=include_estimates,
         page=page,
@@ -507,6 +524,7 @@ async def asyncio(
     amortize: bool | Unset = True,
     amount: None | str | Unset = UNSET,
     measure: None | str | Unset = UNSET,
+    count_of: None | str | Unset = UNSET,
     data_version: None | str | Unset = UNSET,
     include_estimates: bool | Unset = False,
     page: int | Unset = 1,
@@ -514,7 +532,7 @@ async def asyncio(
 ) -> ApiError | CostDataResponse | None:
     """Get cost data
 
-     Returns cost data grouped by up to three ordered dimensions, filtered by the supplied cost filter. A
+     Returns cost data grouped by up to four ordered dimensions, filtered by the supplied cost filter. A
     page holds up to 5,000 rows, and paging reaches 100,000 rows (page × limit): a larger read splits
     its date window into shorter ranges. Each row's `dimensions` object holds one value per `groupBy`
     slot, keyed by the slot: the dimension's name with a capital first letter (`ServiceName` for
@@ -544,6 +562,7 @@ async def asyncio(
         amortize (bool | Unset):  Default: True.
         amount (None | str | Unset):
         measure (None | str | Unset):
+        count_of (None | str | Unset):
         data_version (None | str | Unset):
         include_estimates (bool | Unset):  Default: False.
         page (int | Unset):  Default: 1.
@@ -574,6 +593,7 @@ async def asyncio(
             amortize=amortize,
             amount=amount,
             measure=measure,
+            count_of=count_of,
             data_version=data_version,
             include_estimates=include_estimates,
             page=page,

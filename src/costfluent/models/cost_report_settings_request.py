@@ -9,6 +9,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.report_grouping_request import ReportGroupingRequest
     from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
 
 
@@ -29,6 +30,7 @@ class CostReportSettingsRequest:
         comparison_start_date (datetime.date | None | Unset):
         comparison_end_date (datetime.date | None | Unset):
         measure (None | str | Unset):
+        count_of (None | ReportGroupingRequest | Unset):
         unit_cost_metric_id (None | str | Unset):
         unit_cost_label_filter (list[UnitCostLabelConditionRequest] | None | Unset):
         unit_cost_calculation (None | str | Unset):
@@ -47,6 +49,7 @@ class CostReportSettingsRequest:
     comparison_start_date: datetime.date | None | Unset = UNSET
     comparison_end_date: datetime.date | None | Unset = UNSET
     measure: None | str | Unset = UNSET
+    count_of: None | ReportGroupingRequest | Unset = UNSET
     unit_cost_metric_id: None | str | Unset = UNSET
     unit_cost_label_filter: list[UnitCostLabelConditionRequest] | None | Unset = UNSET
     unit_cost_calculation: None | str | Unset = UNSET
@@ -55,6 +58,8 @@ class CostReportSettingsRequest:
     include_estimates: bool | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.report_grouping_request import ReportGroupingRequest
+
         include_credits: bool | None | Unset
         if isinstance(self.include_credits, Unset):
             include_credits = UNSET
@@ -118,6 +123,14 @@ class CostReportSettingsRequest:
             measure = UNSET
         else:
             measure = self.measure
+
+        count_of: dict[str, Any] | None | Unset
+        if isinstance(self.count_of, Unset):
+            count_of = UNSET
+        elif isinstance(self.count_of, ReportGroupingRequest):
+            count_of = self.count_of.to_dict()
+        else:
+            count_of = self.count_of
 
         unit_cost_metric_id: None | str | Unset
         if isinstance(self.unit_cost_metric_id, Unset):
@@ -186,6 +199,8 @@ class CostReportSettingsRequest:
             field_dict["comparisonEndDate"] = comparison_end_date
         if measure is not UNSET:
             field_dict["measure"] = measure
+        if count_of is not UNSET:
+            field_dict["countOf"] = count_of
         if unit_cost_metric_id is not UNSET:
             field_dict["unitCostMetricId"] = unit_cost_metric_id
         if unit_cost_label_filter is not UNSET:
@@ -203,6 +218,7 @@ class CostReportSettingsRequest:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.report_grouping_request import ReportGroupingRequest
         from ..models.unit_cost_label_condition_request import (
             UnitCostLabelConditionRequest,
         )
@@ -321,6 +337,23 @@ class CostReportSettingsRequest:
 
         measure = _parse_measure(d.pop("measure", UNSET))
 
+        def _parse_count_of(data: object) -> None | ReportGroupingRequest | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                count_of_type_0 = ReportGroupingRequest.from_dict(data)
+
+                return count_of_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingRequest | Unset, data)
+
+        count_of = _parse_count_of(d.pop("countOf", UNSET))
+
         def _parse_unit_cost_metric_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -415,6 +448,7 @@ class CostReportSettingsRequest:
             comparison_start_date=comparison_start_date,
             comparison_end_date=comparison_end_date,
             measure=measure,
+            count_of=count_of,
             unit_cost_metric_id=unit_cost_metric_id,
             unit_cost_label_filter=unit_cost_label_filter,
             unit_cost_calculation=unit_cost_calculation,

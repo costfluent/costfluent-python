@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.currency_presentation import CurrencyPresentation
+    from ..models.report_grouping_response import ReportGroupingResponse
     from ..models.unit_quantity import UnitQuantity
 
 
@@ -31,6 +32,7 @@ class ReportSummaryResponse:
         compared_cost (None | str | Unset):
         previous_compared_through (datetime.date | None | Unset):
         currency (None | str | Unset):
+        count_of (None | ReportGroupingResponse | Unset):
     """
 
     presentation: CurrencyPresentation
@@ -44,8 +46,11 @@ class ReportSummaryResponse:
     compared_cost: None | str | Unset = UNSET
     previous_compared_through: datetime.date | None | Unset = UNSET
     currency: None | str | Unset = UNSET
+    count_of: None | ReportGroupingResponse | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.report_grouping_response import ReportGroupingResponse
+
         presentation = self.presentation.to_dict()
 
         measure = self.measure
@@ -107,6 +112,14 @@ class ReportSummaryResponse:
         else:
             currency = self.currency
 
+        count_of: dict[str, Any] | None | Unset
+        if isinstance(self.count_of, Unset):
+            count_of = UNSET
+        elif isinstance(self.count_of, ReportGroupingResponse):
+            count_of = self.count_of.to_dict()
+        else:
+            count_of = self.count_of
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -132,12 +145,15 @@ class ReportSummaryResponse:
             field_dict["previousComparedThrough"] = previous_compared_through
         if currency is not UNSET:
             field_dict["currency"] = currency
+        if count_of is not UNSET:
+            field_dict["countOf"] = count_of
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.currency_presentation import CurrencyPresentation
+        from ..models.report_grouping_response import ReportGroupingResponse
         from ..models.unit_quantity import UnitQuantity
 
         d = dict(src_dict)
@@ -248,6 +264,23 @@ class ReportSummaryResponse:
 
         currency = _parse_currency(d.pop("currency", UNSET))
 
+        def _parse_count_of(data: object) -> None | ReportGroupingResponse | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                count_of_type_0 = ReportGroupingResponse.from_dict(data)
+
+                return count_of_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingResponse | Unset, data)
+
+        count_of = _parse_count_of(d.pop("countOf", UNSET))
+
         report_summary_response = cls(
             presentation=presentation,
             measure=measure,
@@ -260,6 +293,7 @@ class ReportSummaryResponse:
             compared_cost=compared_cost,
             previous_compared_through=previous_compared_through,
             currency=currency,
+            count_of=count_of,
         )
 
         return report_summary_response

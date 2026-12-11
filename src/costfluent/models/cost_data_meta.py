@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from ..models.billed_through_connection import BilledThroughConnection
     from ..models.currency_presentation import CurrencyPresentation
     from ..models.provider_unstated_cost import ProviderUnstatedCost
+    from ..models.report_grouping_response import ReportGroupingResponse
 
 
 T = TypeVar("T", bound="CostDataMeta")
@@ -37,6 +38,7 @@ class CostDataMeta:
         includes_sample_data (bool):
         data_version (str):
         date_interval (None | str | Unset):
+        count_of (None | ReportGroupingResponse | Unset):
         total_cost (None | str | Unset):
         total_estimated_cost (None | str | Unset):
         currency (None | str | Unset):
@@ -61,6 +63,7 @@ class CostDataMeta:
     includes_sample_data: bool
     data_version: str
     date_interval: None | str | Unset = UNSET
+    count_of: None | ReportGroupingResponse | Unset = UNSET
     total_cost: None | str | Unset = UNSET
     total_estimated_cost: None | str | Unset = UNSET
     currency: None | str | Unset = UNSET
@@ -69,6 +72,8 @@ class CostDataMeta:
     settled_through: datetime.date | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.report_grouping_response import ReportGroupingResponse
+
         amount = self.amount
 
         amount_unstated = []
@@ -110,6 +115,14 @@ class CostDataMeta:
             date_interval = UNSET
         else:
             date_interval = self.date_interval
+
+        count_of: dict[str, Any] | None | Unset
+        if isinstance(self.count_of, Unset):
+            count_of = UNSET
+        elif isinstance(self.count_of, ReportGroupingResponse):
+            count_of = self.count_of.to_dict()
+        else:
+            count_of = self.count_of
 
         total_cost: None | str | Unset
         if isinstance(self.total_cost, Unset):
@@ -176,6 +189,8 @@ class CostDataMeta:
         )
         if date_interval is not UNSET:
             field_dict["dateInterval"] = date_interval
+        if count_of is not UNSET:
+            field_dict["countOf"] = count_of
         if total_cost is not UNSET:
             field_dict["totalCost"] = total_cost
         if total_estimated_cost is not UNSET:
@@ -196,6 +211,7 @@ class CostDataMeta:
         from ..models.billed_through_connection import BilledThroughConnection
         from ..models.currency_presentation import CurrencyPresentation
         from ..models.provider_unstated_cost import ProviderUnstatedCost
+        from ..models.report_grouping_response import ReportGroupingResponse
 
         d = dict(src_dict)
         amount = d.pop("amount")
@@ -250,6 +266,23 @@ class CostDataMeta:
             return cast(None | str | Unset, data)
 
         date_interval = _parse_date_interval(d.pop("dateInterval", UNSET))
+
+        def _parse_count_of(data: object) -> None | ReportGroupingResponse | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                count_of_type_0 = ReportGroupingResponse.from_dict(data)
+
+                return count_of_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportGroupingResponse | Unset, data)
+
+        count_of = _parse_count_of(d.pop("countOf", UNSET))
 
         def _parse_total_cost(data: object) -> None | str | Unset:
             if data is None:
@@ -348,6 +381,7 @@ class CostDataMeta:
             includes_sample_data=includes_sample_data,
             data_version=data_version,
             date_interval=date_interval,
+            count_of=count_of,
             total_cost=total_cost,
             total_estimated_cost=total_estimated_cost,
             currency=currency,

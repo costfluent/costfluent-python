@@ -39,6 +39,7 @@ class PreviewCostAlertRequest:
         severity (None | str | Unset):
         message_day (datetime.date | None | Unset):
         app_key (None | str | Unset):
+        saved_filter_id (None | str | Unset):
     """
 
     workspace_id: str
@@ -58,6 +59,7 @@ class PreviewCostAlertRequest:
     severity: None | str | Unset = UNSET
     message_day: datetime.date | None | Unset = UNSET
     app_key: None | str | Unset = UNSET
+    saved_filter_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
@@ -172,6 +174,12 @@ class PreviewCostAlertRequest:
         else:
             app_key = self.app_key
 
+        saved_filter_id: None | str | Unset
+        if isinstance(self.saved_filter_id, Unset):
+            saved_filter_id = UNSET
+        else:
+            saved_filter_id = self.saved_filter_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -209,6 +217,8 @@ class PreviewCostAlertRequest:
             field_dict["messageDay"] = message_day
         if app_key is not UNSET:
             field_dict["appKey"] = app_key
+        if saved_filter_id is not UNSET:
+            field_dict["savedFilterId"] = saved_filter_id
 
         return field_dict
 
@@ -420,6 +430,15 @@ class PreviewCostAlertRequest:
 
         app_key = _parse_app_key(d.pop("appKey", UNSET))
 
+        def _parse_saved_filter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
+
         preview_cost_alert_request = cls(
             workspace_id=workspace_id,
             threshold_type=threshold_type,
@@ -438,6 +457,7 @@ class PreviewCostAlertRequest:
             severity=severity,
             message_day=message_day,
             app_key=app_key,
+            saved_filter_id=saved_filter_id,
         )
 
         return preview_cost_alert_request

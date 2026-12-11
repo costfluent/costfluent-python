@@ -10,6 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cost_alert_condition_response import CostAlertConditionResponse
+    from ..models.cost_report_subscription_block_response import (
+        CostReportSubscriptionBlockResponse,
+    )
     from ..models.report_grouping_response import ReportGroupingResponse
     from ..models.unit_cost_label_condition_response import (
         UnitCostLabelConditionResponse,
@@ -46,6 +49,7 @@ class CostAlertResponse:
         severity (None | str | Unset):
         archived_at (datetime.datetime | None | Unset):
         amount (None | str | Unset):
+        blocks (list[CostReportSubscriptionBlockResponse] | None | Unset):
     """
 
     id: str
@@ -71,6 +75,7 @@ class CostAlertResponse:
     severity: None | str | Unset = UNSET
     archived_at: datetime.datetime | None | Unset = UNSET
     amount: None | str | Unset = UNSET
+    blocks: list[CostReportSubscriptionBlockResponse] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_response import CostAlertConditionResponse
@@ -190,6 +195,18 @@ class CostAlertResponse:
         else:
             amount = self.amount
 
+        blocks: list[dict[str, Any]] | None | Unset
+        if isinstance(self.blocks, Unset):
+            blocks = UNSET
+        elif isinstance(self.blocks, list):
+            blocks = []
+            for blocks_type_0_item_data in self.blocks:
+                blocks_type_0_item = blocks_type_0_item_data.to_dict()
+                blocks.append(blocks_type_0_item)
+
+        else:
+            blocks = self.blocks
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -232,12 +249,17 @@ class CostAlertResponse:
             field_dict["archivedAt"] = archived_at
         if amount is not UNSET:
             field_dict["amount"] = amount
+        if blocks is not UNSET:
+            field_dict["blocks"] = blocks
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_alert_condition_response import CostAlertConditionResponse
+        from ..models.cost_report_subscription_block_response import (
+            CostReportSubscriptionBlockResponse,
+        )
         from ..models.report_grouping_response import ReportGroupingResponse
         from ..models.unit_cost_label_condition_response import (
             UnitCostLabelConditionResponse,
@@ -438,6 +460,32 @@ class CostAlertResponse:
 
         amount = _parse_amount(d.pop("amount", UNSET))
 
+        def _parse_blocks(
+            data: object,
+        ) -> list[CostReportSubscriptionBlockResponse] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                blocks_type_0 = []
+                _blocks_type_0 = data
+                for blocks_type_0_item_data in _blocks_type_0:
+                    blocks_type_0_item = CostReportSubscriptionBlockResponse.from_dict(
+                        blocks_type_0_item_data
+                    )
+
+                    blocks_type_0.append(blocks_type_0_item)
+
+                return blocks_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CostReportSubscriptionBlockResponse] | None | Unset, data)
+
+        blocks = _parse_blocks(d.pop("blocks", UNSET))
+
         cost_alert_response = cls(
             id=id,
             name=name,
@@ -462,6 +510,7 @@ class CostAlertResponse:
             severity=severity,
             archived_at=archived_at,
             amount=amount,
+            blocks=blocks,
         )
 
         return cost_alert_response

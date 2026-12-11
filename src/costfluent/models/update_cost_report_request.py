@@ -37,6 +37,8 @@ class UpdateCostReportRequest:
         chart_axis (ChartAxis | None | Unset):
         date_bin (None | str | Unset):
         settings (CostReportSettingsRequest | None | Unset):
+        saved_filter_id (None | str | Unset):
+        clear_saved_filter (bool | None | Unset):
     """
 
     title: None | str | Unset = UNSET
@@ -54,6 +56,8 @@ class UpdateCostReportRequest:
     chart_axis: ChartAxis | None | Unset = UNSET
     date_bin: None | str | Unset = UNSET
     settings: CostReportSettingsRequest | None | Unset = UNSET
+    saved_filter_id: None | str | Unset = UNSET
+    clear_saved_filter: bool | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_report_settings_request import CostReportSettingsRequest
@@ -148,6 +152,18 @@ class UpdateCostReportRequest:
         else:
             settings = self.settings
 
+        saved_filter_id: None | str | Unset
+        if isinstance(self.saved_filter_id, Unset):
+            saved_filter_id = UNSET
+        else:
+            saved_filter_id = self.saved_filter_id
+
+        clear_saved_filter: bool | None | Unset
+        if isinstance(self.clear_saved_filter, Unset):
+            clear_saved_filter = UNSET
+        else:
+            clear_saved_filter = self.clear_saved_filter
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -181,6 +197,10 @@ class UpdateCostReportRequest:
             field_dict["dateBin"] = date_bin
         if settings is not UNSET:
             field_dict["settings"] = settings
+        if saved_filter_id is not UNSET:
+            field_dict["savedFilterId"] = saved_filter_id
+        if clear_saved_filter is not UNSET:
+            field_dict["clearSavedFilter"] = clear_saved_filter
 
         return field_dict
 
@@ -353,6 +373,24 @@ class UpdateCostReportRequest:
 
         settings = _parse_settings(d.pop("settings", UNSET))
 
+        def _parse_saved_filter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
+
+        def _parse_clear_saved_filter(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        clear_saved_filter = _parse_clear_saved_filter(d.pop("clearSavedFilter", UNSET))
+
         update_cost_report_request = cls(
             title=title,
             folder_id=folder_id,
@@ -369,6 +407,8 @@ class UpdateCostReportRequest:
             chart_axis=chart_axis,
             date_bin=date_bin,
             settings=settings,
+            saved_filter_id=saved_filter_id,
+            clear_saved_filter=clear_saved_filter,
         )
 
         return update_cost_report_request

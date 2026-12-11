@@ -15,6 +15,7 @@ class CostGroupDimension(StrEnum):
     COMMITMENTTYPE = "commitmentType"
     INVOICEID = "invoiceId"
     INVOICEISSUER = "invoiceIssuer"
+    LOOKUPCOLUMN = "lookupColumn"
     MACHINEFAMILY = "machineFamily"
     MACHINETYPE = "machineType"
     MARKETPLACE = "marketplace"

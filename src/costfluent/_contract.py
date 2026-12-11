@@ -1,9 +1,10 @@
 """Generated from the Public API document. Do not edit."""
 
-CONTRACT_SHA256 = "6b656e74d13dab865863399cc321213bf138ebb43d08ff841f6c1188610d2f02"
+CONTRACT_SHA256 = "81156f7a04ba253032b59bb3da87c0a9abc09843adebf355574b23c8460a209c"
 """SHA-256 of the Public API document this package was generated from."""
 
 IDEMPOTENT_CREATES: tuple[str, ...] = (
+    "/v1/allocation/lookups",
     "/v1/allocation/rules",
     "/v1/annotations",
     "/v1/apps",

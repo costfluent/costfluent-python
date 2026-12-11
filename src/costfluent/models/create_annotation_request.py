@@ -29,6 +29,7 @@ class CreateAnnotationRequest:
         context (list[AnnotationContextEntry] | None | Unset):
         occurred_at (datetime.datetime | None | Unset):
         applies_to (None | str | Unset):
+        category (None | str | Unset):
     """
 
     workspace_id: str
@@ -41,6 +42,7 @@ class CreateAnnotationRequest:
     context: list[AnnotationContextEntry] | None | Unset = UNSET
     occurred_at: datetime.datetime | None | Unset = UNSET
     applies_to: None | str | Unset = UNSET
+    category: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         workspace_id = self.workspace_id
@@ -100,6 +102,12 @@ class CreateAnnotationRequest:
         else:
             applies_to = self.applies_to
 
+        category: None | str | Unset
+        if isinstance(self.category, Unset):
+            category = UNSET
+        else:
+            category = self.category
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -123,6 +131,8 @@ class CreateAnnotationRequest:
             field_dict["occurredAt"] = occurred_at
         if applies_to is not UNSET:
             field_dict["appliesTo"] = applies_to
+        if category is not UNSET:
+            field_dict["category"] = category
 
         return field_dict
 
@@ -232,6 +242,15 @@ class CreateAnnotationRequest:
 
         applies_to = _parse_applies_to(d.pop("appliesTo", UNSET))
 
+        def _parse_category(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        category = _parse_category(d.pop("category", UNSET))
+
         create_annotation_request = cls(
             workspace_id=workspace_id,
             text=text,
@@ -243,6 +262,7 @@ class CreateAnnotationRequest:
             context=context,
             occurred_at=occurred_at,
             applies_to=applies_to,
+            category=category,
         )
 
         return create_annotation_request

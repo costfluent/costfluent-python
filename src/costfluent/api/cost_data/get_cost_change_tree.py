@@ -242,7 +242,7 @@ def sync_detailed(
 ) -> Response[ApiError | CostChangeTreeResponse]:
     """Get cost change tree
 
-     A report's change as risers and fallers over one to three grouping slots, any a report takes (tags,
+     A report's change as risers and fallers over one to four grouping slots, any a report takes (tags,
     virtual tags and segments included): the window against its comparison window, through the settled
     day as the report's change compares them, so level one sums to the report's change. Per direction,
     the `limit` largest level-one nodes past both thresholds and the three largest children of each that
@@ -333,7 +333,7 @@ def sync(
 ) -> ApiError | CostChangeTreeResponse | None:
     """Get cost change tree
 
-     A report's change as risers and fallers over one to three grouping slots, any a report takes (tags,
+     A report's change as risers and fallers over one to four grouping slots, any a report takes (tags,
     virtual tags and segments included): the window against its comparison window, through the settled
     day as the report's change compares them, so level one sums to the report's change. Per direction,
     the `limit` largest level-one nodes past both thresholds and the three largest children of each that
@@ -419,7 +419,7 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CostChangeTreeResponse]:
     """Get cost change tree
 
-     A report's change as risers and fallers over one to three grouping slots, any a report takes (tags,
+     A report's change as risers and fallers over one to four grouping slots, any a report takes (tags,
     virtual tags and segments included): the window against its comparison window, through the settled
     day as the report's change compares them, so level one sums to the report's change. Per direction,
     the `limit` largest level-one nodes past both thresholds and the three largest children of each that
@@ -508,7 +508,7 @@ async def asyncio(
 ) -> ApiError | CostChangeTreeResponse | None:
     """Get cost change tree
 
-     A report's change as risers and fallers over one to three grouping slots, any a report takes (tags,
+     A report's change as risers and fallers over one to four grouping slots, any a report takes (tags,
     virtual tags and segments included): the window against its comparison window, through the settled
     day as the report's change compares them, so level one sums to the report's change. Per direction,
     the `limit` largest level-one nodes past both thresholds and the three largest children of each that
