@@ -128,7 +128,10 @@ def sync_detailed(
     settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
     tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
     `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
-    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
+    rising above `thresholdValue`; `anomaly`, each value of `groupBy`, which it requires, scored on the
+    last settled day against its own daily pattern as anomaly detection scores spend, firing once its
+    cost is above its usual daily cost by at least `thresholdValue` in the alert's currency, where 0
+    tells every value that stands out. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -178,7 +181,10 @@ def sync(
     settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
     tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
     `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
-    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
+    rising above `thresholdValue`; `anomaly`, each value of `groupBy`, which it requires, scored on the
+    last settled day against its own daily pattern as anomaly detection scores spend, firing once its
+    cost is above its usual daily cost by at least `thresholdValue` in the alert's currency, where 0
+    tells every value that stands out. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -223,7 +229,10 @@ async def asyncio_detailed(
     settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
     tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
     `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
-    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
+    rising above `thresholdValue`; `anomaly`, each value of `groupBy`, which it requires, scored on the
+    last settled day against its own daily pattern as anomaly detection scores spend, firing once its
+    cost is above its usual daily cost by at least `thresholdValue` in the alert's currency, where 0
+    tells every value that stands out. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.
@@ -271,7 +280,10 @@ async def asyncio(
     settled day, reaching `thresholdValue` in the alert's currency; `tagCoverageBelow`, the workspace's
     tag coverage falling below `thresholdValue` percent; `unitCostAbove`, the cost per unit of
     `unitCostMetricId` over the trailing seven settled days, as a report's unit cost line states it,
-    rising above `thresholdValue`. `budgetPercentage` references no budget; its name is kept for
+    rising above `thresholdValue`; `anomaly`, each value of `groupBy`, which it requires, scored on the
+    last settled day against its own daily pattern as anomaly detection scores spend, firing once its
+    cost is above its usual daily cost by at least `thresholdValue` in the alert's currency, where 0
+    tells every value that stands out. `budgetPercentage` references no budget; its name is kept for
     compatibility.
 
     Needs a token with `viewCosts` on the workspace.

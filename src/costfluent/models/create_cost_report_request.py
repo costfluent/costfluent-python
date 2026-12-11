@@ -34,6 +34,7 @@ class CreateCostReportRequest:
         chart_axis (ChartAxis | None | Unset):
         date_bin (None | str | Unset):
         settings (CostReportSettingsRequest | None | Unset):
+        saved_filter_id (None | str | Unset):
     """
 
     workspace_id: str
@@ -48,6 +49,7 @@ class CreateCostReportRequest:
     chart_axis: ChartAxis | None | Unset = UNSET
     date_bin: None | str | Unset = UNSET
     settings: CostReportSettingsRequest | None | Unset = UNSET
+    saved_filter_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_report_settings_request import CostReportSettingsRequest
@@ -128,6 +130,12 @@ class CreateCostReportRequest:
         else:
             settings = self.settings
 
+        saved_filter_id: None | str | Unset
+        if isinstance(self.saved_filter_id, Unset):
+            saved_filter_id = UNSET
+        else:
+            saved_filter_id = self.saved_filter_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -156,6 +164,8 @@ class CreateCostReportRequest:
             field_dict["dateBin"] = date_bin
         if settings is not UNSET:
             field_dict["settings"] = settings
+        if saved_filter_id is not UNSET:
+            field_dict["savedFilterId"] = saved_filter_id
 
         return field_dict
 
@@ -304,6 +314,15 @@ class CreateCostReportRequest:
 
         settings = _parse_settings(d.pop("settings", UNSET))
 
+        def _parse_saved_filter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
+
         create_cost_report_request = cls(
             workspace_id=workspace_id,
             title=title,
@@ -317,6 +336,7 @@ class CreateCostReportRequest:
             chart_axis=chart_axis,
             date_bin=date_bin,
             settings=settings,
+            saved_filter_id=saved_filter_id,
         )
 
         return create_cost_report_request

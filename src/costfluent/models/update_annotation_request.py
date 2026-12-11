@@ -28,6 +28,7 @@ class UpdateAnnotationRequest:
         context (list[AnnotationContextEntry] | None | Unset):
         occurred_at (datetime.datetime | None | Unset):
         applies_to (None | str | Unset):
+        category (None | str | Unset):
     """
 
     text: str
@@ -39,6 +40,7 @@ class UpdateAnnotationRequest:
     context: list[AnnotationContextEntry] | None | Unset = UNSET
     occurred_at: datetime.datetime | None | Unset = UNSET
     applies_to: None | str | Unset = UNSET
+    category: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         text = self.text
@@ -100,6 +102,12 @@ class UpdateAnnotationRequest:
         else:
             applies_to = self.applies_to
 
+        category: None | str | Unset
+        if isinstance(self.category, Unset):
+            category = UNSET
+        else:
+            category = self.category
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -122,6 +130,8 @@ class UpdateAnnotationRequest:
             field_dict["occurredAt"] = occurred_at
         if applies_to is not UNSET:
             field_dict["appliesTo"] = applies_to
+        if category is not UNSET:
+            field_dict["category"] = category
 
         return field_dict
 
@@ -236,6 +246,15 @@ class UpdateAnnotationRequest:
 
         applies_to = _parse_applies_to(d.pop("appliesTo", UNSET))
 
+        def _parse_category(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        category = _parse_category(d.pop("category", UNSET))
+
         update_annotation_request = cls(
             text=text,
             cost_report_ids=cost_report_ids,
@@ -246,6 +265,7 @@ class UpdateAnnotationRequest:
             context=context,
             occurred_at=occurred_at,
             applies_to=applies_to,
+            category=category,
         )
 
         return update_annotation_request

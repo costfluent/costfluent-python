@@ -130,7 +130,8 @@ def sync_detailed(
 ) -> Response[ApiError | BusinessMetricResponse]:
     """Update business metric
 
-     Renames a business metric or its unit; its label columns stay.
+     Renames a business metric or its unit, or changes how its days roll up and fill; its label columns
+    stay.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -172,7 +173,8 @@ def sync(
 ) -> ApiError | BusinessMetricResponse | None:
     """Update business metric
 
-     Renames a business metric or its unit; its label columns stay.
+     Renames a business metric or its unit, or changes how its days roll up and fill; its label columns
+    stay.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -209,7 +211,8 @@ async def asyncio_detailed(
 ) -> Response[ApiError | BusinessMetricResponse]:
     """Update business metric
 
-     Renames a business metric or its unit; its label columns stay.
+     Renames a business metric or its unit, or changes how its days roll up and fill; its label columns
+    stay.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 
@@ -249,7 +252,8 @@ async def asyncio(
 ) -> ApiError | BusinessMetricResponse | None:
     """Update business metric
 
-     Renames a business metric or its unit; its label columns stay.
+     Renames a business metric or its unit, or changes how its days roll up and fill; its label columns
+    stay.
 
     Needs a token with `manageBusinessMetrics` on the workspace.
 

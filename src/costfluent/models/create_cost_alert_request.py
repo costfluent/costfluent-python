@@ -10,6 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cost_alert_condition_request import CostAlertConditionRequest
+    from ..models.cost_report_subscription_block_request import (
+        CostReportSubscriptionBlockRequest,
+    )
     from ..models.report_grouping_request import ReportGroupingRequest
     from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
 
@@ -38,6 +41,8 @@ class CreateCostAlertRequest:
         unit_cost_label_filter (list[UnitCostLabelConditionRequest] | None | Unset):
         unit_cost_scale (int | None | Unset):
         amount (None | str | Unset):
+        blocks (list[CostReportSubscriptionBlockRequest] | None | Unset):
+        saved_filter_id (None | str | Unset):
     """
 
     workspace_id: str
@@ -57,6 +62,8 @@ class CreateCostAlertRequest:
     unit_cost_label_filter: list[UnitCostLabelConditionRequest] | None | Unset = UNSET
     unit_cost_scale: int | None | Unset = UNSET
     amount: None | str | Unset = UNSET
+    blocks: list[CostReportSubscriptionBlockRequest] | None | Unset = UNSET
+    saved_filter_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
@@ -164,6 +171,24 @@ class CreateCostAlertRequest:
         else:
             amount = self.amount
 
+        blocks: list[dict[str, Any]] | None | Unset
+        if isinstance(self.blocks, Unset):
+            blocks = UNSET
+        elif isinstance(self.blocks, list):
+            blocks = []
+            for blocks_type_0_item_data in self.blocks:
+                blocks_type_0_item = blocks_type_0_item_data.to_dict()
+                blocks.append(blocks_type_0_item)
+
+        else:
+            blocks = self.blocks
+
+        saved_filter_id: None | str | Unset
+        if isinstance(self.saved_filter_id, Unset):
+            saved_filter_id = UNSET
+        else:
+            saved_filter_id = self.saved_filter_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -200,12 +225,19 @@ class CreateCostAlertRequest:
             field_dict["unitCostScale"] = unit_cost_scale
         if amount is not UNSET:
             field_dict["amount"] = amount
+        if blocks is not UNSET:
+            field_dict["blocks"] = blocks
+        if saved_filter_id is not UNSET:
+            field_dict["savedFilterId"] = saved_filter_id
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.cost_report_subscription_block_request import (
+            CostReportSubscriptionBlockRequest,
+        )
         from ..models.report_grouping_request import ReportGroupingRequest
         from ..models.unit_cost_label_condition_request import (
             UnitCostLabelConditionRequest,
@@ -397,6 +429,41 @@ class CreateCostAlertRequest:
 
         amount = _parse_amount(d.pop("amount", UNSET))
 
+        def _parse_blocks(
+            data: object,
+        ) -> list[CostReportSubscriptionBlockRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                blocks_type_0 = []
+                _blocks_type_0 = data
+                for blocks_type_0_item_data in _blocks_type_0:
+                    blocks_type_0_item = CostReportSubscriptionBlockRequest.from_dict(
+                        blocks_type_0_item_data
+                    )
+
+                    blocks_type_0.append(blocks_type_0_item)
+
+                return blocks_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CostReportSubscriptionBlockRequest] | None | Unset, data)
+
+        blocks = _parse_blocks(d.pop("blocks", UNSET))
+
+        def _parse_saved_filter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
+
         create_cost_alert_request = cls(
             workspace_id=workspace_id,
             name=name,
@@ -415,6 +482,8 @@ class CreateCostAlertRequest:
             unit_cost_label_filter=unit_cost_label_filter,
             unit_cost_scale=unit_cost_scale,
             amount=amount,
+            blocks=blocks,
+            saved_filter_id=saved_filter_id,
         )
 
         return create_cost_alert_request
