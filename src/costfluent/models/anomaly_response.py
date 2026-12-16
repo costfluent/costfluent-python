@@ -43,6 +43,7 @@ class AnomalyResponse:
         acknowledged_at (datetime.datetime | None | Unset):
         attributed_resource_id (None | str | Unset):
         attributed_sku (None | str | Unset):
+        owner_segment_id (None | str | Unset):
     """
 
     id: str
@@ -68,6 +69,7 @@ class AnomalyResponse:
     acknowledged_at: datetime.datetime | None | Unset = UNSET
     attributed_resource_id: None | str | Unset = UNSET
     attributed_sku: None | str | Unset = UNSET
+    owner_segment_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -148,6 +150,12 @@ class AnomalyResponse:
         else:
             attributed_sku = self.attributed_sku
 
+        owner_segment_id: None | str | Unset
+        if isinstance(self.owner_segment_id, Unset):
+            owner_segment_id = UNSET
+        else:
+            owner_segment_id = self.owner_segment_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -183,6 +191,8 @@ class AnomalyResponse:
             field_dict["attributedResourceId"] = attributed_resource_id
         if attributed_sku is not UNSET:
             field_dict["attributedSku"] = attributed_sku
+        if owner_segment_id is not UNSET:
+            field_dict["ownerSegmentId"] = owner_segment_id
 
         return field_dict
 
@@ -306,6 +316,15 @@ class AnomalyResponse:
 
         attributed_sku = _parse_attributed_sku(d.pop("attributedSku", UNSET))
 
+        def _parse_owner_segment_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner_segment_id = _parse_owner_segment_id(d.pop("ownerSegmentId", UNSET))
+
         anomaly_response = cls(
             id=id,
             workspace_id=workspace_id,
@@ -330,6 +349,7 @@ class AnomalyResponse:
             acknowledged_at=acknowledged_at,
             attributed_resource_id=attributed_resource_id,
             attributed_sku=attributed_sku,
+            owner_segment_id=owner_segment_id,
         )
 
         return anomaly_response

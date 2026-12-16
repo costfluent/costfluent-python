@@ -10,6 +10,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.allocation_lookup_column_request import AllocationLookupColumnRequest
     from ..models.allocation_lookup_entry_request import AllocationLookupEntryRequest
+    from ..models.allocation_lookup_pattern_request import (
+        AllocationLookupPatternRequest,
+    )
 
 
 T = TypeVar("T", bound="UpdateAllocationLookupRequest")
@@ -25,6 +28,7 @@ class UpdateAllocationLookupRequest:
         key_tag_key (None | str | Unset):
         filter_ (None | str | Unset):
         entries (list[AllocationLookupEntryRequest] | None | Unset):
+        patterns (list[AllocationLookupPatternRequest] | None | Unset):
     """
 
     name: str
@@ -33,6 +37,7 @@ class UpdateAllocationLookupRequest:
     key_tag_key: None | str | Unset = UNSET
     filter_: None | str | Unset = UNSET
     entries: list[AllocationLookupEntryRequest] | None | Unset = UNSET
+    patterns: list[AllocationLookupPatternRequest] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
@@ -68,6 +73,18 @@ class UpdateAllocationLookupRequest:
         else:
             entries = self.entries
 
+        patterns: list[dict[str, Any]] | None | Unset
+        if isinstance(self.patterns, Unset):
+            patterns = UNSET
+        elif isinstance(self.patterns, list):
+            patterns = []
+            for patterns_type_0_item_data in self.patterns:
+                patterns_type_0_item = patterns_type_0_item_data.to_dict()
+                patterns.append(patterns_type_0_item)
+
+        else:
+            patterns = self.patterns
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -83,6 +100,8 @@ class UpdateAllocationLookupRequest:
             field_dict["filter"] = filter_
         if entries is not UNSET:
             field_dict["entries"] = entries
+        if patterns is not UNSET:
+            field_dict["patterns"] = patterns
 
         return field_dict
 
@@ -93,6 +112,9 @@ class UpdateAllocationLookupRequest:
         )
         from ..models.allocation_lookup_entry_request import (
             AllocationLookupEntryRequest,
+        )
+        from ..models.allocation_lookup_pattern_request import (
+            AllocationLookupPatternRequest,
         )
 
         d = dict(src_dict)
@@ -151,6 +173,32 @@ class UpdateAllocationLookupRequest:
 
         entries = _parse_entries(d.pop("entries", UNSET))
 
+        def _parse_patterns(
+            data: object,
+        ) -> list[AllocationLookupPatternRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                patterns_type_0 = []
+                _patterns_type_0 = data
+                for patterns_type_0_item_data in _patterns_type_0:
+                    patterns_type_0_item = AllocationLookupPatternRequest.from_dict(
+                        patterns_type_0_item_data
+                    )
+
+                    patterns_type_0.append(patterns_type_0_item)
+
+                return patterns_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[AllocationLookupPatternRequest] | None | Unset, data)
+
+        patterns = _parse_patterns(d.pop("patterns", UNSET))
+
         update_allocation_lookup_request = cls(
             name=name,
             key_field=key_field,
@@ -158,6 +206,7 @@ class UpdateAllocationLookupRequest:
             key_tag_key=key_tag_key,
             filter_=filter_,
             entries=entries,
+            patterns=patterns,
         )
 
         return update_allocation_lookup_request

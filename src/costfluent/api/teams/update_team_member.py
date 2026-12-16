@@ -113,7 +113,7 @@ def sync_detailed(
 ) -> Response[Any | ApiError]:
     """Update team member
 
-     Changes a team member's role.
+     Changes a team member's role, and whether they manage the team when `isTeamManager` is given.
 
     Needs an organization token with `manageTeam`.
 
@@ -152,7 +152,7 @@ def sync(
 ) -> Any | ApiError | None:
     """Update team member
 
-     Changes a team member's role.
+     Changes a team member's role, and whether they manage the team when `isTeamManager` is given.
 
     Needs an organization token with `manageTeam`.
 
@@ -186,7 +186,7 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError]:
     """Update team member
 
-     Changes a team member's role.
+     Changes a team member's role, and whether they manage the team when `isTeamManager` is given.
 
     Needs an organization token with `manageTeam`.
 
@@ -223,7 +223,7 @@ async def asyncio(
 ) -> Any | ApiError | None:
     """Update team member
 
-     Changes a team member's role.
+     Changes a team member's role, and whether they manage the team when `isTeamManager` is given.
 
     Needs an organization token with `manageTeam`.
 

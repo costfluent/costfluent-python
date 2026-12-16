@@ -25,6 +25,7 @@ class SegmentResponse:
         cost_centre (str):
         is_shared (bool):
         label (str):
+        anomaly_app_ids (list[str]):
         created_at (datetime.datetime):
         team_id (None | str | Unset):
         team_name (None | str | Unset):
@@ -38,6 +39,7 @@ class SegmentResponse:
     cost_centre: str
     is_shared: bool
     label: str
+    anomaly_app_ids: list[str]
     created_at: datetime.datetime
     team_id: None | str | Unset = UNSET
     team_name: None | str | Unset = UNSET
@@ -58,6 +60,8 @@ class SegmentResponse:
         is_shared = self.is_shared
 
         label = self.label
+
+        anomaly_app_ids = self.anomaly_app_ids
 
         created_at = self.created_at.isoformat()
 
@@ -99,6 +103,7 @@ class SegmentResponse:
                 "costCentre": cost_centre,
                 "isShared": is_shared,
                 "label": label,
+                "anomalyAppIds": anomaly_app_ids,
                 "createdAt": created_at,
             }
         )
@@ -129,6 +134,8 @@ class SegmentResponse:
         is_shared = d.pop("isShared")
 
         label = d.pop("label")
+
+        anomaly_app_ids = cast(list[str], d.pop("anomalyAppIds"))
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
@@ -191,6 +198,7 @@ class SegmentResponse:
             cost_centre=cost_centre,
             is_shared=is_shared,
             label=label,
+            anomaly_app_ids=anomaly_app_ids,
             created_at=created_at,
             team_id=team_id,
             team_name=team_name,

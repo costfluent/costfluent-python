@@ -20,6 +20,7 @@ def _get_kwargs(
     workspace_id: str,
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
+    granularity: None | str | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> dict[str, Any]:
@@ -45,6 +46,13 @@ def _get_kwargs(
     else:
         json_end_date = end_date
     params["endDate"] = json_end_date
+
+    json_granularity: None | str | Unset
+    if isinstance(granularity, Unset):
+        json_granularity = UNSET
+    else:
+        json_granularity = granularity
+    params["granularity"] = json_granularity
 
     params["page"] = page
 
@@ -132,6 +140,7 @@ def sync_detailed(
     workspace_id: str,
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
+    granularity: None | str | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfBusinessMetricValueResponse]:
@@ -146,6 +155,7 @@ def sync_detailed(
         workspace_id (str):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
+        granularity (None | str | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -162,6 +172,7 @@ def sync_detailed(
         workspace_id=workspace_id,
         start_date=start_date,
         end_date=end_date,
+        granularity=granularity,
         page=page,
         limit=limit,
     )
@@ -180,6 +191,7 @@ def sync(
     workspace_id: str,
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
+    granularity: None | str | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfBusinessMetricValueResponse | None:
@@ -194,6 +206,7 @@ def sync(
         workspace_id (str):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
+        granularity (None | str | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -211,6 +224,7 @@ def sync(
         workspace_id=workspace_id,
         start_date=start_date,
         end_date=end_date,
+        granularity=granularity,
         page=page,
         limit=limit,
     ).parsed
@@ -223,6 +237,7 @@ async def asyncio_detailed(
     workspace_id: str,
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
+    granularity: None | str | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> Response[ApiError | PaginatedResponseOfBusinessMetricValueResponse]:
@@ -237,6 +252,7 @@ async def asyncio_detailed(
         workspace_id (str):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
+        granularity (None | str | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -253,6 +269,7 @@ async def asyncio_detailed(
         workspace_id=workspace_id,
         start_date=start_date,
         end_date=end_date,
+        granularity=granularity,
         page=page,
         limit=limit,
     )
@@ -269,6 +286,7 @@ async def asyncio(
     workspace_id: str,
     start_date: datetime.date | None | Unset = UNSET,
     end_date: datetime.date | None | Unset = UNSET,
+    granularity: None | str | Unset = UNSET,
     page: int | Unset = 1,
     limit: int | Unset = 20,
 ) -> ApiError | PaginatedResponseOfBusinessMetricValueResponse | None:
@@ -283,6 +301,7 @@ async def asyncio(
         workspace_id (str):
         start_date (datetime.date | None | Unset):
         end_date (datetime.date | None | Unset):
+        granularity (None | str | Unset):
         page (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 20.
 
@@ -301,6 +320,7 @@ async def asyncio(
             workspace_id=workspace_id,
             start_date=start_date,
             end_date=end_date,
+            granularity=granularity,
             page=page,
             limit=limit,
         )

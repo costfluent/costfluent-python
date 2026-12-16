@@ -20,10 +20,12 @@ class DashboardContextModel:
     Attributes:
         comparison_mode (None | str | Unset):
         group_by (list[ReportGroupingRequest] | None | Unset):
+        amount (None | str | Unset):
     """
 
     comparison_mode: None | str | Unset = UNSET
     group_by: list[ReportGroupingRequest] | None | Unset = UNSET
+    amount: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         comparison_mode: None | str | Unset
@@ -44,6 +46,12 @@ class DashboardContextModel:
         else:
             group_by = self.group_by
 
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -51,6 +59,8 @@ class DashboardContextModel:
             field_dict["comparisonMode"] = comparison_mode
         if group_by is not UNSET:
             field_dict["groupBy"] = group_by
+        if amount is not UNSET:
+            field_dict["amount"] = amount
 
         return field_dict
 
@@ -93,9 +103,19 @@ class DashboardContextModel:
 
         group_by = _parse_group_by(d.pop("groupBy", UNSET))
 
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
+
         dashboard_context_model = cls(
             comparison_mode=comparison_mode,
             group_by=group_by,
+            amount=amount,
         )
 
         return dashboard_context_model

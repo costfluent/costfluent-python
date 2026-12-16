@@ -24,6 +24,7 @@ class UpdateSegmentRequest:
         cost_centre (None | str | Unset):
         label (None | str | Unset):
         split (None | SegmentSplitRequest | Unset):
+        anomaly_app_ids (list[str] | None | Unset):
     """
 
     team_id: None | str | Unset = UNSET
@@ -32,6 +33,7 @@ class UpdateSegmentRequest:
     cost_centre: None | str | Unset = UNSET
     label: None | str | Unset = UNSET
     split: None | SegmentSplitRequest | Unset = UNSET
+    anomaly_app_ids: list[str] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.segment_split_request import SegmentSplitRequest
@@ -74,6 +76,15 @@ class UpdateSegmentRequest:
         else:
             split = self.split
 
+        anomaly_app_ids: list[str] | None | Unset
+        if isinstance(self.anomaly_app_ids, Unset):
+            anomaly_app_ids = UNSET
+        elif isinstance(self.anomaly_app_ids, list):
+            anomaly_app_ids = self.anomaly_app_ids
+
+        else:
+            anomaly_app_ids = self.anomaly_app_ids
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -89,6 +100,8 @@ class UpdateSegmentRequest:
             field_dict["label"] = label
         if split is not UNSET:
             field_dict["split"] = split
+        if anomaly_app_ids is not UNSET:
+            field_dict["anomalyAppIds"] = anomaly_app_ids
 
         return field_dict
 
@@ -160,6 +173,23 @@ class UpdateSegmentRequest:
 
         split = _parse_split(d.pop("split", UNSET))
 
+        def _parse_anomaly_app_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                anomaly_app_ids_type_0 = cast(list[str], data)
+
+                return anomaly_app_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        anomaly_app_ids = _parse_anomaly_app_ids(d.pop("anomalyAppIds", UNSET))
+
         update_segment_request = cls(
             team_id=team_id,
             team_label=team_label,
@@ -167,6 +197,7 @@ class UpdateSegmentRequest:
             cost_centre=cost_centre,
             label=label,
             split=split,
+            anomaly_app_ids=anomaly_app_ids,
         )
 
         return update_segment_request

@@ -30,6 +30,7 @@ class UpdateBudgetRequest:
         clear_cost_report (bool | Unset):
         app_ids (list[str] | None | Unset):
         usage_unit (None | str | Unset):
+        cost_amount (None | str | Unset):
         alerts (list[BudgetAlertRequest] | None | Unset):
         split (BudgetSplitRequest | None | Unset):
         lines (list[BudgetLineRequest] | None | Unset):
@@ -46,6 +47,7 @@ class UpdateBudgetRequest:
     clear_cost_report: bool | Unset = UNSET
     app_ids: list[str] | None | Unset = UNSET
     usage_unit: None | str | Unset = UNSET
+    cost_amount: None | str | Unset = UNSET
     alerts: list[BudgetAlertRequest] | None | Unset = UNSET
     split: BudgetSplitRequest | None | Unset = UNSET
     lines: list[BudgetLineRequest] | None | Unset = UNSET
@@ -109,6 +111,12 @@ class UpdateBudgetRequest:
             usage_unit = UNSET
         else:
             usage_unit = self.usage_unit
+
+        cost_amount: None | str | Unset
+        if isinstance(self.cost_amount, Unset):
+            cost_amount = UNSET
+        else:
+            cost_amount = self.cost_amount
 
         alerts: list[dict[str, Any]] | None | Unset
         if isinstance(self.alerts, Unset):
@@ -175,6 +183,8 @@ class UpdateBudgetRequest:
             field_dict["appIds"] = app_ids
         if usage_unit is not UNSET:
             field_dict["usageUnit"] = usage_unit
+        if cost_amount is not UNSET:
+            field_dict["costAmount"] = cost_amount
         if alerts is not UNSET:
             field_dict["alerts"] = alerts
         if split is not UNSET:
@@ -287,6 +297,15 @@ class UpdateBudgetRequest:
 
         usage_unit = _parse_usage_unit(d.pop("usageUnit", UNSET))
 
+        def _parse_cost_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cost_amount = _parse_cost_amount(d.pop("costAmount", UNSET))
+
         def _parse_alerts(data: object) -> list[BudgetAlertRequest] | None | Unset:
             if data is None:
                 return data
@@ -380,6 +399,7 @@ class UpdateBudgetRequest:
             clear_cost_report=clear_cost_report,
             app_ids=app_ids,
             usage_unit=usage_unit,
+            cost_amount=cost_amount,
             alerts=alerts,
             split=split,
             lines=lines,

@@ -23,6 +23,7 @@ class DashboardResponse:
         id (str):
         title (str):
         is_default (bool):
+        restricted (bool):
         date_interval (str):
         date_bin (str):
         tags (list[str]):
@@ -39,6 +40,7 @@ class DashboardResponse:
     id: str
     title: str
     is_default: bool
+    restricted: bool
     date_interval: str
     date_bin: str
     tags: list[str]
@@ -57,6 +59,8 @@ class DashboardResponse:
         title = self.title
 
         is_default = self.is_default
+
+        restricted = self.restricted
 
         date_interval = self.date_interval
 
@@ -114,6 +118,7 @@ class DashboardResponse:
                 "id": id,
                 "title": title,
                 "isDefault": is_default,
+                "restricted": restricted,
                 "dateInterval": date_interval,
                 "dateBin": date_bin,
                 "tags": tags,
@@ -148,6 +153,8 @@ class DashboardResponse:
         title = d.pop("title")
 
         is_default = d.pop("isDefault")
+
+        restricted = d.pop("restricted")
 
         date_interval = d.pop("dateInterval")
 
@@ -231,6 +238,7 @@ class DashboardResponse:
             id=id,
             title=title,
             is_default=is_default,
+            restricted=restricted,
             date_interval=date_interval,
             date_bin=date_bin,
             tags=tags,

@@ -114,11 +114,12 @@ def sync_detailed(
 
      What the workspace's virtual tags and allocation rules make of one cost line you type: each enabled
     virtual tag's value and the branch that gave it, the enabled rule and segment that claim the line,
-    and each lookup table column's value with the tag, entry or default that gave it. With
-    `draftVirtualTagId` it also traces that tag's saved draft, which needs `manageTags`; with
-    `candidateRule` it says whether an unsaved rule would claim the line at its priority, which needs
-    what the rule preview needs of its filter. It reads no cost and writes nothing. 409 when
-    `draftVirtualTagId` names a tag with no saved draft.
+    and each lookup table column's value with the tag, entry, pattern or default that gave it, and, for
+    a pool split by a usage metric, the line's group and each segment's share of it or why it stays
+    undistributed. With `draftVirtualTagId` it also traces that tag's saved draft, which needs
+    `manageTags`; with `candidateRule` it says whether an unsaved rule would claim the line at its
+    priority, which needs what the rule preview needs of its filter. It reads no cost and writes
+    nothing. 409 when `draftVirtualTagId` names a tag with no saved draft.
 
     Needs a token with `viewCostAllocation` on the workspace for every line, `manageTags` too to trace a
     tag's draft (draftVirtualTagId), and `viewCosts` too to try an unsaved rule (candidateRule).
@@ -154,11 +155,12 @@ def sync(
 
      What the workspace's virtual tags and allocation rules make of one cost line you type: each enabled
     virtual tag's value and the branch that gave it, the enabled rule and segment that claim the line,
-    and each lookup table column's value with the tag, entry or default that gave it. With
-    `draftVirtualTagId` it also traces that tag's saved draft, which needs `manageTags`; with
-    `candidateRule` it says whether an unsaved rule would claim the line at its priority, which needs
-    what the rule preview needs of its filter. It reads no cost and writes nothing. 409 when
-    `draftVirtualTagId` names a tag with no saved draft.
+    and each lookup table column's value with the tag, entry, pattern or default that gave it, and, for
+    a pool split by a usage metric, the line's group and each segment's share of it or why it stays
+    undistributed. With `draftVirtualTagId` it also traces that tag's saved draft, which needs
+    `manageTags`; with `candidateRule` it says whether an unsaved rule would claim the line at its
+    priority, which needs what the rule preview needs of its filter. It reads no cost and writes
+    nothing. 409 when `draftVirtualTagId` names a tag with no saved draft.
 
     Needs a token with `viewCostAllocation` on the workspace for every line, `manageTags` too to trace a
     tag's draft (draftVirtualTagId), and `viewCosts` too to try an unsaved rule (candidateRule).
@@ -189,11 +191,12 @@ async def asyncio_detailed(
 
      What the workspace's virtual tags and allocation rules make of one cost line you type: each enabled
     virtual tag's value and the branch that gave it, the enabled rule and segment that claim the line,
-    and each lookup table column's value with the tag, entry or default that gave it. With
-    `draftVirtualTagId` it also traces that tag's saved draft, which needs `manageTags`; with
-    `candidateRule` it says whether an unsaved rule would claim the line at its priority, which needs
-    what the rule preview needs of its filter. It reads no cost and writes nothing. 409 when
-    `draftVirtualTagId` names a tag with no saved draft.
+    and each lookup table column's value with the tag, entry, pattern or default that gave it, and, for
+    a pool split by a usage metric, the line's group and each segment's share of it or why it stays
+    undistributed. With `draftVirtualTagId` it also traces that tag's saved draft, which needs
+    `manageTags`; with `candidateRule` it says whether an unsaved rule would claim the line at its
+    priority, which needs what the rule preview needs of its filter. It reads no cost and writes
+    nothing. 409 when `draftVirtualTagId` names a tag with no saved draft.
 
     Needs a token with `viewCostAllocation` on the workspace for every line, `manageTags` too to trace a
     tag's draft (draftVirtualTagId), and `viewCosts` too to try an unsaved rule (candidateRule).
@@ -227,11 +230,12 @@ async def asyncio(
 
      What the workspace's virtual tags and allocation rules make of one cost line you type: each enabled
     virtual tag's value and the branch that gave it, the enabled rule and segment that claim the line,
-    and each lookup table column's value with the tag, entry or default that gave it. With
-    `draftVirtualTagId` it also traces that tag's saved draft, which needs `manageTags`; with
-    `candidateRule` it says whether an unsaved rule would claim the line at its priority, which needs
-    what the rule preview needs of its filter. It reads no cost and writes nothing. 409 when
-    `draftVirtualTagId` names a tag with no saved draft.
+    and each lookup table column's value with the tag, entry, pattern or default that gave it, and, for
+    a pool split by a usage metric, the line's group and each segment's share of it or why it stays
+    undistributed. With `draftVirtualTagId` it also traces that tag's saved draft, which needs
+    `manageTags`; with `candidateRule` it says whether an unsaved rule would claim the line at its
+    priority, which needs what the rule preview needs of its filter. It reads no cost and writes
+    nothing. 409 when `draftVirtualTagId` names a tag with no saved draft.
 
     Needs a token with `viewCostAllocation` on the workspace for every line, `manageTags` too to trace a
     tag's draft (draftVirtualTagId), and `viewCosts` too to try an unsaved rule (candidateRule).

@@ -29,6 +29,7 @@ class CreateBudgetRequest:
         currency (str):
         measure (BudgetMeasureValue | Unset):
         usage_unit (None | str | Unset):
+        cost_amount (None | str | Unset):
         start_date (datetime.date | None | Unset):
         interval_count (int | Unset):
         interval_unit (BudgetIntervalUnitValue | Unset):
@@ -48,6 +49,7 @@ class CreateBudgetRequest:
     currency: str
     measure: BudgetMeasureValue | Unset = UNSET
     usage_unit: None | str | Unset = UNSET
+    cost_amount: None | str | Unset = UNSET
     start_date: datetime.date | None | Unset = UNSET
     interval_count: int | Unset = UNSET
     interval_unit: BudgetIntervalUnitValue | Unset = UNSET
@@ -79,6 +81,12 @@ class CreateBudgetRequest:
             usage_unit = UNSET
         else:
             usage_unit = self.usage_unit
+
+        cost_amount: None | str | Unset
+        if isinstance(self.cost_amount, Unset):
+            cost_amount = UNSET
+        else:
+            cost_amount = self.cost_amount
 
         start_date: None | str | Unset
         if isinstance(self.start_date, Unset):
@@ -180,6 +188,8 @@ class CreateBudgetRequest:
             field_dict["measure"] = measure
         if usage_unit is not UNSET:
             field_dict["usageUnit"] = usage_unit
+        if cost_amount is not UNSET:
+            field_dict["costAmount"] = cost_amount
         if start_date is not UNSET:
             field_dict["startDate"] = start_date
         if interval_count is not UNSET:
@@ -236,6 +246,15 @@ class CreateBudgetRequest:
             return cast(None | str | Unset, data)
 
         usage_unit = _parse_usage_unit(d.pop("usageUnit", UNSET))
+
+        def _parse_cost_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cost_amount = _parse_cost_amount(d.pop("costAmount", UNSET))
 
         def _parse_start_date(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -404,6 +423,7 @@ class CreateBudgetRequest:
             currency=currency,
             measure=measure,
             usage_unit=usage_unit,
+            cost_amount=cost_amount,
             start_date=start_date,
             interval_count=interval_count,
             interval_unit=interval_unit,

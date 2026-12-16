@@ -31,6 +31,7 @@ class TraceCostLineRow:
         charge_category (None | str | Unset):
         charge_date (datetime.date | None | Unset):
         tags (list[TraceCostLineTag] | None | Unset):
+        usage_unit (None | str | Unset):
     """
 
     provider: None | str | Unset = UNSET
@@ -45,6 +46,7 @@ class TraceCostLineRow:
     charge_category: None | str | Unset = UNSET
     charge_date: datetime.date | None | Unset = UNSET
     tags: list[TraceCostLineTag] | None | Unset = UNSET
+    usage_unit: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         provider: None | str | Unset
@@ -127,6 +129,12 @@ class TraceCostLineRow:
         else:
             tags = self.tags
 
+        usage_unit: None | str | Unset
+        if isinstance(self.usage_unit, Unset):
+            usage_unit = UNSET
+        else:
+            usage_unit = self.usage_unit
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -154,6 +162,8 @@ class TraceCostLineRow:
             field_dict["chargeDate"] = charge_date
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if usage_unit is not UNSET:
+            field_dict["usageUnit"] = usage_unit
 
         return field_dict
 
@@ -292,6 +302,15 @@ class TraceCostLineRow:
 
         tags = _parse_tags(d.pop("tags", UNSET))
 
+        def _parse_usage_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        usage_unit = _parse_usage_unit(d.pop("usageUnit", UNSET))
+
         trace_cost_line_row = cls(
             provider=provider,
             billing_account=billing_account,
@@ -305,6 +324,7 @@ class TraceCostLineRow:
             charge_category=charge_category,
             charge_date=charge_date,
             tags=tags,
+            usage_unit=usage_unit,
         )
 
         return trace_cost_line_row

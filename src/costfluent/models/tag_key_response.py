@@ -21,6 +21,7 @@ class TagKeyResponse:
         created_at (datetime.datetime):
         is_hidden (bool):
         is_preferred (bool):
+        is_restricted (bool):
         last_seen_at (datetime.datetime | None | Unset):
     """
 
@@ -30,6 +31,7 @@ class TagKeyResponse:
     created_at: datetime.datetime
     is_hidden: bool
     is_preferred: bool
+    is_restricted: bool
     last_seen_at: datetime.datetime | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,6 +46,8 @@ class TagKeyResponse:
         is_hidden = self.is_hidden
 
         is_preferred = self.is_preferred
+
+        is_restricted = self.is_restricted
 
         last_seen_at: None | str | Unset
         if isinstance(self.last_seen_at, Unset):
@@ -63,6 +67,7 @@ class TagKeyResponse:
                 "createdAt": created_at,
                 "isHidden": is_hidden,
                 "isPreferred": is_preferred,
+                "isRestricted": is_restricted,
             }
         )
         if last_seen_at is not UNSET:
@@ -84,6 +89,8 @@ class TagKeyResponse:
         is_hidden = d.pop("isHidden")
 
         is_preferred = d.pop("isPreferred")
+
+        is_restricted = d.pop("isRestricted")
 
         def _parse_last_seen_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -109,6 +116,7 @@ class TagKeyResponse:
             created_at=created_at,
             is_hidden=is_hidden,
             is_preferred=is_preferred,
+            is_restricted=is_restricted,
             last_seen_at=last_seen_at,
         )
 

@@ -11,6 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cost_alert_condition_request import CostAlertConditionRequest
+    from ..models.cost_report_subscription_block_request import (
+        CostReportSubscriptionBlockRequest,
+    )
     from ..models.report_grouping_request import ReportGroupingRequest
     from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
 
@@ -40,6 +43,8 @@ class PreviewCostAlertRequest:
         message_day (datetime.date | None | Unset):
         app_key (None | str | Unset):
         saved_filter_id (None | str | Unset):
+        amount (None | str | Unset):
+        blocks (list[CostReportSubscriptionBlockRequest] | None | Unset):
     """
 
     workspace_id: str
@@ -60,6 +65,8 @@ class PreviewCostAlertRequest:
     message_day: datetime.date | None | Unset = UNSET
     app_key: None | str | Unset = UNSET
     saved_filter_id: None | str | Unset = UNSET
+    amount: None | str | Unset = UNSET
+    blocks: list[CostReportSubscriptionBlockRequest] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
@@ -180,6 +187,24 @@ class PreviewCostAlertRequest:
         else:
             saved_filter_id = self.saved_filter_id
 
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
+
+        blocks: list[dict[str, Any]] | None | Unset
+        if isinstance(self.blocks, Unset):
+            blocks = UNSET
+        elif isinstance(self.blocks, list):
+            blocks = []
+            for blocks_type_0_item_data in self.blocks:
+                blocks_type_0_item = blocks_type_0_item_data.to_dict()
+                blocks.append(blocks_type_0_item)
+
+        else:
+            blocks = self.blocks
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -219,12 +244,19 @@ class PreviewCostAlertRequest:
             field_dict["appKey"] = app_key
         if saved_filter_id is not UNSET:
             field_dict["savedFilterId"] = saved_filter_id
+        if amount is not UNSET:
+            field_dict["amount"] = amount
+        if blocks is not UNSET:
+            field_dict["blocks"] = blocks
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_alert_condition_request import CostAlertConditionRequest
+        from ..models.cost_report_subscription_block_request import (
+            CostReportSubscriptionBlockRequest,
+        )
         from ..models.report_grouping_request import ReportGroupingRequest
         from ..models.unit_cost_label_condition_request import (
             UnitCostLabelConditionRequest,
@@ -439,6 +471,41 @@ class PreviewCostAlertRequest:
 
         saved_filter_id = _parse_saved_filter_id(d.pop("savedFilterId", UNSET))
 
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
+
+        def _parse_blocks(
+            data: object,
+        ) -> list[CostReportSubscriptionBlockRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                blocks_type_0 = []
+                _blocks_type_0 = data
+                for blocks_type_0_item_data in _blocks_type_0:
+                    blocks_type_0_item = CostReportSubscriptionBlockRequest.from_dict(
+                        blocks_type_0_item_data
+                    )
+
+                    blocks_type_0.append(blocks_type_0_item)
+
+                return blocks_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CostReportSubscriptionBlockRequest] | None | Unset, data)
+
+        blocks = _parse_blocks(d.pop("blocks", UNSET))
+
         preview_cost_alert_request = cls(
             workspace_id=workspace_id,
             threshold_type=threshold_type,
@@ -458,6 +525,8 @@ class PreviewCostAlertRequest:
             message_day=message_day,
             app_key=app_key,
             saved_filter_id=saved_filter_id,
+            amount=amount,
+            blocks=blocks,
         )
 
         return preview_cost_alert_request

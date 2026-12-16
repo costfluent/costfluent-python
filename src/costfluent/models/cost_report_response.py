@@ -30,6 +30,7 @@ class CostReportResponse:
         settings (CostReportSettingsResponse):
         created_at (datetime.datetime):
         is_default (bool):
+        restricted (bool):
         folder_id (None | str | Unset):
         filter_ (None | str | Unset):
         saved_filter_id (None | str | Unset):
@@ -48,6 +49,7 @@ class CostReportResponse:
     settings: CostReportSettingsResponse
     created_at: datetime.datetime
     is_default: bool
+    restricted: bool
     folder_id: None | str | Unset = UNSET
     filter_: None | str | Unset = UNSET
     saved_filter_id: None | str | Unset = UNSET
@@ -78,6 +80,8 @@ class CostReportResponse:
         created_at = self.created_at.isoformat()
 
         is_default = self.is_default
+
+        restricted = self.restricted
 
         folder_id: None | str | Unset
         if isinstance(self.folder_id, Unset):
@@ -135,6 +139,7 @@ class CostReportResponse:
                 "settings": settings,
                 "createdAt": created_at,
                 "isDefault": is_default,
+                "restricted": restricted,
             }
         )
         if folder_id is not UNSET:
@@ -182,6 +187,8 @@ class CostReportResponse:
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         is_default = d.pop("isDefault")
+
+        restricted = d.pop("restricted")
 
         def _parse_folder_id(data: object) -> None | str | Unset:
             if data is None:
@@ -272,6 +279,7 @@ class CostReportResponse:
             settings=settings,
             created_at=created_at,
             is_default=is_default,
+            restricted=restricted,
             folder_id=folder_id,
             filter_=filter_,
             saved_filter_id=saved_filter_id,

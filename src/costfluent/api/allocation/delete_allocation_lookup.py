@@ -65,6 +65,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = ApiError.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 412:
         response_412 = ApiError.from_dict(response.json())
 
@@ -111,8 +116,9 @@ def sync_detailed(
 ) -> Response[Any | ApiError]:
     """Delete an allocation lookup table
 
-     Removes the table and its entries. Lookups are read at query time, so the deletion restates every
-    past month immediately.
+     Removes the table with its entries and patterns. Refused with 409 in_use while an allocation rule,
+    cost report, dashboard, budget, cost alert, scheduled delivery or saved filter reads one of its
+    columns.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -151,8 +157,9 @@ def sync(
 ) -> Any | ApiError | None:
     """Delete an allocation lookup table
 
-     Removes the table and its entries. Lookups are read at query time, so the deletion restates every
-    past month immediately.
+     Removes the table with its entries and patterns. Refused with 409 in_use while an allocation rule,
+    cost report, dashboard, budget, cost alert, scheduled delivery or saved filter reads one of its
+    columns.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -186,8 +193,9 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError]:
     """Delete an allocation lookup table
 
-     Removes the table and its entries. Lookups are read at query time, so the deletion restates every
-    past month immediately.
+     Removes the table with its entries and patterns. Refused with 409 in_use while an allocation rule,
+    cost report, dashboard, budget, cost alert, scheduled delivery or saved filter reads one of its
+    columns.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -224,8 +232,9 @@ async def asyncio(
 ) -> Any | ApiError | None:
     """Delete an allocation lookup table
 
-     Removes the table and its entries. Lookups are read at query time, so the deletion restates every
-    past month immediately.
+     Removes the table with its entries and patterns. Refused with 409 in_use while an allocation rule,
+    cost report, dashboard, budget, cost alert, scheduled delivery or saved filter reads one of its
+    columns.
 
     Needs a token with `manageCostAllocation` on the workspace.
 

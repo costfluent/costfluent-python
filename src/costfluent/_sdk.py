@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from typing import Any, Protocol, Self, TypeVar
 
 import httpx
-from attrs import define
+from attrs import define, evolve, field
 
 from . import client as _generated
 from ._contract import IDEMPOTENT_CREATES
@@ -285,6 +285,26 @@ class _AsyncRetryTransport(httpx.AsyncBaseTransport):
         await self._inner.aclose()
 
 
+class _Borrowed(httpx.BaseTransport):
+    """A caller's transport a ``with_*`` copy shares with its original, which closing the copy leaves open."""
+
+    def __init__(self, inner: httpx.BaseTransport) -> None:
+        self._inner = inner
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        return self._inner.handle_request(request)
+
+
+class _AsyncBorrowed(httpx.AsyncBaseTransport):
+    """The async counterpart of ``_Borrowed``."""
+
+    def __init__(self, inner: httpx.AsyncBaseTransport) -> None:
+        self._inner = inner
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        return await self._inner.handle_async_request(request)
+
+
 def _add_idempotency_key(request: httpx.Request) -> None:
     """Every create gets a fresh key unless the caller gave one, so a retry is answered with the
     first response instead of creating twice."""
@@ -395,16 +415,111 @@ class _AsyncClient(httpx.AsyncClient):
         return super().build_request(method, url, **kwargs)
 
 
+@define(frozen=True)
+class _Settings:
+    """What ``create_client`` was given, so a ``with_*`` copy is built by the same rules."""
+
+    token: str = field(repr=False)
+    base_url: str
+    timeout: httpx.Timeout
+    max_retries: int
+    transport: httpx.BaseTransport | None
+    async_transport: httpx.AsyncBaseTransport | None
+    raise_on_unexpected_status: bool = True
+    headers: dict[str, str] = field(factory=dict, repr=False)
+    cookies: dict[str, str] = field(factory=dict, repr=False)
+
+
 @define
 class AuthenticatedClient(_generated.AuthenticatedClient):
     """The generated client, refusing on construction a base URL that would send the token in clear.
 
     ``costfluent.AuthenticatedClient`` is this class, so a client built directly rather than through
     ``create_client`` keeps the base-URL rule; a copy made by ``with_headers`` and its siblings checks again.
+
+    The generated ``with_headers``, ``with_cookies`` and ``with_timeout`` change this client's httpx clients
+    in place and return a copy without them, which would send through a plain httpx client with none of
+    the retries, Idempotency-Keys, ``CostfluentError`` or User-Agent ``create_client`` sets. On a client
+    ``create_client`` built they instead build a new one by the same rules and leave this one as it was.
     """
+
+    _settings: _Settings | None = field(default=None, init=False, repr=False)
 
     def __attrs_post_init__(self) -> None:
         _check_base_url(self._base_url)
+
+    def with_headers(self, headers: dict[str, str]) -> _generated.AuthenticatedClient:
+        if self._settings is None:
+            return super().with_headers(headers)
+        settings = self._current_settings()
+        return _build_client(evolve(settings, headers={**settings.headers, **headers}), copy=True)
+
+    def with_cookies(self, cookies: dict[str, str]) -> _generated.AuthenticatedClient:
+        if self._settings is None:
+            return super().with_cookies(cookies)
+        settings = self._current_settings()
+        return _build_client(evolve(settings, cookies={**settings.cookies, **cookies}), copy=True)
+
+    def with_timeout(self, timeout: httpx.Timeout) -> _generated.AuthenticatedClient:
+        if self._settings is None:
+            return super().with_timeout(timeout)
+        return _build_client(evolve(self._current_settings(), timeout=timeout), copy=True)
+
+    def _current_settings(self) -> _Settings:
+        # The generated copy carries the public attributes as they are when it is made, a rotated token
+        # included, so this one does too.
+        assert self._settings is not None
+        return evolve(self._settings, token=self.token, raise_on_unexpected_status=self.raise_on_unexpected_status)
+
+
+def _build_client(settings: _Settings, *, copy: bool = False) -> AuthenticatedClient:
+    # Each build gets its own httpx transport unless the caller gave one, which a copy borrows, so closing
+    # a copy never closes the pool of the client it was copied from.
+    base_url = settings.base_url
+    headers = {
+        "Authorization": f"Bearer {settings.token}",
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        **settings.headers,
+    }
+    client = AuthenticatedClient(
+        base_url=base_url, token=settings.token, raise_on_unexpected_status=settings.raise_on_unexpected_status
+    )
+    transport = settings.transport
+    async_transport = settings.async_transport
+    if copy:
+        transport = None if transport is None else _Borrowed(transport)
+        async_transport = None if async_transport is None else _AsyncBorrowed(async_transport)
+    client._settings = settings
+    client.set_httpx_client(
+        _Client(
+            base_url=base_url,
+            headers=headers,
+            cookies=settings.cookies,
+            timeout=settings.timeout,
+            transport=_RetryTransport(
+                transport or httpx.HTTPTransport(proxy=_environment_proxy(base_url)), settings.max_retries
+            ),
+            event_hooks={"request": [_add_idempotency_key, _record_request], "response": [_raise_for_status]},
+        )
+    )
+    client.set_async_httpx_client(
+        _AsyncClient(
+            base_url=base_url,
+            headers=headers,
+            cookies=settings.cookies,
+            timeout=settings.timeout,
+            transport=_AsyncRetryTransport(
+                async_transport or httpx.AsyncHTTPTransport(proxy=_environment_proxy(base_url)),
+                settings.max_retries,
+            ),
+            event_hooks={
+                "request": [_async_add_idempotency_key, _async_record_request],
+                "response": [_async_raise_for_status],
+            },
+        )
+    )
+    return client
 
 
 def create_client(
@@ -422,40 +537,19 @@ def create_client(
     ``CostfluentError`` for any error status. Requests go through the proxy HTTPS_PROXY, HTTP_PROXY or
     ALL_PROXY names unless NO_PROXY covers the base URL's host. ``transport`` and ``async_transport``
     replace httpx's own, proxy included, as ``httpx.MockTransport`` does in a test. A ``base_url`` that
-    is neither https nor plain http to localhost, 127.0.0.1 or ::1 raises ``ValueError``.
+    is neither https nor plain http to localhost, 127.0.0.1 or ::1 raises ``ValueError``. A copy made by
+    ``with_headers``, ``with_cookies`` or ``with_timeout`` keeps all of this and shares a transport given here.
     """
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json",
-    }
-    client = AuthenticatedClient(base_url=base_url, token=token, raise_on_unexpected_status=True)
-    client.set_httpx_client(
-        _Client(
+    return _build_client(
+        _Settings(
+            token=token,
             base_url=base_url,
-            headers=headers,
-            timeout=timeout,
-            transport=_RetryTransport(
-                transport or httpx.HTTPTransport(proxy=_environment_proxy(base_url)), max_retries
-            ),
-            event_hooks={"request": [_add_idempotency_key, _record_request], "response": [_raise_for_status]},
+            timeout=httpx.Timeout(timeout),
+            max_retries=max_retries,
+            transport=transport,
+            async_transport=async_transport,
         )
     )
-    client.set_async_httpx_client(
-        _AsyncClient(
-            base_url=base_url,
-            headers=headers,
-            timeout=timeout,
-            transport=_AsyncRetryTransport(
-                async_transport or httpx.AsyncHTTPTransport(proxy=_environment_proxy(base_url)), max_retries
-            ),
-            event_hooks={
-                "request": [_async_add_idempotency_key, _async_record_request],
-                "response": [_async_raise_for_status],
-            },
-        )
-    )
-    return client
 
 
 T = TypeVar("T")
@@ -493,8 +587,8 @@ def _next_url(page: _Page[Any], requested: Sequence[httpx.URL], base_url: httpx.
 
     The host is the client's own, so the token goes only where the client was pointed, whatever host
     the link names. The path is the one page 1 was requested on, so a base URL's path prefix stays.
-    When paginate saw no such request (a client not built by ``create_client``, or a ``with_*`` copy of
-    one), the path is the link's, which drops a base URL's prefix.
+    When paginate saw no such request (a client not built by ``create_client``), the path is the link's,
+    which drops a base URL's prefix.
     """
     link = page.links.next_
     if not isinstance(link, str) or not link:

@@ -100,7 +100,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     workspace_id: str,
 ) -> Response[AllocationLookupResponse | ApiError]:
-    """Get an allocation lookup table with its entries
+    """Get an allocation lookup table with its entries and patterns
 
      Needs a token with `viewCostAllocation` on the workspace.
 
@@ -134,7 +134,7 @@ def sync(
     client: AuthenticatedClient,
     workspace_id: str,
 ) -> AllocationLookupResponse | ApiError | None:
-    """Get an allocation lookup table with its entries
+    """Get an allocation lookup table with its entries and patterns
 
      Needs a token with `viewCostAllocation` on the workspace.
 
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     workspace_id: str,
 ) -> Response[AllocationLookupResponse | ApiError]:
-    """Get an allocation lookup table with its entries
+    """Get an allocation lookup table with its entries and patterns
 
      Needs a token with `viewCostAllocation` on the workspace.
 
@@ -195,7 +195,7 @@ async def asyncio(
     client: AuthenticatedClient,
     workspace_id: str,
 ) -> AllocationLookupResponse | ApiError | None:
-    """Get an allocation lookup table with its entries
+    """Get an allocation lookup table with its entries and patterns
 
      Needs a token with `viewCostAllocation` on the workspace.
 

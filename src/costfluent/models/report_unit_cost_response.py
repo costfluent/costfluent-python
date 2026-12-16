@@ -27,6 +27,9 @@ class ReportUnitCostResponse:
         currency (None | str | Unset):
         average (None | str | Unset):
         metric_change_percent (float | None | Unset):
+        target_min (None | str | Unset):
+        target_max (None | str | Unset):
+        target_state (None | str | Unset):
     """
 
     metric_id: str
@@ -38,6 +41,9 @@ class ReportUnitCostResponse:
     currency: None | str | Unset = UNSET
     average: None | str | Unset = UNSET
     metric_change_percent: float | None | Unset = UNSET
+    target_min: None | str | Unset = UNSET
+    target_max: None | str | Unset = UNSET
+    target_state: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         metric_id = self.metric_id
@@ -73,6 +79,24 @@ class ReportUnitCostResponse:
         else:
             metric_change_percent = self.metric_change_percent
 
+        target_min: None | str | Unset
+        if isinstance(self.target_min, Unset):
+            target_min = UNSET
+        else:
+            target_min = self.target_min
+
+        target_max: None | str | Unset
+        if isinstance(self.target_max, Unset):
+            target_max = UNSET
+        else:
+            target_max = self.target_max
+
+        target_state: None | str | Unset
+        if isinstance(self.target_state, Unset):
+            target_state = UNSET
+        else:
+            target_state = self.target_state
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -91,6 +115,12 @@ class ReportUnitCostResponse:
             field_dict["average"] = average
         if metric_change_percent is not UNSET:
             field_dict["metricChangePercent"] = metric_change_percent
+        if target_min is not UNSET:
+            field_dict["targetMin"] = target_min
+        if target_max is not UNSET:
+            field_dict["targetMax"] = target_max
+        if target_state is not UNSET:
+            field_dict["targetState"] = target_state
 
         return field_dict
 
@@ -145,6 +175,33 @@ class ReportUnitCostResponse:
             d.pop("metricChangePercent", UNSET)
         )
 
+        def _parse_target_min(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        target_min = _parse_target_min(d.pop("targetMin", UNSET))
+
+        def _parse_target_max(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        target_max = _parse_target_max(d.pop("targetMax", UNSET))
+
+        def _parse_target_state(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        target_state = _parse_target_state(d.pop("targetState", UNSET))
+
         report_unit_cost_response = cls(
             metric_id=metric_id,
             name=name,
@@ -155,6 +212,9 @@ class ReportUnitCostResponse:
             currency=currency,
             average=average,
             metric_change_percent=metric_change_percent,
+            target_min=target_min,
+            target_max=target_max,
+            target_state=target_state,
         )
 
         return report_unit_cost_response

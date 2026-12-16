@@ -78,6 +78,11 @@ def _parse_response(
 
         return response_408
 
+    if response.status_code == 409:
+        response_409 = ApiError.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 412:
         response_412 = ApiError.from_dict(response.json())
 
@@ -130,8 +135,10 @@ def sync_detailed(
 ) -> Response[AllocationLookupResponse | ApiError]:
     """Update an allocation lookup table
 
-     Replaces the table's definition, and its entries when the body carries them. Lookups are read at
-    query time, so a change restates every past month that reads the table.
+     Replaces the table's definition, and its entries and patterns when the body carries them. Lookups
+    are read at query time, so a change restates every past month that reads the table. Refused with 409
+    in_use when it removes or renames a column an allocation rule, cost report, dashboard, budget, cost
+    alert, scheduled delivery or saved filter reads.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -173,8 +180,10 @@ def sync(
 ) -> AllocationLookupResponse | ApiError | None:
     """Update an allocation lookup table
 
-     Replaces the table's definition, and its entries when the body carries them. Lookups are read at
-    query time, so a change restates every past month that reads the table.
+     Replaces the table's definition, and its entries and patterns when the body carries them. Lookups
+    are read at query time, so a change restates every past month that reads the table. Refused with 409
+    in_use when it removes or renames a column an allocation rule, cost report, dashboard, budget, cost
+    alert, scheduled delivery or saved filter reads.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -211,8 +220,10 @@ async def asyncio_detailed(
 ) -> Response[AllocationLookupResponse | ApiError]:
     """Update an allocation lookup table
 
-     Replaces the table's definition, and its entries when the body carries them. Lookups are read at
-    query time, so a change restates every past month that reads the table.
+     Replaces the table's definition, and its entries and patterns when the body carries them. Lookups
+    are read at query time, so a change restates every past month that reads the table. Refused with 409
+    in_use when it removes or renames a column an allocation rule, cost report, dashboard, budget, cost
+    alert, scheduled delivery or saved filter reads.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -252,8 +263,10 @@ async def asyncio(
 ) -> AllocationLookupResponse | ApiError | None:
     """Update an allocation lookup table
 
-     Replaces the table's definition, and its entries when the body carries them. Lookups are read at
-    query time, so a change restates every past month that reads the table.
+     Replaces the table's definition, and its entries and patterns when the body carries them. Lookups
+    are read at query time, so a change restates every past month that reads the table. Refused with 409
+    in_use when it removes or renames a column an allocation rule, cost report, dashboard, budget, cost
+    alert, scheduled delivery or saved filter reads.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
