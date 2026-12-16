@@ -28,6 +28,7 @@ class CostAlertResponse:
     Attributes:
         id (str):
         name (str):
+        restricted (bool):
         threshold_type (str):
         threshold_value (str):
         app_ids (list[str]):
@@ -54,6 +55,7 @@ class CostAlertResponse:
 
     id: str
     name: str
+    restricted: bool
     threshold_type: str
     threshold_value: str
     app_ids: list[str]
@@ -84,6 +86,8 @@ class CostAlertResponse:
         id = self.id
 
         name = self.name
+
+        restricted = self.restricted
 
         threshold_type = self.threshold_type
 
@@ -213,6 +217,7 @@ class CostAlertResponse:
             {
                 "id": id,
                 "name": name,
+                "restricted": restricted,
                 "thresholdType": threshold_type,
                 "thresholdValue": threshold_value,
                 "appIds": app_ids,
@@ -269,6 +274,8 @@ class CostAlertResponse:
         id = d.pop("id")
 
         name = d.pop("name")
+
+        restricted = d.pop("restricted")
 
         threshold_type = d.pop("thresholdType")
 
@@ -489,6 +496,7 @@ class CostAlertResponse:
         cost_alert_response = cls(
             id=id,
             name=name,
+            restricted=restricted,
             threshold_type=threshold_type,
             threshold_value=threshold_value,
             app_ids=app_ids,

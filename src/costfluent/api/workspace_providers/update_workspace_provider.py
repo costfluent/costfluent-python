@@ -112,13 +112,13 @@ def sync_detailed(
 ) -> Response[ApiError | WorkspaceProviderResponse]:
     """Update workspace provider
 
-     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts a
-    workspace reads is the organization's to decide, so a workspace token can only turn the link on or
-    off.
+     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts and
+    connections a workspace reads is the organization's to decide, so a workspace token cannot choose a
+    link's accounts or turn a switched-off link back on.
 
     Needs a token with `addWorkspaceProvider` on the workspace unless the request only turns the link
     off, and `removeWorkspaceProvider` to turn it off. It also needs an organization token with
-    `manageProviders` to send `accountIds`.
+    `manageProviders` to send `accountIds` or turn a switched-off link back on.
 
     Args:
         workspace_provider_id (str):
@@ -152,13 +152,13 @@ def sync(
 ) -> ApiError | WorkspaceProviderResponse | None:
     """Update workspace provider
 
-     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts a
-    workspace reads is the organization's to decide, so a workspace token can only turn the link on or
-    off.
+     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts and
+    connections a workspace reads is the organization's to decide, so a workspace token cannot choose a
+    link's accounts or turn a switched-off link back on.
 
     Needs a token with `addWorkspaceProvider` on the workspace unless the request only turns the link
     off, and `removeWorkspaceProvider` to turn it off. It also needs an organization token with
-    `manageProviders` to send `accountIds`.
+    `manageProviders` to send `accountIds` or turn a switched-off link back on.
 
     Args:
         workspace_provider_id (str):
@@ -187,13 +187,13 @@ async def asyncio_detailed(
 ) -> Response[ApiError | WorkspaceProviderResponse]:
     """Update workspace provider
 
-     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts a
-    workspace reads is the organization's to decide, so a workspace token can only turn the link on or
-    off.
+     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts and
+    connections a workspace reads is the organization's to decide, so a workspace token cannot choose a
+    link's accounts or turn a switched-off link back on.
 
     Needs a token with `addWorkspaceProvider` on the workspace unless the request only turns the link
     off, and `removeWorkspaceProvider` to turn it off. It also needs an organization token with
-    `manageProviders` to send `accountIds`.
+    `manageProviders` to send `accountIds` or turn a switched-off link back on.
 
     Args:
         workspace_provider_id (str):
@@ -225,13 +225,13 @@ async def asyncio(
 ) -> ApiError | WorkspaceProviderResponse | None:
     """Update workspace provider
 
-     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts a
-    workspace reads is the organization's to decide, so a workspace token can only turn the link on or
-    off.
+     Turns a connection on or off in a workspace, or replaces the accounts it reads. Which accounts and
+    connections a workspace reads is the organization's to decide, so a workspace token cannot choose a
+    link's accounts or turn a switched-off link back on.
 
     Needs a token with `addWorkspaceProvider` on the workspace unless the request only turns the link
     off, and `removeWorkspaceProvider` to turn it off. It also needs an organization token with
-    `manageProviders` to send `accountIds`.
+    `manageProviders` to send `accountIds` or turn a switched-off link back on.
 
     Args:
         workspace_provider_id (str):

@@ -26,6 +26,7 @@ class CostReportSubscriptionBlockRequest:
         direction (None | str | Unset):
         layout (None | str | Unset):
         text (None | str | Unset):
+        savings_view_id (None | str | Unset):
     """
 
     kind: str
@@ -36,6 +37,7 @@ class CostReportSubscriptionBlockRequest:
     direction: None | str | Unset = UNSET
     layout: None | str | Unset = UNSET
     text: None | str | Unset = UNSET
+    savings_view_id: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         kind = self.kind
@@ -88,6 +90,12 @@ class CostReportSubscriptionBlockRequest:
         else:
             text = self.text
 
+        savings_view_id: None | str | Unset
+        if isinstance(self.savings_view_id, Unset):
+            savings_view_id = UNSET
+        else:
+            savings_view_id = self.savings_view_id
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -109,6 +117,8 @@ class CostReportSubscriptionBlockRequest:
             field_dict["layout"] = layout
         if text is not UNSET:
             field_dict["text"] = text
+        if savings_view_id is not UNSET:
+            field_dict["savingsViewId"] = savings_view_id
 
         return field_dict
 
@@ -197,6 +207,15 @@ class CostReportSubscriptionBlockRequest:
 
         text = _parse_text(d.pop("text", UNSET))
 
+        def _parse_savings_view_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        savings_view_id = _parse_savings_view_id(d.pop("savingsViewId", UNSET))
+
         cost_report_subscription_block_request = cls(
             kind=kind,
             limit=limit,
@@ -206,6 +225,7 @@ class CostReportSubscriptionBlockRequest:
             direction=direction,
             layout=layout,
             text=text,
+            savings_view_id=savings_view_id,
         )
 
         return cost_report_subscription_block_request

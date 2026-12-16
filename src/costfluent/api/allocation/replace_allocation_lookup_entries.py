@@ -132,7 +132,8 @@ def sync_detailed(
 ) -> Response[AllocationLookupResponse | ApiError]:
     """Replace an allocation lookup table's entries
 
-     Replaces every entry and keeps the definition; a refused entry stores none of them.
+     Replaces every entry, and the patterns when the body carries them, and keeps the definition; a
+    refused entry or pattern stores nothing.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -174,7 +175,8 @@ def sync(
 ) -> AllocationLookupResponse | ApiError | None:
     """Replace an allocation lookup table's entries
 
-     Replaces every entry and keeps the definition; a refused entry stores none of them.
+     Replaces every entry, and the patterns when the body carries them, and keeps the definition; a
+    refused entry or pattern stores nothing.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -211,7 +213,8 @@ async def asyncio_detailed(
 ) -> Response[AllocationLookupResponse | ApiError]:
     """Replace an allocation lookup table's entries
 
-     Replaces every entry and keeps the definition; a refused entry stores none of them.
+     Replaces every entry, and the patterns when the body carries them, and keeps the definition; a
+    refused entry or pattern stores nothing.
 
     Needs a token with `manageCostAllocation` on the workspace.
 
@@ -251,7 +254,8 @@ async def asyncio(
 ) -> AllocationLookupResponse | ApiError | None:
     """Replace an allocation lookup table's entries
 
-     Replaces every entry and keeps the definition; a refused entry stores none of them.
+     Replaces every entry, and the patterns when the body carries them, and keeps the definition; a
+    refused entry or pattern stores nothing.
 
     Needs a token with `manageCostAllocation` on the workspace.
 

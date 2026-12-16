@@ -18,6 +18,7 @@ class TeamMemberResponse:
         first_name (str):
         last_name (str):
         role (str):
+        is_team_manager (bool):
         joined_at (datetime.datetime):
     """
 
@@ -26,6 +27,7 @@ class TeamMemberResponse:
     first_name: str
     last_name: str
     role: str
+    is_team_manager: bool
     joined_at: datetime.datetime
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class TeamMemberResponse:
 
         role = self.role
 
+        is_team_manager = self.is_team_manager
+
         joined_at = self.joined_at.isoformat()
 
         field_dict: dict[str, Any] = {}
@@ -50,6 +54,7 @@ class TeamMemberResponse:
                 "firstName": first_name,
                 "lastName": last_name,
                 "role": role,
+                "isTeamManager": is_team_manager,
                 "joinedAt": joined_at,
             }
         )
@@ -69,6 +74,8 @@ class TeamMemberResponse:
 
         role = d.pop("role")
 
+        is_team_manager = d.pop("isTeamManager")
+
         joined_at = datetime.datetime.fromisoformat(d.pop("joinedAt"))
 
         team_member_response = cls(
@@ -77,6 +84,7 @@ class TeamMemberResponse:
             first_name=first_name,
             last_name=last_name,
             role=role,
+            is_team_manager=is_team_manager,
             joined_at=joined_at,
         )
 

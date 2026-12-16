@@ -136,8 +136,9 @@ def sync_detailed(
     `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
     conversion off, an estimate is in a currency other than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
-    a definition that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every definition, `viewCostReports` too for a
+    definition that charts a business metric, and `viewBudgets` too for a definition that charts a
+    budget.
 
     Args:
         include_estimates (bool | Unset):  Default: False.
@@ -186,8 +187,9 @@ def sync(
     `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
     conversion off, an estimate is in a currency other than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
-    a definition that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every definition, `viewCostReports` too for a
+    definition that charts a business metric, and `viewBudgets` too for a definition that charts a
+    budget.
 
     Args:
         include_estimates (bool | Unset):  Default: False.
@@ -231,8 +233,9 @@ async def asyncio_detailed(
     `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
     conversion off, an estimate is in a currency other than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
-    a definition that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every definition, `viewCostReports` too for a
+    definition that charts a business metric, and `viewBudgets` too for a definition that charts a
+    budget.
 
     Args:
         include_estimates (bool | Unset):  Default: False.
@@ -279,8 +282,9 @@ async def asyncio(
     `usage` or `count`, and `totalEstimatedCost` when `totalCost` is null or when, with the workspace's
     conversion off, an estimate is in a currency other than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every definition, and `viewCostReports` too for
-    a definition that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every definition, `viewCostReports` too for a
+    definition that charts a business metric, and `viewBudgets` too for a definition that charts a
+    budget.
 
     Args:
         include_estimates (bool | Unset):  Default: False.

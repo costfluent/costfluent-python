@@ -13,6 +13,9 @@ if TYPE_CHECKING:
         AllocationLookupColumnResponse,
     )
     from ..models.allocation_lookup_entry_response import AllocationLookupEntryResponse
+    from ..models.allocation_lookup_pattern_response import (
+        AllocationLookupPatternResponse,
+    )
 
 
 T = TypeVar("T", bound="AllocationLookupResponse")
@@ -26,6 +29,7 @@ class AllocationLookupResponse:
         name (str):
         key_field (str):
         columns (list[AllocationLookupColumnResponse]):
+        patterns (list[AllocationLookupPatternResponse]):
         created_at (datetime.datetime):
         key_tag_key (None | str | Unset):
         filter_ (None | str | Unset):
@@ -38,6 +42,7 @@ class AllocationLookupResponse:
     name: str
     key_field: str
     columns: list[AllocationLookupColumnResponse]
+    patterns: list[AllocationLookupPatternResponse]
     created_at: datetime.datetime
     key_tag_key: None | str | Unset = UNSET
     filter_: None | str | Unset = UNSET
@@ -56,6 +61,11 @@ class AllocationLookupResponse:
         for columns_item_data in self.columns:
             columns_item = columns_item_data.to_dict()
             columns.append(columns_item)
+
+        patterns = []
+        for patterns_item_data in self.patterns:
+            patterns_item = patterns_item_data.to_dict()
+            patterns.append(patterns_item)
 
         created_at = self.created_at.isoformat()
 
@@ -105,6 +115,7 @@ class AllocationLookupResponse:
                 "name": name,
                 "keyField": key_field,
                 "columns": columns,
+                "patterns": patterns,
                 "createdAt": created_at,
             }
         )
@@ -129,6 +140,9 @@ class AllocationLookupResponse:
         from ..models.allocation_lookup_entry_response import (
             AllocationLookupEntryResponse,
         )
+        from ..models.allocation_lookup_pattern_response import (
+            AllocationLookupPatternResponse,
+        )
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -143,6 +157,15 @@ class AllocationLookupResponse:
             columns_item = AllocationLookupColumnResponse.from_dict(columns_item_data)
 
             columns.append(columns_item)
+
+        patterns = []
+        _patterns = d.pop("patterns")
+        for patterns_item_data in _patterns:
+            patterns_item = AllocationLookupPatternResponse.from_dict(
+                patterns_item_data
+            )
+
+            patterns.append(patterns_item)
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
@@ -221,6 +244,7 @@ class AllocationLookupResponse:
             name=name,
             key_field=key_field,
             columns=columns,
+            patterns=patterns,
             created_at=created_at,
             key_tag_key=key_tag_key,
             filter_=filter_,

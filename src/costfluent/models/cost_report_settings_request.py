@@ -9,6 +9,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.cost_report_series_request import CostReportSeriesRequest
     from ..models.report_grouping_request import ReportGroupingRequest
     from ..models.unit_cost_label_condition_request import UnitCostLabelConditionRequest
 
@@ -37,6 +38,13 @@ class CostReportSettingsRequest:
         unit_cost_scale (int | None | Unset):
         comparison_mode (None | str | Unset):
         include_estimates (bool | None | Unset):
+        show_change_points (bool | None | Unset):
+        change_points_ignore_weekends (bool | None | Unset):
+        series (list[CostReportSeriesRequest] | None | Unset):
+        formula (None | str | Unset):
+        forecast_by_group (bool | None | Unset):
+        unit_cost_target_min (None | str | Unset):
+        unit_cost_target_max (None | str | Unset):
     """
 
     include_credits: bool | None | Unset = UNSET
@@ -56,6 +64,13 @@ class CostReportSettingsRequest:
     unit_cost_scale: int | None | Unset = UNSET
     comparison_mode: None | str | Unset = UNSET
     include_estimates: bool | None | Unset = UNSET
+    show_change_points: bool | None | Unset = UNSET
+    change_points_ignore_weekends: bool | None | Unset = UNSET
+    series: list[CostReportSeriesRequest] | None | Unset = UNSET
+    formula: None | str | Unset = UNSET
+    forecast_by_group: bool | None | Unset = UNSET
+    unit_cost_target_min: None | str | Unset = UNSET
+    unit_cost_target_max: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.report_grouping_request import ReportGroupingRequest
@@ -176,6 +191,54 @@ class CostReportSettingsRequest:
         else:
             include_estimates = self.include_estimates
 
+        show_change_points: bool | None | Unset
+        if isinstance(self.show_change_points, Unset):
+            show_change_points = UNSET
+        else:
+            show_change_points = self.show_change_points
+
+        change_points_ignore_weekends: bool | None | Unset
+        if isinstance(self.change_points_ignore_weekends, Unset):
+            change_points_ignore_weekends = UNSET
+        else:
+            change_points_ignore_weekends = self.change_points_ignore_weekends
+
+        series: list[dict[str, Any]] | None | Unset
+        if isinstance(self.series, Unset):
+            series = UNSET
+        elif isinstance(self.series, list):
+            series = []
+            for series_type_0_item_data in self.series:
+                series_type_0_item = series_type_0_item_data.to_dict()
+                series.append(series_type_0_item)
+
+        else:
+            series = self.series
+
+        formula: None | str | Unset
+        if isinstance(self.formula, Unset):
+            formula = UNSET
+        else:
+            formula = self.formula
+
+        forecast_by_group: bool | None | Unset
+        if isinstance(self.forecast_by_group, Unset):
+            forecast_by_group = UNSET
+        else:
+            forecast_by_group = self.forecast_by_group
+
+        unit_cost_target_min: None | str | Unset
+        if isinstance(self.unit_cost_target_min, Unset):
+            unit_cost_target_min = UNSET
+        else:
+            unit_cost_target_min = self.unit_cost_target_min
+
+        unit_cost_target_max: None | str | Unset
+        if isinstance(self.unit_cost_target_max, Unset):
+            unit_cost_target_max = UNSET
+        else:
+            unit_cost_target_max = self.unit_cost_target_max
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -213,11 +276,26 @@ class CostReportSettingsRequest:
             field_dict["comparisonMode"] = comparison_mode
         if include_estimates is not UNSET:
             field_dict["includeEstimates"] = include_estimates
+        if show_change_points is not UNSET:
+            field_dict["showChangePoints"] = show_change_points
+        if change_points_ignore_weekends is not UNSET:
+            field_dict["changePointsIgnoreWeekends"] = change_points_ignore_weekends
+        if series is not UNSET:
+            field_dict["series"] = series
+        if formula is not UNSET:
+            field_dict["formula"] = formula
+        if forecast_by_group is not UNSET:
+            field_dict["forecastByGroup"] = forecast_by_group
+        if unit_cost_target_min is not UNSET:
+            field_dict["unitCostTargetMin"] = unit_cost_target_min
+        if unit_cost_target_max is not UNSET:
+            field_dict["unitCostTargetMax"] = unit_cost_target_max
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_report_series_request import CostReportSeriesRequest
         from ..models.report_grouping_request import ReportGroupingRequest
         from ..models.unit_cost_label_condition_request import (
             UnitCostLabelConditionRequest,
@@ -437,6 +515,90 @@ class CostReportSettingsRequest:
 
         include_estimates = _parse_include_estimates(d.pop("includeEstimates", UNSET))
 
+        def _parse_show_change_points(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        show_change_points = _parse_show_change_points(d.pop("showChangePoints", UNSET))
+
+        def _parse_change_points_ignore_weekends(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        change_points_ignore_weekends = _parse_change_points_ignore_weekends(
+            d.pop("changePointsIgnoreWeekends", UNSET)
+        )
+
+        def _parse_series(data: object) -> list[CostReportSeriesRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                series_type_0 = []
+                _series_type_0 = data
+                for series_type_0_item_data in _series_type_0:
+                    series_type_0_item = CostReportSeriesRequest.from_dict(
+                        series_type_0_item_data
+                    )
+
+                    series_type_0.append(series_type_0_item)
+
+                return series_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CostReportSeriesRequest] | None | Unset, data)
+
+        series = _parse_series(d.pop("series", UNSET))
+
+        def _parse_formula(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        formula = _parse_formula(d.pop("formula", UNSET))
+
+        def _parse_forecast_by_group(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        forecast_by_group = _parse_forecast_by_group(d.pop("forecastByGroup", UNSET))
+
+        def _parse_unit_cost_target_min(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit_cost_target_min = _parse_unit_cost_target_min(
+            d.pop("unitCostTargetMin", UNSET)
+        )
+
+        def _parse_unit_cost_target_max(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit_cost_target_max = _parse_unit_cost_target_max(
+            d.pop("unitCostTargetMax", UNSET)
+        )
+
         cost_report_settings_request = cls(
             include_credits=include_credits,
             include_refunds=include_refunds,
@@ -455,6 +617,13 @@ class CostReportSettingsRequest:
             unit_cost_scale=unit_cost_scale,
             comparison_mode=comparison_mode,
             include_estimates=include_estimates,
+            show_change_points=show_change_points,
+            change_points_ignore_weekends=change_points_ignore_weekends,
+            series=series,
+            formula=formula,
+            forecast_by_group=forecast_by_group,
+            unit_cost_target_min=unit_cost_target_min,
+            unit_cost_target_max=unit_cost_target_max,
         )
 
         return cost_report_settings_request

@@ -21,8 +21,12 @@ if TYPE_CHECKING:
     )
     from ..models.provider_unstated_cost import ProviderUnstatedCost
     from ..models.report_breakdown_response import ReportBreakdownResponse
+    from ..models.report_change_point_response import ReportChangePointResponse
     from ..models.report_comparison_response import ReportComparisonResponse
     from ..models.report_forecast_response import ReportForecastResponse
+    from ..models.report_formula_result_response import ReportFormulaResultResponse
+    from ..models.report_group_forecast_response import ReportGroupForecastResponse
+    from ..models.report_letter_result_response import ReportLetterResultResponse
     from ..models.report_summary_response import ReportSummaryResponse
     from ..models.report_time_series_response import ReportTimeSeriesResponse
     from ..models.report_unit_cost_response import ReportUnitCostResponse
@@ -42,12 +46,16 @@ class CostReportDataResponse:
         end_date (datetime.date):
         connections_without_hours (list[str]):
         amount_unstated (list[ProviderUnstatedCost]):
+        letters (list[ReportLetterResultResponse]):
         billed_through (list[BilledThroughConnection]):
         includes_sample_data (bool):
         history_floor (datetime.date | None | Unset):
         comparison (None | ReportComparisonResponse | Unset):
         comparison_history_floor (datetime.date | None | Unset):
         forecast (None | ReportForecastResponse | Unset):
+        forecast_groups (list[ReportGroupForecastResponse] | None | Unset):
+        change_points (list[ReportChangePointResponse] | None | Unset):
+        formula (None | ReportFormulaResultResponse | Unset):
         data_through (datetime.date | None | Unset):
         settled_through (datetime.date | None | Unset):
         unit_cost (None | ReportUnitCostResponse | Unset):
@@ -63,12 +71,16 @@ class CostReportDataResponse:
     end_date: datetime.date
     connections_without_hours: list[str]
     amount_unstated: list[ProviderUnstatedCost]
+    letters: list[ReportLetterResultResponse]
     billed_through: list[BilledThroughConnection]
     includes_sample_data: bool
     history_floor: datetime.date | None | Unset = UNSET
     comparison: None | ReportComparisonResponse | Unset = UNSET
     comparison_history_floor: datetime.date | None | Unset = UNSET
     forecast: None | ReportForecastResponse | Unset = UNSET
+    forecast_groups: list[ReportGroupForecastResponse] | None | Unset = UNSET
+    change_points: list[ReportChangePointResponse] | None | Unset = UNSET
+    formula: None | ReportFormulaResultResponse | Unset = UNSET
     data_through: datetime.date | None | Unset = UNSET
     settled_through: datetime.date | None | Unset = UNSET
     unit_cost: None | ReportUnitCostResponse | Unset = UNSET
@@ -88,6 +100,7 @@ class CostReportDataResponse:
         )
         from ..models.report_comparison_response import ReportComparisonResponse
         from ..models.report_forecast_response import ReportForecastResponse
+        from ..models.report_formula_result_response import ReportFormulaResultResponse
         from ..models.report_unit_cost_response import ReportUnitCostResponse
 
         summary = self.summary.to_dict()
@@ -112,6 +125,11 @@ class CostReportDataResponse:
         for amount_unstated_item_data in self.amount_unstated:
             amount_unstated_item = amount_unstated_item_data.to_dict()
             amount_unstated.append(amount_unstated_item)
+
+        letters = []
+        for letters_item_data in self.letters:
+            letters_item = letters_item_data.to_dict()
+            letters.append(letters_item)
 
         billed_through = []
         for billed_through_item_data in self.billed_through:
@@ -151,6 +169,38 @@ class CostReportDataResponse:
             forecast = self.forecast.to_dict()
         else:
             forecast = self.forecast
+
+        forecast_groups: list[dict[str, Any]] | None | Unset
+        if isinstance(self.forecast_groups, Unset):
+            forecast_groups = UNSET
+        elif isinstance(self.forecast_groups, list):
+            forecast_groups = []
+            for forecast_groups_type_0_item_data in self.forecast_groups:
+                forecast_groups_type_0_item = forecast_groups_type_0_item_data.to_dict()
+                forecast_groups.append(forecast_groups_type_0_item)
+
+        else:
+            forecast_groups = self.forecast_groups
+
+        change_points: list[dict[str, Any]] | None | Unset
+        if isinstance(self.change_points, Unset):
+            change_points = UNSET
+        elif isinstance(self.change_points, list):
+            change_points = []
+            for change_points_type_0_item_data in self.change_points:
+                change_points_type_0_item = change_points_type_0_item_data.to_dict()
+                change_points.append(change_points_type_0_item)
+
+        else:
+            change_points = self.change_points
+
+        formula: dict[str, Any] | None | Unset
+        if isinstance(self.formula, Unset):
+            formula = UNSET
+        elif isinstance(self.formula, ReportFormulaResultResponse):
+            formula = self.formula.to_dict()
+        else:
+            formula = self.formula
 
         data_through: None | str | Unset
         if isinstance(self.data_through, Unset):
@@ -211,6 +261,7 @@ class CostReportDataResponse:
                 "endDate": end_date,
                 "connectionsWithoutHours": connections_without_hours,
                 "amountUnstated": amount_unstated,
+                "letters": letters,
                 "billedThrough": billed_through,
                 "includesSampleData": includes_sample_data,
             }
@@ -223,6 +274,12 @@ class CostReportDataResponse:
             field_dict["comparisonHistoryFloor"] = comparison_history_floor
         if forecast is not UNSET:
             field_dict["forecast"] = forecast
+        if forecast_groups is not UNSET:
+            field_dict["forecastGroups"] = forecast_groups
+        if change_points is not UNSET:
+            field_dict["changePoints"] = change_points
+        if formula is not UNSET:
+            field_dict["formula"] = formula
         if data_through is not UNSET:
             field_dict["dataThrough"] = data_through
         if settled_through is not UNSET:
@@ -252,8 +309,12 @@ class CostReportDataResponse:
         )
         from ..models.provider_unstated_cost import ProviderUnstatedCost
         from ..models.report_breakdown_response import ReportBreakdownResponse
+        from ..models.report_change_point_response import ReportChangePointResponse
         from ..models.report_comparison_response import ReportComparisonResponse
         from ..models.report_forecast_response import ReportForecastResponse
+        from ..models.report_formula_result_response import ReportFormulaResultResponse
+        from ..models.report_group_forecast_response import ReportGroupForecastResponse
+        from ..models.report_letter_result_response import ReportLetterResultResponse
         from ..models.report_summary_response import ReportSummaryResponse
         from ..models.report_time_series_response import ReportTimeSeriesResponse
         from ..models.report_unit_cost_response import ReportUnitCostResponse
@@ -289,6 +350,13 @@ class CostReportDataResponse:
             )
 
             amount_unstated.append(amount_unstated_item)
+
+        letters = []
+        _letters = d.pop("letters")
+        for letters_item_data in _letters:
+            letters_item = ReportLetterResultResponse.from_dict(letters_item_data)
+
+            letters.append(letters_item)
 
         billed_through = []
         _billed_through = d.pop("billedThrough")
@@ -372,6 +440,75 @@ class CostReportDataResponse:
             return cast(None | ReportForecastResponse | Unset, data)
 
         forecast = _parse_forecast(d.pop("forecast", UNSET))
+
+        def _parse_forecast_groups(
+            data: object,
+        ) -> list[ReportGroupForecastResponse] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                forecast_groups_type_0 = []
+                _forecast_groups_type_0 = data
+                for forecast_groups_type_0_item_data in _forecast_groups_type_0:
+                    forecast_groups_type_0_item = ReportGroupForecastResponse.from_dict(
+                        forecast_groups_type_0_item_data
+                    )
+
+                    forecast_groups_type_0.append(forecast_groups_type_0_item)
+
+                return forecast_groups_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ReportGroupForecastResponse] | None | Unset, data)
+
+        forecast_groups = _parse_forecast_groups(d.pop("forecastGroups", UNSET))
+
+        def _parse_change_points(
+            data: object,
+        ) -> list[ReportChangePointResponse] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                change_points_type_0 = []
+                _change_points_type_0 = data
+                for change_points_type_0_item_data in _change_points_type_0:
+                    change_points_type_0_item = ReportChangePointResponse.from_dict(
+                        change_points_type_0_item_data
+                    )
+
+                    change_points_type_0.append(change_points_type_0_item)
+
+                return change_points_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[ReportChangePointResponse] | None | Unset, data)
+
+        change_points = _parse_change_points(d.pop("changePoints", UNSET))
+
+        def _parse_formula(data: object) -> None | ReportFormulaResultResponse | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                formula_type_0 = ReportFormulaResultResponse.from_dict(data)
+
+                return formula_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReportFormulaResultResponse | Unset, data)
+
+        formula = _parse_formula(d.pop("formula", UNSET))
 
         def _parse_data_through(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -495,12 +632,16 @@ class CostReportDataResponse:
             end_date=end_date,
             connections_without_hours=connections_without_hours,
             amount_unstated=amount_unstated,
+            letters=letters,
             billed_through=billed_through,
             includes_sample_data=includes_sample_data,
             history_floor=history_floor,
             comparison=comparison,
             comparison_history_floor=comparison_history_floor,
             forecast=forecast,
+            forecast_groups=forecast_groups,
+            change_points=change_points,
+            formula=formula,
             data_through=data_through,
             settled_through=settled_through,
             unit_cost=unit_cost,

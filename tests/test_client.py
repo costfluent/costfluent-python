@@ -4,6 +4,7 @@ import os
 import re
 import socket
 import unittest
+from collections.abc import Callable
 from typing import NoReturn
 from unittest import mock
 
@@ -23,9 +24,10 @@ from costfluent.errors import UnexpectedStatus
 from costfluent.models.create_folder_request import CreateFolderRequest
 from costfluent.types import Unset
 
-from .fake_api import TOKEN, FakeApi, json_response, problem
+from .fake_api import BASE_URL, TOKEN, FakeApi, json_response, problem
 
 FOLDER = json_response(201, {"id": "fld_1", "title": "Finance"})
+FOLDER_READ = json_response(200, {"id": "fld_1", "title": "Finance", "reportCount": 0})
 NIGHTLY_RUN = "nightly-2026-10-19"
 
 
@@ -422,6 +424,7 @@ class ReportDataTests(unittest.TestCase):
             "endDate": "2026-10-31",
             "connectionsWithoutHours": [],
             "amountUnstated": [],
+            "letters": [],
             "billedThrough": [],
             "includesSampleData": False,
             "resourceNames": {"i-0abc": "checkout-api"},
@@ -636,3 +639,149 @@ class ClientReprTests(unittest.TestCase):
         self.assert_hides_the_token(client)
         client.get_httpx_client()
         self.assert_hides_the_token(client.with_timeout(httpx.Timeout(5.0)))
+
+
+class ClosingTransport(httpx.MockTransport):
+    """A caller's transport that records each close, sync and async."""
+
+    def __init__(self, handler: Callable[[httpx.Request], httpx.Response]) -> None:
+        super().__init__(handler)
+        self.closed: list[str] = []
+
+    def close(self) -> None:
+        self.closed.append("sync")
+
+    async def aclose(self) -> None:
+        self.closed.append("async")
+
+
+class WithCopyTests(unittest.TestCase):
+    """A with_* copy of a create_client client keeps every rule create_client applies, and leaves the original
+    as it was."""
+
+    COPIES = (
+        ("with_headers", lambda client: client.with_headers({"X-A": "1"})),
+        ("with_cookies", lambda client: client.with_cookies({"c": "1"})),
+        ("with_timeout", lambda client: client.with_timeout(httpx.Timeout(5.0))),
+    )
+
+    def setUp(self) -> None:
+        self.sleep = mock.patch.object(_sdk, "_sleep").start()
+        mock.patch.object(_sdk, "_async_sleep", mock.AsyncMock()).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def test_a_copy_retries_a_server_error(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(problem(503, "unavailable"), FOLDER_READ)
+                folder = get_folder.sync(client=copy(api.client()), folder_id="fld_1", workspace_id="ws_1")
+                self.assertEqual(getattr(folder, "id", None), "fld_1")
+                self.assertEqual(len(api.requests), 2)
+
+    def test_a_copy_keys_each_create(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(FOLDER)
+                create_folder.sync(client=copy(api.client()), body=new_folder())
+                self.assertRegex(api.requests[0].headers.get("Idempotency-Key", ""), r"^[0-9a-f-]{36}$")
+
+    def test_a_copy_raises_the_typed_error(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(problem(404, "not_found"))
+                with self.assertRaises(CostfluentError) as raised:
+                    get_folder.sync(client=copy(api.client()), folder_id="fld_9", workspace_id="ws_1")
+                self.assertTrue(raised.exception.is_not_found)
+
+    def test_a_copy_sends_the_token_and_the_sdks_user_agent(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(FOLDER)
+                create_folder.sync(client=copy(api.client()), body=new_folder())
+                headers = api.requests[0].headers
+                self.assertEqual(headers["Authorization"], f"Bearer {TOKEN}")
+                self.assertEqual(headers["User-Agent"], f"costfluent-python/{__version__}")
+
+    def test_a_copy_takes_the_originals_token_and_status_rule_as_they_are_now(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(FOLDER)
+                original = api.client()
+                original.token = "rotated"
+                original.raise_on_unexpected_status = False
+                copied = copy(original)
+                create_folder.sync(client=copied, body=new_folder())
+                self.assertEqual(api.requests[0].headers["Authorization"], "Bearer rotated")
+                self.assertFalse(copied.raise_on_unexpected_status)
+
+    def test_closing_a_copy_leaves_the_callers_transport_open_for_the_original(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(FOLDER)
+                transport = ClosingTransport(api.handle)
+                original = create_client(TOKEN, base_url=BASE_URL, transport=transport, async_transport=transport)
+                copied = copy(original)
+                copied.get_httpx_client().close()
+                asyncio.run(copied.get_async_httpx_client().aclose())
+                self.assertEqual(transport.closed, [])
+
+                original.get_httpx_client().close()
+                self.assertEqual(transport.closed, ["sync"])
+
+    def test_a_copy_carries_its_change_and_the_original_does_not(self) -> None:
+        api = FakeApi(FOLDER, FOLDER, FOLDER, FOLDER)
+        original = api.client()
+        with_header = original.with_headers({"X-A": "1"})
+        with_cookie = original.with_cookies({"c": "1"})
+        with_timeout = original.with_timeout(httpx.Timeout(5.0))
+        for client in (with_header, with_cookie, original):
+            create_folder.sync(client=client, body=new_folder())
+        asyncio.run(create_folder.asyncio(client=original, body=new_folder()))
+
+        self.assertEqual(api.requests[0].headers.get("X-A"), "1")
+        self.assertEqual(api.requests[1].headers.get("Cookie"), "c=1")
+        self.assertEqual(with_timeout.get_httpx_client().timeout, httpx.Timeout(5.0))
+        self.assertEqual(with_timeout.get_async_httpx_client().timeout, httpx.Timeout(5.0))
+        for request in api.requests[2:]:
+            self.assertNotIn("X-A", request.headers)
+            self.assertNotIn("Cookie", request.headers)
+        self.assertEqual(original.get_httpx_client().timeout, httpx.Timeout(30.0))
+        self.assertEqual(original.get_async_httpx_client().timeout, httpx.Timeout(30.0))
+
+    def test_a_copy_of_a_copy_keeps_both_changes(self) -> None:
+        api = FakeApi(FOLDER)
+        client = api.client().with_headers({"X-A": "1"}).with_cookies({"c": "1"}).with_timeout(httpx.Timeout(5.0))
+        create_folder.sync(client=client, body=new_folder())
+
+        self.assertEqual(api.requests[0].headers.get("X-A"), "1")
+        self.assertEqual(api.requests[0].headers.get("Cookie"), "c=1")
+        self.assertEqual(client.get_httpx_client().timeout, httpx.Timeout(5.0))
+
+    def test_a_header_given_to_a_copy_replaces_the_sdks_own(self) -> None:
+        api = FakeApi(FOLDER)
+        create_folder.sync(client=api.client().with_headers({"User-Agent": "mine/1"}), body=new_folder())
+
+        self.assertEqual(api.requests[0].headers["User-Agent"], "mine/1")
+
+    def test_a_copy_keeps_the_max_retries_create_client_was_given(self) -> None:
+        api = FakeApi(problem(503, "unavailable"))
+        with self.assertRaises(CostfluentError):
+            get_folder.sync(
+                client=api.client(max_retries=0).with_headers({"X-A": "1"}), folder_id="fld_1", workspace_id="ws_1"
+            )
+        self.assertEqual(len(api.requests), 1)
+
+    def test_an_async_copy_retries_and_raises_the_typed_error(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                api = FakeApi(problem(503, "unavailable"), problem(404, "not_found"))
+                client = copy(api.client())
+                with self.assertRaises(CostfluentError) as raised:
+                    asyncio.run(get_folder.asyncio(client=client, folder_id="fld_9", workspace_id="ws_1"))
+                self.assertTrue(raised.exception.is_not_found)
+                self.assertEqual(len(api.requests), 2)
+
+    def test_a_copy_is_the_sdks_client_class(self) -> None:
+        for name, copy in self.COPIES:
+            with self.subTest(name):
+                self.assertIsInstance(copy(create_client(TOKEN)), costfluent.AuthenticatedClient)

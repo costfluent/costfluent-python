@@ -26,6 +26,7 @@ class TeamDetailResponse:
         is_system_team (bool):
         members (list[TeamMemberResponse]):
         workspace_access (list[TeamWorkspaceAccessResponse]):
+        anomaly_app_ids (list[str]):
         created_at (datetime.datetime):
         description (None | str | Unset):
     """
@@ -36,6 +37,7 @@ class TeamDetailResponse:
     is_system_team: bool
     members: list[TeamMemberResponse]
     workspace_access: list[TeamWorkspaceAccessResponse]
+    anomaly_app_ids: list[str]
     created_at: datetime.datetime
     description: None | str | Unset = UNSET
 
@@ -58,6 +60,8 @@ class TeamDetailResponse:
             workspace_access_item = workspace_access_item_data.to_dict()
             workspace_access.append(workspace_access_item)
 
+        anomaly_app_ids = self.anomaly_app_ids
+
         created_at = self.created_at.isoformat()
 
         description: None | str | Unset
@@ -76,6 +80,7 @@ class TeamDetailResponse:
                 "isSystemTeam": is_system_team,
                 "members": members,
                 "workspaceAccess": workspace_access,
+                "anomalyAppIds": anomaly_app_ids,
                 "createdAt": created_at,
             }
         )
@@ -114,6 +119,8 @@ class TeamDetailResponse:
 
             workspace_access.append(workspace_access_item)
 
+        anomaly_app_ids = cast(list[str], d.pop("anomalyAppIds"))
+
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         def _parse_description(data: object) -> None | str | Unset:
@@ -132,6 +139,7 @@ class TeamDetailResponse:
             is_system_team=is_system_team,
             members=members,
             workspace_access=workspace_access,
+            anomaly_app_ids=anomaly_app_ids,
             created_at=created_at,
             description=description,
         )

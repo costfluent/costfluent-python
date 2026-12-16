@@ -152,7 +152,13 @@ def sync_detailed(
     the import's customer number when it is received, and refused naming the format if it is not a
     statement. Its lines are added as cost at their net amounts and change no other day. The same
     statement sent again answers 200 with its first upload, and one sharing lines with another live
-    statement upload of the import 409.
+    statement upload of the import 409. A provider created with upload_format mapped_csv takes cost CSVs
+    in another layout, received as a FOCUS run is and read through the provider's column_mapping
+    setting: a JSON object naming which column fills each cost field, the fixed values, the columns kept
+    as tags, and the file's delimiter, decimal separator, date format and encoding (utf-8 or
+    windows-1252). An upload to such a provider before it has a column_mapping is refused with 400
+    naming the setting. Each upload keeps the mapping it arrived with, so a later change to the setting
+    applies from the next upload on.
 
     Needs an organization token with `manageProviders`.
 
@@ -213,7 +219,13 @@ def sync(
     the import's customer number when it is received, and refused naming the format if it is not a
     statement. Its lines are added as cost at their net amounts and change no other day. The same
     statement sent again answers 200 with its first upload, and one sharing lines with another live
-    statement upload of the import 409.
+    statement upload of the import 409. A provider created with upload_format mapped_csv takes cost CSVs
+    in another layout, received as a FOCUS run is and read through the provider's column_mapping
+    setting: a JSON object naming which column fills each cost field, the fixed values, the columns kept
+    as tags, and the file's delimiter, decimal separator, date format and encoding (utf-8 or
+    windows-1252). An upload to such a provider before it has a column_mapping is refused with 400
+    naming the setting. Each upload keeps the mapping it arrived with, so a later change to the setting
+    applies from the next upload on.
 
     Needs an organization token with `manageProviders`.
 
@@ -269,7 +281,13 @@ async def asyncio_detailed(
     the import's customer number when it is received, and refused naming the format if it is not a
     statement. Its lines are added as cost at their net amounts and change no other day. The same
     statement sent again answers 200 with its first upload, and one sharing lines with another live
-    statement upload of the import 409.
+    statement upload of the import 409. A provider created with upload_format mapped_csv takes cost CSVs
+    in another layout, received as a FOCUS run is and read through the provider's column_mapping
+    setting: a JSON object naming which column fills each cost field, the fixed values, the columns kept
+    as tags, and the file's delimiter, decimal separator, date format and encoding (utf-8 or
+    windows-1252). An upload to such a provider before it has a column_mapping is refused with 400
+    naming the setting. Each upload keeps the mapping it arrived with, so a later change to the setting
+    applies from the next upload on.
 
     Needs an organization token with `manageProviders`.
 
@@ -328,7 +346,13 @@ async def asyncio(
     the import's customer number when it is received, and refused naming the format if it is not a
     statement. Its lines are added as cost at their net amounts and change no other day. The same
     statement sent again answers 200 with its first upload, and one sharing lines with another live
-    statement upload of the import 409.
+    statement upload of the import 409. A provider created with upload_format mapped_csv takes cost CSVs
+    in another layout, received as a FOCUS run is and read through the provider's column_mapping
+    setting: a JSON object naming which column fills each cost field, the fixed values, the columns kept
+    as tags, and the file's delimiter, decimal separator, date format and encoding (utf-8 or
+    windows-1252). An upload to such a provider before it has a column_mapping is refused with 400
+    naming the setting. Each upload keeps the mapping it arrived with, so a later change to the setting
+    applies from the next upload on.
 
     Needs an organization token with `manageProviders`.
 

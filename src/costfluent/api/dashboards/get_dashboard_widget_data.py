@@ -115,7 +115,8 @@ def sync_detailed(
     own. A widget of another type has no cost data and is refused.
 
     Needs a token with `viewDashboards` on the workspace to read the dashboard, `viewCosts` to read the
-    widget's cost, and `viewCostReports` too for a widget whose report charts a business metric.
+    widget's cost, `viewCostReports` too for a widget whose report charts a business metric, and
+    `viewBudgets` too for a widget whose report charts a budget.
 
     Args:
         dashboard_id (str):
@@ -157,7 +158,8 @@ def sync(
     own. A widget of another type has no cost data and is refused.
 
     Needs a token with `viewDashboards` on the workspace to read the dashboard, `viewCosts` to read the
-    widget's cost, and `viewCostReports` too for a widget whose report charts a business metric.
+    widget's cost, `viewCostReports` too for a widget whose report charts a business metric, and
+    `viewBudgets` too for a widget whose report charts a budget.
 
     Args:
         dashboard_id (str):
@@ -194,7 +196,8 @@ async def asyncio_detailed(
     own. A widget of another type has no cost data and is refused.
 
     Needs a token with `viewDashboards` on the workspace to read the dashboard, `viewCosts` to read the
-    widget's cost, and `viewCostReports` too for a widget whose report charts a business metric.
+    widget's cost, `viewCostReports` too for a widget whose report charts a business metric, and
+    `viewBudgets` too for a widget whose report charts a budget.
 
     Args:
         dashboard_id (str):
@@ -234,7 +237,8 @@ async def asyncio(
     own. A widget of another type has no cost data and is refused.
 
     Needs a token with `viewDashboards` on the workspace to read the dashboard, `viewCosts` to read the
-    widget's cost, and `viewCostReports` too for a widget whose report charts a business metric.
+    widget's cost, `viewCostReports` too for a widget whose report charts a business metric, and
+    `viewBudgets` too for a widget whose report charts a budget.
 
     Args:
         dashboard_id (str):

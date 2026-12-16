@@ -122,7 +122,8 @@ def sync_detailed(
     name. The copy is paused and has never been sent, so it can be tried with a send now before it is
     activated.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too when the original has a savings block.
 
     Args:
         subscription_id (str):
@@ -163,7 +164,8 @@ def sync(
     name. The copy is paused and has never been sent, so it can be tried with a send now before it is
     activated.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too when the original has a savings block.
 
     Args:
         subscription_id (str):
@@ -199,7 +201,8 @@ async def asyncio_detailed(
     name. The copy is paused and has never been sent, so it can be tried with a send now before it is
     activated.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too when the original has a savings block.
 
     Args:
         subscription_id (str):
@@ -238,7 +241,8 @@ async def asyncio(
     name. The copy is paused and has never been sent, so it can be tried with a send now before it is
     activated.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too when the original has a savings block.
 
     Args:
         subscription_id (str):

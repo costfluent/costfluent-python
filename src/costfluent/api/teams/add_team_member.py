@@ -110,7 +110,8 @@ def sync_detailed(
 ) -> Response[Any | ApiError]:
     """Add team member
 
-     Adds a member of the organization to a team with a role. A user already in the team is a conflict.
+     Adds a member of the organization to a team with a role, and optionally as a manager of the team. A
+    user already in the team is a conflict.
 
     Needs an organization token with `manageTeam`.
 
@@ -146,7 +147,8 @@ def sync(
 ) -> Any | ApiError | None:
     """Add team member
 
-     Adds a member of the organization to a team with a role. A user already in the team is a conflict.
+     Adds a member of the organization to a team with a role, and optionally as a manager of the team. A
+    user already in the team is a conflict.
 
     Needs an organization token with `manageTeam`.
 
@@ -177,7 +179,8 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError]:
     """Add team member
 
-     Adds a member of the organization to a team with a role. A user already in the team is a conflict.
+     Adds a member of the organization to a team with a role, and optionally as a manager of the team. A
+    user already in the team is a conflict.
 
     Needs an organization token with `manageTeam`.
 
@@ -211,7 +214,8 @@ async def asyncio(
 ) -> Any | ApiError | None:
     """Add team member
 
-     Adds a member of the organization to a team with a role. A user already in the team is a conflict.
+     Adds a member of the organization to a team with a role, and optionally as a manager of the team. A
+    user already in the team is a conflict.
 
     Needs an organization token with `manageTeam`.
 

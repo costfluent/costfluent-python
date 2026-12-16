@@ -125,7 +125,8 @@ def sync_detailed(
 
      Updates a report notification and returns it as stored.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         subscription_id (str):
@@ -164,7 +165,8 @@ def sync(
 
      Updates a report notification and returns it as stored.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         subscription_id (str):
@@ -198,7 +200,8 @@ async def asyncio_detailed(
 
      Updates a report notification and returns it as stored.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         subscription_id (str):
@@ -235,7 +238,8 @@ async def asyncio(
 
      Updates a report notification and returns it as stored.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         subscription_id (str):

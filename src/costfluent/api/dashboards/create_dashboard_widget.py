@@ -138,7 +138,8 @@ def sync_detailed(
      Adds a widget to a dashboard: a saved cost report drawn as a chart, a table or a KPI, or a text
     widget whose words are rendered as markdown emphasis without HTML. At most 50 per dashboard.
 
-    Needs a token with `viewCostReports` and `updateDashboard` on the workspace.
+    Needs a token with `viewCostReports` on the workspace for every widget, `updateDashboard` to change
+    the dashboard, and `viewBudgets` too for a budget widget.
 
     Args:
         dashboard_id (str):
@@ -181,7 +182,8 @@ def sync(
      Adds a widget to a dashboard: a saved cost report drawn as a chart, a table or a KPI, or a text
     widget whose words are rendered as markdown emphasis without HTML. At most 50 per dashboard.
 
-    Needs a token with `viewCostReports` and `updateDashboard` on the workspace.
+    Needs a token with `viewCostReports` on the workspace for every widget, `updateDashboard` to change
+    the dashboard, and `viewBudgets` too for a budget widget.
 
     Args:
         dashboard_id (str):
@@ -219,7 +221,8 @@ async def asyncio_detailed(
      Adds a widget to a dashboard: a saved cost report drawn as a chart, a table or a KPI, or a text
     widget whose words are rendered as markdown emphasis without HTML. At most 50 per dashboard.
 
-    Needs a token with `viewCostReports` and `updateDashboard` on the workspace.
+    Needs a token with `viewCostReports` on the workspace for every widget, `updateDashboard` to change
+    the dashboard, and `viewBudgets` too for a budget widget.
 
     Args:
         dashboard_id (str):
@@ -260,7 +263,8 @@ async def asyncio(
      Adds a widget to a dashboard: a saved cost report drawn as a chart, a table or a KPI, or a text
     widget whose words are rendered as markdown emphasis without HTML. At most 50 per dashboard.
 
-    Needs a token with `viewCostReports` and `updateDashboard` on the workspace.
+    Needs a token with `viewCostReports` on the workspace for every widget, `updateDashboard` to change
+    the dashboard, and `viewBudgets` too for a budget widget.
 
     Args:
         dashboard_id (str):

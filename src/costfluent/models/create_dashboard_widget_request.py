@@ -23,6 +23,7 @@ class CreateDashboardWidgetRequest:
         position (WidgetPositionRequest):
         type_ (str | Unset):
         cost_report_id (None | str | Unset):
+        budget_id (None | str | Unset):
         display (None | str | Unset):
         content (None | str | Unset):
         options (None | Unset | WidgetOptionsModel):
@@ -32,6 +33,7 @@ class CreateDashboardWidgetRequest:
     position: WidgetPositionRequest
     type_: str | Unset = UNSET
     cost_report_id: None | str | Unset = UNSET
+    budget_id: None | str | Unset = UNSET
     display: None | str | Unset = UNSET
     content: None | str | Unset = UNSET
     options: None | Unset | WidgetOptionsModel = UNSET
@@ -50,6 +52,12 @@ class CreateDashboardWidgetRequest:
             cost_report_id = UNSET
         else:
             cost_report_id = self.cost_report_id
+
+        budget_id: None | str | Unset
+        if isinstance(self.budget_id, Unset):
+            budget_id = UNSET
+        else:
+            budget_id = self.budget_id
 
         display: None | str | Unset
         if isinstance(self.display, Unset):
@@ -83,6 +91,8 @@ class CreateDashboardWidgetRequest:
             field_dict["type"] = type_
         if cost_report_id is not UNSET:
             field_dict["costReportId"] = cost_report_id
+        if budget_id is not UNSET:
+            field_dict["budgetId"] = budget_id
         if display is not UNSET:
             field_dict["display"] = display
         if content is not UNSET:
@@ -112,6 +122,15 @@ class CreateDashboardWidgetRequest:
             return cast(None | str | Unset, data)
 
         cost_report_id = _parse_cost_report_id(d.pop("costReportId", UNSET))
+
+        def _parse_budget_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        budget_id = _parse_budget_id(d.pop("budgetId", UNSET))
 
         def _parse_display(data: object) -> None | str | Unset:
             if data is None:
@@ -153,6 +172,7 @@ class CreateDashboardWidgetRequest:
             position=position,
             type_=type_,
             cost_report_id=cost_report_id,
+            budget_id=budget_id,
             display=display,
             content=content,
             options=options,

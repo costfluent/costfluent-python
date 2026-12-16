@@ -21,6 +21,8 @@ from .allocation_lookup_column_request import AllocationLookupColumnRequest
 from .allocation_lookup_column_response import AllocationLookupColumnResponse
 from .allocation_lookup_entry_request import AllocationLookupEntryRequest
 from .allocation_lookup_entry_response import AllocationLookupEntryResponse
+from .allocation_lookup_pattern_request import AllocationLookupPatternRequest
+from .allocation_lookup_pattern_response import AllocationLookupPatternResponse
 from .allocation_lookup_response import AllocationLookupResponse
 from .allocation_rule_response import AllocationRuleResponse
 from .annotation_context_entry import AnnotationContextEntry
@@ -40,6 +42,7 @@ from .archive_cost_alert_request import ArchiveCostAlertRequest
 from .assign_savings_item_owner_request import AssignSavingsItemOwnerRequest
 from .audit_log_entry_response import AuditLogEntryResponse
 from .aws_connector_response import AwsConnectorResponse
+from .azure_federation_response import AzureFederationResponse
 from .billed_through_connection import BilledThroughConnection
 from .budget_alert_basis_value import BudgetAlertBasisValue
 from .budget_alert_request import BudgetAlertRequest
@@ -151,6 +154,8 @@ from .cost_report_month_snapshot_summary_response import (
     CostReportMonthSnapshotSummaryResponse,
 )
 from .cost_report_response import CostReportResponse
+from .cost_report_series_request import CostReportSeriesRequest
+from .cost_report_series_response import CostReportSeriesResponse
 from .cost_report_settings_request import CostReportSettingsRequest
 from .cost_report_settings_response import CostReportSettingsResponse
 from .cost_report_sql_response import CostReportSqlResponse
@@ -264,6 +269,7 @@ from .get_app_request import GetAppRequest
 from .get_budget_grid_request import GetBudgetGridRequest
 from .get_budget_request import GetBudgetRequest
 from .get_commitment_coverage_request import GetCommitmentCoverageRequest
+from .get_cost_alert_access_request import GetCostAlertAccessRequest
 from .get_cost_alert_events_request import GetCostAlertEventsRequest
 from .get_cost_alert_request import GetCostAlertRequest
 from .get_cost_change_request import GetCostChangeRequest
@@ -273,6 +279,7 @@ from .get_cost_dimension_values_request import GetCostDimensionValuesRequest
 from .get_cost_estimate_request import GetCostEstimateRequest
 from .get_cost_forecast_request import GetCostForecastRequest
 from .get_cost_movers_request import GetCostMoversRequest
+from .get_cost_report_access_request import GetCostReportAccessRequest
 from .get_cost_report_data_request import GetCostReportDataRequest
 from .get_cost_report_month_snapshot_request import GetCostReportMonthSnapshotRequest
 from .get_cost_report_request import GetCostReportRequest
@@ -282,6 +289,7 @@ from .get_cost_report_subscription_run_request import (
     GetCostReportSubscriptionRunRequest,
 )
 from .get_cost_summary_request import GetCostSummaryRequest
+from .get_dashboard_access_request import GetDashboardAccessRequest
 from .get_dashboard_request import GetDashboardRequest
 from .get_dashboard_widget_data_request import GetDashboardWidgetDataRequest
 from .get_dashboard_widget_request import GetDashboardWidgetRequest
@@ -392,6 +400,9 @@ from .month_snapshot_rule_change_response import MonthSnapshotRuleChangeResponse
 from .month_snapshot_still_reread_response import MonthSnapshotStillRereadResponse
 from .next_delivery_response import NextDeliveryResponse
 from .noted_report_response import NotedReportResponse
+from .object_access_response import ObjectAccessResponse
+from .object_grant_entry import ObjectGrantEntry
+from .object_grant_principal import ObjectGrantPrincipal
 from .paginated_request import PaginatedRequest
 from .paginated_response_of_allocation_lookup_response import (
     PaginatedResponseOfAllocationLookupResponse,
@@ -517,13 +528,20 @@ from .replace_allocation_lookup_entries_request import (
     ReplaceAllocationLookupEntriesRequest,
 )
 from .report_breakdown_response import ReportBreakdownResponse
+from .report_change_point_response import ReportChangePointResponse
 from .report_comparison_point_response import ReportComparisonPointResponse
 from .report_comparison_response import ReportComparisonResponse
 from .report_forecast_point_response import ReportForecastPointResponse
 from .report_forecast_response import ReportForecastResponse
+from .report_formula_group_response import ReportFormulaGroupResponse
+from .report_formula_line_response import ReportFormulaLineResponse
+from .report_formula_point_response import ReportFormulaPointResponse
+from .report_formula_result_response import ReportFormulaResultResponse
+from .report_group_forecast_response import ReportGroupForecastResponse
 from .report_group_response import ReportGroupResponse
 from .report_grouping_request import ReportGroupingRequest
 from .report_grouping_response import ReportGroupingResponse
+from .report_letter_result_response import ReportLetterResultResponse
 from .report_summary_response import ReportSummaryResponse
 from .report_time_series_response import ReportTimeSeriesResponse
 from .report_unit_cost_point_response import ReportUnitCostPointResponse
@@ -544,6 +562,8 @@ from .savings_item_response import SavingsItemResponse
 from .savings_queue_sort import SavingsQueueSort
 from .savings_view_response import SavingsViewResponse
 from .segment_response import SegmentResponse
+from .segment_split_join_key_request import SegmentSplitJoinKeyRequest
+from .segment_split_join_key_response import SegmentSplitJoinKeyResponse
 from .segment_split_method_value import SegmentSplitMethodValue
 from .segment_split_request import SegmentSplitRequest
 from .segment_split_response import SegmentSplitResponse
@@ -554,10 +574,14 @@ from .send_cost_report_subscription_now_request import (
     SendCostReportSubscriptionNowRequest,
 )
 from .service_cost_breakdown import ServiceCostBreakdown
+from .set_cost_alert_access_request import SetCostAlertAccessRequest
+from .set_cost_report_access_request import SetCostReportAccessRequest
+from .set_dashboard_access_request import SetDashboardAccessRequest
 from .set_dashboard_default_request import SetDashboardDefaultRequest
 from .set_dashboard_saved_filter_request import SetDashboardSavedFilterRequest
 from .set_folder_saved_filter_request import SetFolderSavedFilterRequest
 from .set_team_default_dashboard_request import SetTeamDefaultDashboardRequest
+from .set_team_report_defaults_request import SetTeamReportDefaultsRequest
 from .set_team_workspace_access_request import SetTeamWorkspaceAccessRequest
 from .submit_cost_estimate_request import SubmitCostEstimateRequest
 from .submit_costs_request import SubmitCostsRequest
@@ -580,6 +604,8 @@ from .trace_cost_line_row import TraceCostLineRow
 from .trace_cost_line_tag import TraceCostLineTag
 from .traced_allocation_response import TracedAllocationResponse
 from .traced_lookup_column_response import TracedLookupColumnResponse
+from .traced_metric_pool_response import TracedMetricPoolResponse
+from .traced_metric_share_response import TracedMetricShareResponse
 from .traced_virtual_tag_response import TracedVirtualTagResponse
 from .translate_cost_filter_request import TranslateCostFilterRequest
 from .trigger_provider_sync_request import TriggerProviderSyncRequest
@@ -609,6 +635,7 @@ from .update_provider_request_settings_type_0 import UpdateProviderRequestSettin
 from .update_saved_filter_request import UpdateSavedFilterRequest
 from .update_savings_view_request import UpdateSavingsViewRequest
 from .update_segment_request import UpdateSegmentRequest
+from .update_tag_key_request import UpdateTagKeyRequest
 from .update_tag_policy_request import UpdateTagPolicyRequest
 from .update_team_member_request import UpdateTeamMemberRequest
 from .update_team_request import UpdateTeamRequest
@@ -661,6 +688,8 @@ __all__ = (
     "AllocationLookupColumnResponse",
     "AllocationLookupEntryRequest",
     "AllocationLookupEntryResponse",
+    "AllocationLookupPatternRequest",
+    "AllocationLookupPatternResponse",
     "AllocationLookupResponse",
     "AllocationRuleResponse",
     "AnnotationContextEntry",
@@ -680,6 +709,7 @@ __all__ = (
     "AssignSavingsItemOwnerRequest",
     "AuditLogEntryResponse",
     "AwsConnectorResponse",
+    "AzureFederationResponse",
     "BilledThroughConnection",
     "BudgetAlertBasisValue",
     "BudgetAlertRequest",
@@ -773,6 +803,8 @@ __all__ = (
     "CostReportMonthSnapshotResponse",
     "CostReportMonthSnapshotSummaryResponse",
     "CostReportResponse",
+    "CostReportSeriesRequest",
+    "CostReportSeriesResponse",
     "CostReportSettingsRequest",
     "CostReportSettingsResponse",
     "CostReportSqlResponse",
@@ -868,6 +900,7 @@ __all__ = (
     "GetBudgetGridRequest",
     "GetBudgetRequest",
     "GetCommitmentCoverageRequest",
+    "GetCostAlertAccessRequest",
     "GetCostAlertEventsRequest",
     "GetCostAlertRequest",
     "GetCostChangeRequest",
@@ -877,6 +910,7 @@ __all__ = (
     "GetCostEstimateRequest",
     "GetCostForecastRequest",
     "GetCostMoversRequest",
+    "GetCostReportAccessRequest",
     "GetCostReportDataRequest",
     "GetCostReportMonthSnapshotRequest",
     "GetCostReportRequest",
@@ -884,6 +918,7 @@ __all__ = (
     "GetCostReportSubscriptionRequest",
     "GetCostReportSubscriptionRunRequest",
     "GetCostSummaryRequest",
+    "GetDashboardAccessRequest",
     "GetDashboardRequest",
     "GetDashboardWidgetDataRequest",
     "GetDashboardWidgetRequest",
@@ -974,6 +1009,9 @@ __all__ = (
     "MonthSnapshotStillRereadResponse",
     "NextDeliveryResponse",
     "NotedReportResponse",
+    "ObjectAccessResponse",
+    "ObjectGrantEntry",
+    "ObjectGrantPrincipal",
     "PaginatedRequest",
     "PaginatedResponseOfAllocationLookupResponse",
     "PaginatedResponseOfAllocationRuleResponse",
@@ -1037,13 +1075,20 @@ __all__ = (
     "ReorderAllocationRulesRequest",
     "ReplaceAllocationLookupEntriesRequest",
     "ReportBreakdownResponse",
+    "ReportChangePointResponse",
     "ReportComparisonPointResponse",
     "ReportComparisonResponse",
     "ReportForecastPointResponse",
     "ReportForecastResponse",
+    "ReportFormulaGroupResponse",
+    "ReportFormulaLineResponse",
+    "ReportFormulaPointResponse",
+    "ReportFormulaResultResponse",
+    "ReportGroupForecastResponse",
     "ReportGroupResponse",
     "ReportGroupingRequest",
     "ReportGroupingResponse",
+    "ReportLetterResultResponse",
     "ReportSummaryResponse",
     "ReportTimeSeriesResponse",
     "ReportUnitCostPointResponse",
@@ -1062,6 +1107,8 @@ __all__ = (
     "SavingsQueueSort",
     "SavingsViewResponse",
     "SegmentResponse",
+    "SegmentSplitJoinKeyRequest",
+    "SegmentSplitJoinKeyResponse",
     "SegmentSplitMethodValue",
     "SegmentSplitRequest",
     "SegmentSplitResponse",
@@ -1070,10 +1117,14 @@ __all__ = (
     "SendCostAlertTestRequest",
     "SendCostReportSubscriptionNowRequest",
     "ServiceCostBreakdown",
+    "SetCostAlertAccessRequest",
+    "SetCostReportAccessRequest",
+    "SetDashboardAccessRequest",
     "SetDashboardDefaultRequest",
     "SetDashboardSavedFilterRequest",
     "SetFolderSavedFilterRequest",
     "SetTeamDefaultDashboardRequest",
+    "SetTeamReportDefaultsRequest",
     "SetTeamWorkspaceAccessRequest",
     "SubmitCostEstimateRequest",
     "SubmitCostsRequest",
@@ -1096,6 +1147,8 @@ __all__ = (
     "TraceCostLineTag",
     "TracedAllocationResponse",
     "TracedLookupColumnResponse",
+    "TracedMetricPoolResponse",
+    "TracedMetricShareResponse",
     "TracedVirtualTagResponse",
     "TranslateCostFilterRequest",
     "TriggerProviderSyncRequest",
@@ -1121,6 +1174,7 @@ __all__ = (
     "UpdateSavedFilterRequest",
     "UpdateSavingsViewRequest",
     "UpdateSegmentRequest",
+    "UpdateTagKeyRequest",
     "UpdateTagPolicyRequest",
     "UpdateTeamMemberRequest",
     "UpdateTeamRequest",

@@ -127,7 +127,8 @@ def sync_detailed(
 
      Creates a new scheduled report notification.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         idempotency_key (str | Unset):
@@ -163,7 +164,8 @@ def sync(
 
      Creates a new scheduled report notification.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         idempotency_key (str | Unset):
@@ -194,7 +196,8 @@ async def asyncio_detailed(
 
      Creates a new scheduled report notification.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         idempotency_key (str | Unset):
@@ -228,7 +231,8 @@ async def asyncio(
 
      Creates a new scheduled report notification.
 
-    Needs a token with `manageCostReportSubscriptions` on the workspace.
+    Needs a token with `manageCostReportSubscriptions` on the workspace for every request, and
+    `viewSavingsItems` too for a savings block, over the view its savingsViewId names.
 
     Args:
         idempotency_key (str | Unset):

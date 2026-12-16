@@ -22,6 +22,7 @@ class BusinessMetricResponse:
         created_at (datetime.datetime):
         roll_up (str):
         gap_fill (str):
+        granularity (str):
         updated_at (datetime.datetime | None | Unset):
     """
 
@@ -32,6 +33,7 @@ class BusinessMetricResponse:
     created_at: datetime.datetime
     roll_up: str
     gap_fill: str
+    granularity: str
     updated_at: datetime.datetime | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,6 +50,8 @@ class BusinessMetricResponse:
         roll_up = self.roll_up
 
         gap_fill = self.gap_fill
+
+        granularity = self.granularity
 
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
@@ -68,6 +72,7 @@ class BusinessMetricResponse:
                 "createdAt": created_at,
                 "rollUp": roll_up,
                 "gapFill": gap_fill,
+                "granularity": granularity,
             }
         )
         if updated_at is not UNSET:
@@ -91,6 +96,8 @@ class BusinessMetricResponse:
         roll_up = d.pop("rollUp")
 
         gap_fill = d.pop("gapFill")
+
+        granularity = d.pop("granularity")
 
         def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -117,6 +124,7 @@ class BusinessMetricResponse:
             created_at=created_at,
             roll_up=roll_up,
             gap_fill=gap_fill,
+            granularity=granularity,
             updated_at=updated_at,
         )
 

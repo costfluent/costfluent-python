@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from ..models.budget_split_response import BudgetSplitResponse
     from ..models.budget_version_response import BudgetVersionResponse
     from ..models.currency_amount import CurrencyAmount
+    from ..models.provider_unstated_cost import ProviderUnstatedCost
 
 
 T = TypeVar("T", bound="BudgetResponse")
@@ -41,6 +42,7 @@ class BudgetResponse:
         carry_on (bool):
         lines (list[BudgetLineResponse]):
         versions (list[BudgetVersionResponse]):
+        amount_unstated (list[ProviderUnstatedCost]):
         amount (None | str | Unset):
         usage_unit (None | str | Unset):
         current_period (BudgetPeriodResponse | None | Unset):
@@ -53,6 +55,7 @@ class BudgetResponse:
         history_floor (datetime.date | None | Unset):
         updated_at (datetime.datetime | None | Unset):
         split (BudgetSplitResponse | None | Unset):
+        cost_amount (None | str | Unset):
     """
 
     id: str
@@ -72,6 +75,7 @@ class BudgetResponse:
     carry_on: bool
     lines: list[BudgetLineResponse]
     versions: list[BudgetVersionResponse]
+    amount_unstated: list[ProviderUnstatedCost]
     amount: None | str | Unset = UNSET
     usage_unit: None | str | Unset = UNSET
     current_period: BudgetPeriodResponse | None | Unset = UNSET
@@ -84,6 +88,7 @@ class BudgetResponse:
     history_floor: datetime.date | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
     split: BudgetSplitResponse | None | Unset = UNSET
+    cost_amount: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.budget_period_response import BudgetPeriodResponse
@@ -137,6 +142,11 @@ class BudgetResponse:
         for versions_item_data in self.versions:
             versions_item = versions_item_data.to_dict()
             versions.append(versions_item)
+
+        amount_unstated = []
+        for amount_unstated_item_data in self.amount_unstated:
+            amount_unstated_item = amount_unstated_item_data.to_dict()
+            amount_unstated.append(amount_unstated_item)
 
         amount: None | str | Unset
         if isinstance(self.amount, Unset):
@@ -218,6 +228,12 @@ class BudgetResponse:
         else:
             split = self.split
 
+        cost_amount: None | str | Unset
+        if isinstance(self.cost_amount, Unset):
+            cost_amount = UNSET
+        else:
+            cost_amount = self.cost_amount
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -239,6 +255,7 @@ class BudgetResponse:
                 "carryOn": carry_on,
                 "lines": lines,
                 "versions": versions,
+                "amountUnstated": amount_unstated,
             }
         )
         if amount is not UNSET:
@@ -265,6 +282,8 @@ class BudgetResponse:
             field_dict["updatedAt"] = updated_at
         if split is not UNSET:
             field_dict["split"] = split
+        if cost_amount is not UNSET:
+            field_dict["costAmount"] = cost_amount
 
         return field_dict
 
@@ -276,6 +295,7 @@ class BudgetResponse:
         from ..models.budget_split_response import BudgetSplitResponse
         from ..models.budget_version_response import BudgetVersionResponse
         from ..models.currency_amount import CurrencyAmount
+        from ..models.provider_unstated_cost import ProviderUnstatedCost
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -336,6 +356,15 @@ class BudgetResponse:
             versions_item = BudgetVersionResponse.from_dict(versions_item_data)
 
             versions.append(versions_item)
+
+        amount_unstated = []
+        _amount_unstated = d.pop("amountUnstated")
+        for amount_unstated_item_data in _amount_unstated:
+            amount_unstated_item = ProviderUnstatedCost.from_dict(
+                amount_unstated_item_data
+            )
+
+            amount_unstated.append(amount_unstated_item)
 
         def _parse_amount(data: object) -> None | str | Unset:
             if data is None:
@@ -477,6 +506,15 @@ class BudgetResponse:
 
         split = _parse_split(d.pop("split", UNSET))
 
+        def _parse_cost_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cost_amount = _parse_cost_amount(d.pop("costAmount", UNSET))
+
         budget_response = cls(
             id=id,
             name=name,
@@ -495,6 +533,7 @@ class BudgetResponse:
             carry_on=carry_on,
             lines=lines,
             versions=versions,
+            amount_unstated=amount_unstated,
             amount=amount,
             usage_unit=usage_unit,
             current_period=current_period,
@@ -507,6 +546,7 @@ class BudgetResponse:
             history_floor=history_floor,
             updated_at=updated_at,
             split=split,
+            cost_amount=cost_amount,
         )
 
         return budget_response

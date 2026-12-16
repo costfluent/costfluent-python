@@ -126,8 +126,8 @@ def sync_detailed(
     `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
     than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
-    report that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every report, `viewCostReports` too for a report
+    that charts a business metric, and `viewBudgets` too for a report that charts a budget.
 
     Args:
         cost_report_id (str):
@@ -179,8 +179,8 @@ def sync(
     `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
     than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
-    report that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every report, `viewCostReports` too for a report
+    that charts a business metric, and `viewBudgets` too for a report that charts a budget.
 
     Args:
         cost_report_id (str):
@@ -227,8 +227,8 @@ async def asyncio_detailed(
     `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
     than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
-    report that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every report, `viewCostReports` too for a report
+    that charts a business metric, and `viewBudgets` too for a report that charts a budget.
 
     Args:
         cost_report_id (str):
@@ -278,8 +278,8 @@ async def asyncio(
     `totalCost` is null or when, with the workspace's conversion off, an estimate is in a currency other
     than `totalCost`'s.
 
-    Needs a token with `viewCosts` on the workspace for every report, and `viewCostReports` too for a
-    report that charts a business metric.
+    Needs a token with `viewCosts` on the workspace for every report, `viewCostReports` too for a report
+    that charts a business metric, and `viewBudgets` too for a report that charts a budget.
 
     Args:
         cost_report_id (str):

@@ -128,7 +128,8 @@ def sync_detailed(
     of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
     cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
     amounts, owning team and channels; everything else is each period's amount minus its lines. With
-    carryOn false the budget ends after its last stored period.
+    carryOn false the budget ends after its last stored period. A workspace or segment cost budget
+    counts the costAmount chosen, effective when left out.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -171,7 +172,8 @@ def sync(
     of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
     cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
     amounts, owning team and channels; everything else is each period's amount minus its lines. With
-    carryOn false the budget ends after its last stored period.
+    carryOn false the budget ends after its last stored period. A workspace or segment cost budget
+    counts the costAmount chosen, effective when left out.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -209,7 +211,8 @@ async def asyncio_detailed(
     of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
     cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
     amounts, owning team and channels; everything else is each period's amount minus its lines. With
-    carryOn false the budget ends after its last stored period.
+    carryOn false the budget ends after its last stored period. A workspace or segment cost budget
+    counts the costAmount chosen, effective when left out.
 
     Needs a token with `createBudget` on the workspace.
 
@@ -250,7 +253,8 @@ async def asyncio(
     of money, and takes no forecast threshold; a report holds at most one cost and one usage budget. A
     cost budget can split by one cost dimension into up to 50 lines, each one value of it with its own
     amounts, owning team and channels; everything else is each period's amount minus its lines. With
-    carryOn false the budget ends after its last stored period.
+    carryOn false the budget ends after its last stored period. A workspace or segment cost budget
+    counts the costAmount chosen, effective when left out.
 
     Needs a token with `createBudget` on the workspace.
 

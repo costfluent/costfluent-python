@@ -133,8 +133,9 @@ def sync_detailed(
     not read, `linkOnly` is true, as the delivery would carry the report's link alone. Nothing is saved
     or sent.
 
-    Needs a token with `viewCostReportSubscriptions` and `viewCosts` and `viewCostReports` on the
-    workspace.
+    Needs a token with `viewCostReportSubscriptions` on the workspace for every preview, `viewCosts` for
+    every preview, `viewCostReports` for every preview, and `viewSavingsItems` too for a savings block,
+    over the view its savingsViewId names.
 
     Args:
         workspace_id (str):
@@ -176,8 +177,9 @@ def sync(
     not read, `linkOnly` is true, as the delivery would carry the report's link alone. Nothing is saved
     or sent.
 
-    Needs a token with `viewCostReportSubscriptions` and `viewCosts` and `viewCostReports` on the
-    workspace.
+    Needs a token with `viewCostReportSubscriptions` on the workspace for every preview, `viewCosts` for
+    every preview, `viewCostReports` for every preview, and `viewSavingsItems` too for a savings block,
+    over the view its savingsViewId names.
 
     Args:
         workspace_id (str):
@@ -214,8 +216,9 @@ async def asyncio_detailed(
     not read, `linkOnly` is true, as the delivery would carry the report's link alone. Nothing is saved
     or sent.
 
-    Needs a token with `viewCostReportSubscriptions` and `viewCosts` and `viewCostReports` on the
-    workspace.
+    Needs a token with `viewCostReportSubscriptions` on the workspace for every preview, `viewCosts` for
+    every preview, `viewCostReports` for every preview, and `viewSavingsItems` too for a savings block,
+    over the view its savingsViewId names.
 
     Args:
         workspace_id (str):
@@ -255,8 +258,9 @@ async def asyncio(
     not read, `linkOnly` is true, as the delivery would carry the report's link alone. Nothing is saved
     or sent.
 
-    Needs a token with `viewCostReportSubscriptions` and `viewCosts` and `viewCostReports` on the
-    workspace.
+    Needs a token with `viewCostReportSubscriptions` on the workspace for every preview, `viewCosts` for
+    every preview, `viewCostReports` for every preview, and `viewSavingsItems` too for a savings block,
+    over the view its savingsViewId names.
 
     Args:
         workspace_id (str):
